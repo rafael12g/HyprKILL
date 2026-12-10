@@ -108,6 +108,26 @@ def feature_binary(executable):
     return path
 
 
+def lua_templates(root):
+    return {root / name for name in (
+        'common/theme/templates/hyprland.lua', 'common/hyprkill/design/desktop.lua',
+        'common/hyprkill/design/hyprland.lua',
+    )}
+
+
+def generated_lua(root):
+    from engine import defaults, render
+    from common.hyprkill.design import Design
+
+    resources = root / 'common/theme'
+    output = {'hyprixe/hyprland.lua': render(resources, defaults(resources))['hyprland.lua']}
+    design = Design(root / 'common/hyprkill/design')
+    for variant in design.themes:
+        for name in ('desktop.lua', 'hyprland.lua'):
+            output[f'{variant}/{name}'] = design.render(design.root / name, design.palette(variant))
+    return output
+
+
 def check_configuration_formats(root):
     # Check the files actually used by the launchers, not a legacy Waybar
     # include wrapper. Report each missing/invalid file and keep checking.
@@ -299,12 +319,21 @@ def main():
         run(['shellcheck', '-S', 'warning', '-f', 'gcc', *map(str, active)], 'ShellCheck: active scripts, severity warning')
     else:
         print('SKIPPED: ShellCheck unavailable')
-    luas = sorted(p for p in files if p.suffix == '.lua')
+    luas = sorted(p for p in files if p.suffix == '.lua' and p not in lua_templates(ROOT))
     if shutil.which('luac'):
         results = [subprocess.run(['luac', '-p', str(p)], capture_output=True, text=True) for p in luas]
         report(all(r.returncode == 0 for r in results), f'luac -p: {len(luas)} Lua files')
         for p, r in zip(luas, results):
             if r.returncode: print(p.relative_to(ROOT), r.stderr)
+        try:
+            with tempfile.TemporaryDirectory(prefix='hyprkill-lua-') as folder:
+                for name, contents in generated_lua(ROOT).items():
+                    path = Path(folder) / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_text(contents, encoding='utf-8')
+                    run(['luac', '-p', str(path)], 'Generated Lua: ' + name)
+        except (OSError, KeyError, ValueError) as error:
+            report(False, f'Generated Lua: {error}')
         env = dict(os.environ, XDG_CONFIG_HOME=str(source_path(ROOT, '.config')))
         run(['lua', 'tests/check_lua.lua', str(source_path(ROOT, '.config'))], 'Lua loading / required shortcuts / duplicate chords (mock)', env=env)
     else:

@@ -28,6 +28,15 @@ class DesignTests(unittest.TestCase):
             self.assertEqual(palette[role], base[role])
 
 
+class LuaTemplateTests(unittest.TestCase):
+    def test_all_variants_render_only_generated_lua(self):
+        from verify import generated_lua, lua_templates
+        outputs = generated_lua(ROOT)
+        self.assertEqual(len(outputs), 2 * len(Design().themes) + 1)
+        self.assertIn(ROOT / 'common/hyprkill/design/desktop.lua', lua_templates(ROOT))
+        self.assertTrue(all('@' not in text for text in outputs.values()))
+
+
 class HardwareTests(unittest.TestCase):
     def test_selects_only_advertised_internal_modes(self):
         from power import panel_mode
