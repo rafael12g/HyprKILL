@@ -1,3 +1,17 @@
+## HyprKILL
+
+HyprKILL is derived from pixe71’s Hyprixe Fedora profile, imported at
+`b9d7d0219d4bbcc134a5c80ff46451cd64727a48` with its history and licence.
+New project code and original wallpapers are distributed under
+GPL-3.0-or-later. The wallpapers are drawn by `tools/draw-hyprkill-wallpapers.py`.
+The artistic direction is influenced by retro FPS interfaces, including
+ULTRAKILL. The HyprKILL assets use original geometry and artwork.
+
+JetBrains Mono is supplied by Fedora under the SIL Open Font License.
+Symbols Nerd Font Mono retains the licences documented below and is supplied
+through the original Hyprixe runtime. The optional greeter and Qt artwork
+derive from the upstream components credited below.
+
 # Attribution and provenance
 
 The original repository is commit `f96dfb4` of `pixe71/hyprixe-debian`.

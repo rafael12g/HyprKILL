@@ -1,4 +1,22 @@
-# Hyprixe
+# HyprKILL
+
+Environnement Hyprland pour Fedora Workstation, dérivé de Hyprixe par pixe71.
+HyprKILL habille les composants Wayland existants avec une palette sombre,
+des motifs industriels originaux et des profils énergétiques indépendants.
+
+[Guide français](docs/hyprkill/guide-fr.md) · [English guide](docs/hyprkill/guide-en.md) ·
+[Validation](docs/hyprkill/validation-fr.md) · [Performances](docs/hyprkill/performances-fr.md) ·
+[Architecture](docs/hyprkill/architecture.md) · [Crédits](CREDITS.md)
+
+```bash
+./install-hyprkill.sh doctor
+./install-hyprkill.sh install --dry-run
+./install-hyprkill.sh install
+hyprkill control
+```
+
+## Hyprixe (upstream)
+
 ![linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=white)![debian](https://img.shields.io/badge/Debian-A81D33?style=for-the-badge&logo=debian&logoColor=white)![nixos](https://img.shields.io/badge/NixOS-5277C3?style=for-the-badge&logo=nixos&logoColor=white)![fedora](https://img.shields.io/badge/Fedora-294172?style=for-the-badge&logo=fedora&logoColor=white)
 
 A Hyprland desktop built on KoolDots and managed by UWSM.
