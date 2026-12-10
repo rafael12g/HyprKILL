@@ -1,0 +1,16 @@
+window { width: 66%; height: 55%; }
+mainbox { spacing: 16px; }
+wallpaper-panel { padding: 8px; width: 29%; }
+launcher-sidebar { spacing: 4px; }
+button-applications, button-files, button-windows, button-terminal {
+    width: 2.2em;
+    padding: 0.45em 0;
+    border-radius: 0px;
+}
+application-panel { spacing: 8px; children: [ textbox-launcher-title, inputbar, message, listview, textbox-launcher-keys ]; }
+textbox-launcher-title, textbox-launcher-keys { expand: false; text-color: @foreground; background-color: transparent; }
+textbox-launcher-title {
+    str: "HyprKILL";
+    font: "@heading@ Bold 14";
+}
+textbox-launcher-keys { str: "↑ ↓    ↵    Esc"; }

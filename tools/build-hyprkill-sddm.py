@@ -30,8 +30,10 @@ def build(output, lrelease=None):
         text = re.sub(r'\.tint\("([a-z_]+)", ([0-9.]+), "#([0-9a-f]{2})[0-9a-f]{6}"\)',
                       lambda match: f'.tint("{match[1]}", {match[2]}, "#{match[3]}{palette[match[1]][1:]}")',
                       text)
-        text = text.replace('#307ed6ff', '#ff303f').replace('font.weight: Font.Light', 'font.weight: Font.DemiBold')
+        text = text.replace('#307ed6ff', palette['blood']).replace('font.weight: Font.Light', 'font.weight: Font.DemiBold')
         if path.name == 'Main.qml':
+            text = text.replace('font.family: root.themeFont', f'font.family: "{design.system["type"]["ui"]}"')
+            text = text.replace('font.letterSpacing: 4', 'font.letterSpacing: 2')
             text = text.replace(f'selectionColor: dynamicTheme.paint("accent", "{palette["accent"]}")',
                                 f'selectionColor: "{palette["selection"]}"')
             text = text.replace(f'selectedTextColor: dynamicTheme.paint("background", "white")',
@@ -55,7 +57,8 @@ Rectangle {{
                         .replace('Frosted Glass login screen for Hyprixe Debian', 'HyprKILL Qt 6 greeter')
                         .replace('Theme-Id=hyprixe-frosted', 'Theme-Id=hyprkill')
                         .replace('Author=Hyprixe contributors', 'Author=HyprKILL and Hyprixe contributors'))
-    (output / 'theme.conf').write_text('[General]\nbackground=foundry.jpg\ndynamicPalette=\nfont=JetBrains Mono\n')
+    (output / 'theme.conf').write_text(
+        f'[General]\nbackground=foundry.jpg\ndynamicPalette=\nfont={design.system["type"]["mono"]}\n')
     shutil.copyfile(ROOT / 'common/hyprkill/wallpapers/01-foundry-1080.jpg', output / 'foundry.jpg')
     if lrelease:
         compile_greeter(output / 'Main.qml', output / 'translations', lrelease)

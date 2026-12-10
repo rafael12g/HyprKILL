@@ -25,8 +25,9 @@ VERSION = '0.2.0'
 def main(argv=None):
     cli = argparse.ArgumentParser(prog='hyprkill', description=_('Manage the HyprKILL desktop.'))
     commands = cli.add_subparsers(dest='command', required=True)
-    for name in ('help', 'version', 'status', 'control', 'discharge'):
+    for name in ('help', 'version', 'status', 'discharge'):
         commands.add_parser(name)
+    commands.add_parser('control').add_argument('--quick', action='store_true')
     commands.add_parser('autostart')
     commands.add_parser('notifications')
     bar = commands.add_parser('bar')
@@ -40,10 +41,12 @@ def main(argv=None):
         item.add_argument('options', nargs=argparse.REMAINDER)
     theme = commands.add_parser('theme')
     themes = theme.add_subparsers(dest='action', required=True)
-    for action in ('status', 'list', 'default', 'verify'):
+    for action in ('status', 'list', 'default', 'wallpaper-default', 'verify'):
         themes.add_parser(action)
     from design import Design
-    themes.add_parser('apply').add_argument('variant', choices=Design().themes)
+    selection = themes.add_parser('apply')
+    selection.add_argument('variant', choices=Design().themes)
+    selection.add_argument('--wallpaper', type=Path)
     themes.add_parser('accent').add_argument('colour')
     themes.add_parser('wallpaper').add_argument('image', type=Path)
     energy = commands.add_parser('power')
@@ -101,7 +104,7 @@ def main(argv=None):
             print(json.dumps({'theme': (saved or {}).get('variant', 'inferno'), 'cache': cache,
                               'wallpaper': (saved or {}).get('wallpaper')}, indent=2))
         elif args.action == 'apply':
-            manager.select(variant=args.variant)
+            manager.select(variant=args.variant, wallpaper=args.wallpaper)
         elif args.action == 'accent':
             from design import valid_accent
             colour = None if args.colour == 'default' else valid_accent(args.colour)
@@ -111,7 +114,9 @@ def main(argv=None):
         elif args.action == 'wallpaper':
             manager.select(wallpaper=args.image)
         elif args.action == 'default':
-            manager.select(variant='inferno', default=True)
+            manager.select(variant='inferno', accent=None)
+        elif args.action == 'wallpaper-default':
+            manager.select(default=True)
     elif args.command == 'power':
         if args.action == 'status':
             prefs = power.read_settings()
@@ -170,7 +175,7 @@ def main(argv=None):
         discharge()
     elif args.command == 'control':
         from control import main as control
-        return control()
+        return control(quick=args.quick)
     else:
         saved = Theme().load_state() or {}
         diagnostics = {'version': VERSION, 'theme': saved.get('variant', 'inferno'),

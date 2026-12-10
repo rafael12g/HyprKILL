@@ -5,17 +5,20 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'common' / name) for name in ('hyprkill', 'theme', 'locale')]
 from design import Design
-from engine import contrast, validate_palette
+from engine import contrast
 
 
 class DesignTests(unittest.TestCase):
     def test_variant_contrast(self):
         design = Design()
-        self.assertEqual(len(design.themes), 5)
+        self.assertTrue({'inferno', 'heresy', 'violence', 'fraud', 'limbo',
+                         'monochrome', 'industrial', 'cold-steel', 'dynamic'} <= set(design.themes))
+        self.assertEqual(design.palette('inferno')['blood'], '#d51b32')
         for variant in design.themes:
             with self.subTest(variant=variant):
                 palette = design.palette(variant)
-                validate_palette(palette, palette)
+                design.validate(palette)
+                self.assertGreaterEqual(contrast(palette['foreground'], palette['selection']), 4.5)
                 for role in ('warning', 'error', 'success', 'accent'):
                     self.assertGreaterEqual(contrast(palette[role], palette['surface_alt']), 4.5)
 
@@ -26,6 +29,18 @@ class DesignTests(unittest.TestCase):
         self.assertEqual(palette['accent'], '#9e8dff')
         for role in ('background', 'surface', 'warning', 'success', 'error', 'foreground'):
             self.assertEqual(palette[role], base[role])
+
+    def test_user_fonts_and_inferno_palette_are_scoped_to_their_config(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as folder:
+            config = Path(folder)
+            overrides = config / 'hyprkill/appearance.json'
+            overrides.parent.mkdir()
+            overrides.write_text('{"fonts":{"ui":"Barlow"},"palette":{"blood":"#cc1133"}}')
+            design = Design(config=config)
+            self.assertEqual(design.palette('inferno')['blood'], '#cc1133')
+            self.assertEqual(design.palette('heresy')['blood'], '#ac2946')
+            self.assertIn('font-family: "Barlow"', design.render(design.root / 'gtk.css'))
 
 
 class LuaTemplateTests(unittest.TestCase):
@@ -83,7 +98,7 @@ class AssetTests(unittest.TestCase):
 
     def test_generated_gtk_tokens_disambiguate_border_width_and_colour(self):
         design = Design()
-        self.assertIn('1px solid #606060', design.render(design.root / 'gtk.css'))
+        self.assertIn('1px solid #303030', design.render(design.root / 'gtk.css'))
         self.assertIn('border_size = settings.border or 1', design.render(design.root / 'desktop.lua'))
 
     def test_waybar_keeps_existing_controls_and_backs_off_in_eco(self):
@@ -95,7 +110,7 @@ class AssetTests(unittest.TestCase):
         for module in ('wlr/taskbar','hyprland/workspaces','group/traygroup'):
             self.assertIn(module, normal['modules-left'])
         for module in ('cpu', 'memory', 'custom/temperature'):
-            self.assertIn(module, normal['modules-left'])
+            self.assertIn(module, normal['group/meters']['modules'])
         self.assertIn('custom/profile', normal['modules-right'])
         self.assertGreater(eco['custom/discharge']['interval'], normal['custom/discharge']['interval'])
         self.assertGreater(eco['cpu']['interval'], normal['cpu']['interval'])
@@ -108,7 +123,7 @@ class AssetTests(unittest.TestCase):
         with TemporaryDirectory() as folder:
             sysfs = Path(folder)
             native_eco_sensors(config, sysfs)
-            self.assertIn('custom/temperature', config['modules-left'])
+            self.assertIn('custom/temperature', config['group/meters']['modules'])
             self.assertIn('custom/discharge', config['modules-right'])
             chip = sysfs / 'hwmon/hwmon0'
             chip.mkdir(parents=True)
@@ -120,6 +135,60 @@ class AssetTests(unittest.TestCase):
             (battery / 'type').write_text('Battery')
             (battery / 'power_now').write_text('5900000')
             native_eco_sensors(config, sysfs)
-            self.assertIn('temperature', config['modules-left'])
+            self.assertIn('temperature', config['group/meters']['modules'])
             self.assertNotIn('custom/discharge', config['modules-right'])
             self.assertIn('{power:.1f}', config['battery']['format-discharging'])
+
+    def test_compact_layout_preserves_quick_entry_and_drawer_controls(self):
+        from bar import configuration, output_layout
+        base = ROOT / 'common/config/hypr/waybar/configs/Frosted-Glass'
+        config = configuration(base, {'profile': 'eco', 'layout': 'technical'}, Design().system)
+        compact = output_layout(config, 'DP-1', 960)
+        self.assertEqual(compact['output'], 'DP-1')
+        self.assertIn('custom/quick', compact['modules-right'])
+        self.assertNotIn('clock#date', compact['modules-center'])
+        for name in ('bluetooth', 'backlight', 'custom/temperature'):
+            self.assertIn(name, compact['group/meters']['modules'])
+        self.assertEqual(config['modules-center'], ['clock#time', 'clock#date'])
+
+    def test_hidden_sensor_stays_absent_from_the_eco_bar(self):
+        from bar import configuration, native_eco_sensors
+        base = ROOT / 'common/config/hypr/waybar/configs/Frosted-Glass'
+        system = dict(Design().system, hidden_modules=['custom/temperature', 'custom/discharge'])
+        config = configuration(base, {'profile': 'eco'}, system)
+        native_eco_sensors(config)
+        self.assertNotIn('temperature', config['group/meters']['modules'])
+        self.assertNotIn('custom/temperature', config['group/meters']['modules'])
+        self.assertNotIn('custom/discharge', config['modules-right'])
+
+    def test_visual_preferences_round_trip_in_existing_state_file(self):
+        from power import locked, read_settings, write_settings
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        settings = {'profile': 'eco', 'effects': 'cinematic', 'layout': 'minimal', 'date': False}
+        with TemporaryDirectory() as folder, patch.dict('os.environ', XDG_STATE_HOME=folder):
+            with locked():
+                write_settings(settings)
+            self.assertEqual(read_settings(), settings)
+
+    def test_palette_commands_preserve_wallpaper_when_rebuilding_cache(self):
+        import os
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from theme import Theme
+        from engine import sha
+
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            env = {f'XDG_{key}_HOME': str(root / key.lower()) for key in ('DATA', 'STATE', 'CACHE', 'CONFIG')}
+            env['HYPRLAND_INSTANCE_SIGNATURE'] = 'test'
+            with patch.dict(os.environ, env):
+                theme = Theme()
+                image = ROOT / 'common/hyprkill/wallpapers/07-duel-1080.jpg'
+                theme.select(wallpaper=image, offline=True)
+                theme.current.unlink()
+                with patch.object(theme, 'apply_image', side_effect=AssertionError('Wallpaper reissued')):
+                    with patch.object(theme, 'reload', return_value=[]):
+                        theme.select(variant='monochrome')
+                self.assertEqual(theme.current_wallpaper.resolve(), image)
+                self.assertEqual(theme.load_state()['wallpaper_hash'], sha(image))

@@ -41,4 +41,5 @@ def expected_blur(home, environ):
         return False
     with path.open() as stream:
         prefs = json.loads(stream.readline().removeprefix('-- '))
-    return prefs['profile'] == 'performance' and prefs.get('opacity', 1) < 1
+    return (prefs['profile'] == 'performance' and prefs.get('animations', True)
+            and prefs.get('effects', 'cinematic') == 'cinematic' and prefs.get('opacity', 1) < 1)

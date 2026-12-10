@@ -1,20 +1,41 @@
 @import "@THEME_PATH@/swaync.css";
+
+* { font-family: "@ui@", "@icons@", sans-serif; font-size: @body_size@px; }
 .control-center, .notification-background .notification {
-    background: @hx_background;
+    background: @hx_surface;
     color: @hx_foreground;
     border: 1px solid @hx_border;
     border-radius: 0;
     box-shadow: none;
 }
-.control-center { border-top: 2px solid @hx_accent; }
+.control-center { background: @hx_background; border-top: 2px solid @hx_blood; padding: @xs@px; }
+.notification-background { padding: @xxs@px; background: transparent; }
+.notification-background .notification { border-left: 2px solid @hx_accent_alt; }
+.notification-background .notification.low { border-left-color: @hx_foreground_muted; }
 .notification-background .notification.critical { border-left: 4px solid @hx_error; }
 .notification-default-action, .notification-action, .close-button, .widget-dnd switch, .widget-title button {
-    background: @hx_surface;
+    background: @hx_carbon;
     color: @hx_foreground;
+    border: 1px solid @hx_border;
     border-radius: 0;
     box-shadow: none;
 }
 .notification-default-action:hover, .notification-action:hover, .close-button:hover,
 .widget-dnd switch:checked, .notification-action:focus { background: @hx_selection; }
+.summary { font-weight: 800; font-size: 15px; }
 .summary, .body, .widget-title { color: @hx_foreground; }
-.time, .notification-group-headers { color: @hx_foreground_muted; }
+.widget-title > label { font-weight: 800; font-size: 18px; }
+.time, .notification-group-headers { color: @hx_foreground_muted; font-family: "@mono@", monospace; }
+.widget-dnd { padding: @xs@px; background: @hx_surface; }
+progressbar trough, progressbar progress { border-radius: 0; }
+progressbar progress { background: @hx_accent_alt; }
+
+.widget-buttons-grid { background: @hx_surface; border-radius: 0; padding: @xs@px; }
+.widget-buttons-grid > flowbox > flowboxchild > button {
+    background: @hx_carbon;
+    color: @hx_foreground;
+    border: 1px solid @hx_border;
+    border-radius: 0;
+}
+.widget-buttons-grid > flowbox > flowboxchild > button:hover,
+.widget-buttons-grid > flowbox > flowboxchild > button:focus { background: @hx_selection; }

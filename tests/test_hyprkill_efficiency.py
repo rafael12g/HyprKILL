@@ -4,6 +4,7 @@ import contextlib
 import io
 import json
 import shutil
+import subprocess
 from pathlib import Path
 import sys
 import tempfile
@@ -143,10 +144,38 @@ class EfficiencyTests(unittest.TestCase):
             installed = deployment.install(home, roots, 'native', custom_files=files, scope=SCOPE)
             self.assertIsNotNone(installed)
             self.assertTrue(entry.is_file())
+            from wlogout_checks import validate
+            validate(roots['config'], theme_dir=roots['cache'] / 'hyprkill/theme/current')
+            config = roots['config'] / 'hypr/rofi'
+            self.assertIn('font: "Noto Sans 11";',
+                          (config / 'themes/Frosted-Glass-Common.rasi').read_text())
+            self.assertIn("'suspend': ['systemctl', 'suspend']",
+                          (home / '.local/bin/hyprixe-session').read_text())
+
             with patch.dict('os.environ', XDG_DATA_HOME=str(roots['data']),
                             XDG_CONFIG_HOME=str(roots['config']), XDG_STATE_HOME=str(roots['state'])):
                 from cli import main
                 self.assertIsNone(main(['gpu', 'status']))
+            from theme import Theme
+            render_env = {'HOME': str(home), **{f'XDG_{key.upper()}_HOME': str(path)
+                                                for key, path in roots.items()}}
+            with patch.dict('os.environ', render_env):
+                Theme().select(offline=True)
+            if shutil.which('rofi'):
+                for path in sorted(config.glob('config*.rasi')):
+                    subprocess.run(['rofi', '-config', str(path), '-dump-theme'], check=True,
+                                   stdout=subprocess.DEVNULL, timeout=15)
+            try:
+                import gi
+                gi.require_version('Gtk', '3.0')
+                from gi.repository import Gtk
+            except (ImportError, ValueError):
+                pass
+            else:
+                for path in (roots['config'] / 'wlogout/style.css',
+                             roots['config'] / 'hypr/waybar/style/Frosted-Glass.css',
+                             roots['data'] / 'themes/HyprKILL/gtk-3.0/gtk.css'):
+                    Gtk.CssProvider().load_from_path(str(path))
             if shutil.which('Hyprland'):
                 from hyprkill_deploy import native_check
                 platform_home = {'HOME': str(home), 'XDG_CONFIG_HOME': str(roots['config']),

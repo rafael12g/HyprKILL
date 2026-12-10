@@ -87,16 +87,18 @@ def extract():
             value = widgets[name][key]
             add(swaync, next(i for i, line in enumerate(notification_lines, 1)
                              if json.dumps(value, ensure_ascii=False) in line), value)
-    lock = REPO / 'common/config/hypr/hyprlock.conf'
-    for line, raw in enumerate(lock.read_text(encoding='utf-8').splitlines(), 1):
-        match = re.match(r'\s*(?:placeholder_text|fail_text) = (.*)', raw)
-        if match:
-            add(lock, line, match[1])
-    layout = REPO / 'common/config/wlogout/layout'
-    for line, raw in enumerate(layout.read_text(encoding='utf-8').splitlines(), 1):
-        match = re.search(r'"text":\s*' + LITERAL, raw)
-        if match:
-            add(layout, line, ast.literal_eval(match[1]))
+    for target in ('common/config/hypr/hyprlock.conf', 'common/hyprkill/design/hyprlock-shell.conf'):
+        lock = REPO / target
+        for line, raw in enumerate(lock.read_text(encoding='utf-8').splitlines(), 1):
+            match = re.match(r'\s*(?:placeholder_text|fail_text) = (.*)', raw)
+            if match:
+                add(lock, line, match[1])
+    for target in ('common/config/wlogout/layout', 'common/hyprkill/design/session-layout.json'):
+        layout = REPO / target
+        for line, raw in enumerate(layout.read_text(encoding='utf-8').splitlines(), 1):
+            match = re.search(r'"text":\s*' + LITERAL, raw)
+            if match:
+                add(layout, line, ast.literal_eval(match[1]))
     return dict(sorted(messages.items()))
 
 

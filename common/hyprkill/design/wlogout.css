@@ -2,3 +2,7 @@
 @define-color hx_foreground @foreground@;
 @define-color hx_accent @accent@;
 @define-color hx_accent_alt @accent_alt@;
+@define-color hx_blood @blood@;
+@define-color hx_surface @surface@;
+@define-color hx_surface_alt @surface_alt@;
+@define-color hx_selection @selection@;

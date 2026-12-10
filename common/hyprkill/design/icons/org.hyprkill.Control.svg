@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <path fill="#080808" stroke="#606060" stroke-width="2" d="M1 1h62v62H1z"/>
-  <path fill="#ff303f" d="M14 13h8v15h20V13h8v38h-8V36H22v15h-8z"/>
-  <path fill="#e7e4de" d="M5 5h9v2H7v7H5zm54 45v9h-9v-2h7v-7z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img">
+  <title>HyprKILL</title>
+  <path fill="#141414" d="M0 0h64v48L48 64H0z"/>
+  <path fill="#e8e4db" d="M11 13h8v16h11V13h8v38h-8V36H19v15h-8z"/>
+  <path fill="#d51b32" d="M43 13h10L40 32l13 19H43L30 32z"/>
 </svg>

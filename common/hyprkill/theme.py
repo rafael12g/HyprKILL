@@ -10,8 +10,8 @@ RESOURCES = ROOT / 'theme-engine'
 if not RESOURCES.is_dir():
     RESOURCES = ROOT.parent / 'theme'
 sys.path.insert(0, str(RESOURCES))
-from design import Design
-from engine import Engine, FILES, readable, sha
+from design import Design, legible
+from engine import Engine, FILES, sha
 from hyprixe_i18n import _
 
 
@@ -23,7 +23,10 @@ class Theme(Engine):
         self.bundled_wallpaper = None
 
     def fingerprint(self):
-        return super().fingerprint() + ''.join(sha(path) for path in sorted(self.design.root.iterdir()) if path.is_file())
+        sources = [path for path in sorted(self.design.root.iterdir()) if path.is_file()]
+        if self.design.preferences.is_file():
+            sources.append(self.design.preferences)
+        return super().fingerprint() + ''.join(sha(path) for path in sources)
 
     def palette_for(self, variant):
         return self.design.palette(variant)
@@ -33,8 +36,8 @@ class Theme(Engine):
 
     def customize(self, palette, saved):
         if saved.get('accent'):
-            accent = readable(saved['accent'], palette['surface_alt'], 4.5)
-            palette = dict(palette, accent=accent, border_focus=accent)
+            accent = legible(saved['accent'], palette)
+            palette = dict(palette, accent=accent, blood=saved['accent'], border_focus=accent)
         return palette
 
     def render_generation(self, palette):
@@ -52,7 +55,8 @@ class Theme(Engine):
         return self.transact(wallpaper, variant=variant, strict=True,
                              accent=None if default else accent,
                              enabled=(variant == 'dynamic') if variant else None,
-                             use_default=default, restore=restore, apply=active,
+                             use_default=default, restore=restore,
+                             apply=active and (wallpaper is not None or default or restore),
                              reload=active, reapply=wallpaper is not None or default)
 
 

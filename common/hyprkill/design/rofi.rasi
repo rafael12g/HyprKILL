@@ -1,14 +1,16 @@
 * {
-    background: rgba(@surface_rgb@, 0.97);
+    background: @surface@;
     foreground: @foreground@;
-    background-alt: @background@;
+    background-alt: @carbon@;
     selected: @selection@;
-    active: @selection@;
+    active: @surface_alt@;
     urgent: @error@;
-    launcher-glass: rgba(@surface_rgb@, 0.97);
-    launcher-input: rgba(@surface_alt_rgb@, 0.92);
-    launcher-button: rgba(@surface_alt_rgb@, 0.95);
-    launcher-selection: rgba(@selection_rgb@, 0.92);
-    launcher-hover: rgba(@selection_rgb@, 0.92);
-    launcher-edge: rgba(@accent_rgb@, 0.55);
+    launcher-glass: @surface@;
+    launcher-input: @background@;
+    launcher-button: @carbon@;
+    launcher-selection: @selection@;
+    launcher-hover: @surface_alt@;
+    launcher-edge: @border@;
+    inferno-mark: @blood@;
+    inferno-focus: @border_focus@;
 }

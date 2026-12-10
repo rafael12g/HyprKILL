@@ -9,7 +9,7 @@ jobs:
     container: registry.fedoraproject.org/fedora:45
     steps:
       - name: Install source check dependencies
-        run: dnf -y install git bash jq util-linux python3 python3-pillow gettext lua ShellCheck
+        run: dnf -y install git bash jq util-linux python3 python3-pillow gettext lua ShellCheck gtk3 python3-gobject rofi
       - uses: actions/checkout@v4
       - name: Trust the checked-out workspace in the container
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"

@@ -11,7 +11,7 @@ msgstr ""
 msgid "/24 or 255.255.255.0"
 msgstr "/24 o 255.255.255.0"
 
-#: common/config/hypr/hyprlock.conf:52
+#: common/config/hypr/hyprlock.conf:52 common/hyprkill/design/hyprlock-shell.conf:51
 msgid "<i>Password…</i>"
 msgstr "<i>Contraseña…</i>"
 
@@ -43,7 +43,7 @@ msgstr "Después del cambio se recuperó un diseño de pantalla utilizable."
 msgid "ACCOUNT"
 msgstr "CUENTA"
 
-#: common/hyprkill/control.py:132
+#: common/hyprkill/control.py:194
 msgid "Accent colour"
 msgstr "Color de acento"
 
@@ -60,7 +60,7 @@ msgstr "Activo"
 msgid "Active profile"
 msgstr "Perfil activo"
 
-#: common/hyprkill/control.py:234
+#: common/hyprkill/control.py:502
 msgid "Active user services"
 msgstr "Servicios de usuario activos"
 
@@ -107,10 +107,6 @@ msgstr "Ya está actualizado, no se ha creado ninguna copia de seguridad adicion
 msgid "Also deploy the system SDDM theme through sudo"
 msgstr "También despliegue el tema SDDM del sistema a través de sudo"
 
-#: common/hyprkill/control.py:143
-msgid "Animations"
-msgstr "Animaciones"
-
 #: common/local/share/hyprixe/bluetooth/bt_ui.py:38
 msgid "Another Bluetooth operation is in progress."
 msgstr "Hay otra operación Bluetooth en curso."
@@ -119,7 +115,7 @@ msgstr "Hay otra operación Bluetooth en curso."
 msgid "Another application is searching for devices…"
 msgstr "Otra aplicación está buscando dispositivos…"
 
-#: common/hyprkill/control.py:100
+#: common/hyprkill/control.py:162
 msgid "Appearance"
 msgstr "Apariencia"
 
@@ -127,15 +123,15 @@ msgstr "Apariencia"
 msgid "Application volume"
 msgstr "Volumen de la aplicación"
 
-#: common/local/share/hyprixe/audio/audio_ui.py:18
+#: common/hyprkill/bar.py:40 common/hyprkill/control.py:533 common/local/share/hyprixe/audio/audio_ui.py:18
 msgid "Applications"
 msgstr "Aplicaciones"
 
-#: common/hyprkill/control.py:85
+#: common/hyprkill/control.py:146
 msgid "Applied"
 msgstr "Aplicado"
 
-#: common/hyprkill/control.py:152 common/local/share/hyprixe/network/ip_editor.py:118
+#: common/hyprkill/control.py:227 common/local/share/hyprixe/network/ip_editor.py:118
 msgid "Apply"
 msgstr "Aplicar"
 
@@ -151,7 +147,7 @@ msgstr "Aplicaciones que usan este micrófono"
 msgid "At least one independent display must stay enabled."
 msgstr "Al menos una pantalla independiente debe mantenerse activada."
 
-#: common/hyprkill/control.py:191 common/local/share/hyprixe/audio/audio_ui.py:230
+#: common/hyprkill/control.py:75 common/local/share/hyprixe/audio/audio_ui.py:230
 msgid "Audio"
 msgstr "Audio"
 
@@ -195,7 +191,7 @@ msgstr "Automático"
 msgid "Automatic (DHCP)"
 msgstr "Automático (DHCP)"
 
-#: common/hyprkill/control.py:169
+#: common/hyprkill/control.py:246
 msgid "Automatic power profiles"
 msgstr "Perfiles de energía automáticos"
 
@@ -210,7 +206,7 @@ msgstr[1] "Restauración automática en {seconds} segundos"
 msgid "Available devices"
 msgstr "Dispositivos disponibles"
 
-#: common/hyprkill/control.py:221
+#: common/hyprkill/control.py:489
 msgid "Available memory (MiB)"
 msgstr "Memoria disponible (MiB)"
 
@@ -247,11 +243,11 @@ msgstr "El respaldo:"
 msgid "Balance"
 msgstr "Balance"
 
-#: common/hyprkill/control.py:184
+#: common/hyprkill/control.py:265
 msgid "Balanced refresh rate"
 msgstr "Frecuencia en modo equilibrado"
 
-#: common/local/share/hyprixe/bluetooth/bt_ui.py:396
+#: common/hyprkill/control.py:284 common/local/share/hyprixe/bluetooth/bt_ui.py:396
 msgid "Battery"
 msgstr "Batería"
 
@@ -277,7 +273,7 @@ msgstr "Las condiciones difieren o hay menos de tres series disponibles."
 msgid "BlueZ is not active on this system."
 msgstr "BlueZ no está activo en este sistema."
 
-#: common/local/share/hyprixe/bluetooth/bt_ui.py:160 common/local/share/hyprixe/bluetooth/bt_ui.py:188 common/local/share/hyprixe/bluetooth/bt_ui.py:208 common/local/share/hyprixe/bluetooth/bt_ui.py:436 common/local/share/hyprixe/bluetooth/bt_ui.py:447
+#: common/hyprkill/control.py:328 common/hyprkill/control.py:77 common/local/share/hyprixe/bluetooth/bt_ui.py:160 common/local/share/hyprixe/bluetooth/bt_ui.py:188 common/local/share/hyprixe/bluetooth/bt_ui.py:208 common/local/share/hyprixe/bluetooth/bt_ui.py:436 common/local/share/hyprixe/bluetooth/bt_ui.py:447
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
@@ -335,7 +331,7 @@ msgstr "Bluetooth: {num_connections} conexiones\n{device_enumerate}"
 msgid "Bookmarks added since that backup are retained; other desktop files are not restored."
 msgstr "Los marcadores se añaden desde que se mantiene esa copia de seguridad; otros archivos de escritorio no se restauran."
 
-#: common/hyprkill/control.py:136
+#: common/hyprkill/control.py:212
 msgid "Border width"
 msgstr "Ancho del borde"
 
@@ -343,7 +339,7 @@ msgstr "Ancho del borde"
 msgid "Brave preferences changed after optimization."
 msgstr "Las preferencias de Brave cambiaron después de la optimización."
 
-#: common/hyprkill/control.py:192 common/local/bin/hyprixe-brightness-popup:416 common/local/bin/hyprixe-brightness-popup:422
+#: common/hyprkill/control.py:272 common/hyprkill/control.py:338 common/local/bin/hyprixe-brightness-popup:416 common/local/bin/hyprixe-brightness-popup:422
 msgid "Brightness"
 msgstr "Brillo"
 
@@ -352,7 +348,7 @@ msgstr "Brillo"
 msgid "Brightness: {percent}%"
 msgstr "Brillo: {percent}%"
 
-#: common/hyprkill/control.py:208
+#: common/hyprkill/control.py:479 common/hyprkill/control.py:535
 msgid "Browser settings"
 msgstr "Ajustes del navegador"
 
@@ -468,7 +464,7 @@ msgstr "Cambiando la visibilidad…"
 msgid "Charging: {capacity}% · {time}"
 msgstr "Cargando: {capacity}% · {time}"
 
-#: common/hyprkill/control.py:300
+#: common/hyprkill/control.py:545
 msgid "Check restoration"
 msgstr "Simular restauración"
 
@@ -493,7 +489,7 @@ msgstr "Compruebe la conexión antes de conservar los ajustes."
 msgid "Choose a profile"
 msgstr "Elegir un perfil"
 
-#: common/hyprkill/control.py:108
+#: common/hyprkill/control.py:170
 msgid "Choose a wallpaper"
 msgstr "Elegir fondo de pantalla"
 
@@ -505,11 +501,15 @@ msgstr "Elegir la pantalla de destino"
 msgid "Choose the display to use"
 msgstr "Elegir la pantalla que se usará"
 
-#: common/hyprkill/control.py:209
+#: common/hyprkill/control.py:202
+msgid "Cinematic"
+msgstr "Cinemático"
+
+#: common/hyprkill/control.py:480
 msgid "Cleanup audit"
 msgstr "Auditoría de limpieza"
 
-#: common/hyprkill/design/notify.json:17
+#: common/hyprkill/design/notify.json:26
 msgid "Clear All"
 msgstr "Borrar todo"
 
@@ -559,6 +559,10 @@ msgstr "Cerrar ventana"
 #: common/local/share/hyprixe/network/ip_editor.py:41
 msgid "Comma-separated addresses"
 msgstr "Direcciones separadas por comas"
+
+#: common/hyprkill/control.py:197
+msgid "Compact"
+msgstr "Compacto"
 
 #: profiles/debian/install/deploy.py:190
 msgid "Component-only installation cannot deploy another component or SDDM"
@@ -694,7 +698,7 @@ msgstr "No pude guardar el perfil, vuelve a cargarlo antes de volver a intentarl
 msgid "Could not start the connection. Try again."
 msgstr "No pude iniciar la conexión."
 
-#: common/hyprkill/control.py:299
+#: common/hyprkill/control.py:544
 msgid "Create backup"
 msgstr "Crear copia de seguridad"
 
@@ -754,7 +758,7 @@ msgstr "Volumen del dispositivo"
 msgid "Devices"
 msgstr "Dispositivos"
 
-#: common/hyprkill/control.py:207 common/hyprkill/control.py:298
+#: common/hyprkill/control.py:478 common/hyprkill/control.py:543
 msgid "Diagnostics"
 msgstr "Diagnóstico"
 
@@ -762,7 +766,7 @@ msgstr "Diagnóstico"
 msgid "Disabled"
 msgstr "Desactivado"
 
-#: common/hyprkill/control.py:226
+#: common/hyprkill/control.py:283 common/hyprkill/control.py:494
 msgid "Discharge (W)"
 msgstr "Potencia de descarga (W)"
 
@@ -778,9 +782,13 @@ msgstr "Desconectado"
 msgid "Disconnecting…"
 msgstr "Desconectando…"
 
-#: common/config/hypr/lua/keybinds.lua:40 common/hyprkill/control.py:190 common/local/bin/hyprixe-display:347 common/local/bin/hyprixe-display:654
+#: common/config/hypr/lua/keybinds.lua:40 common/hyprkill/control.py:271 common/local/bin/hyprixe-display:347 common/local/bin/hyprixe-display:654
 msgid "Display projection"
 msgstr "Proyección de pantalla"
+
+#: common/hyprkill/control.py:252
+msgid "Displays"
+msgstr "Pantallas"
 
 #: common/local/bin/hyprixe-display:728
 msgid "Displays changed. Hyprland display rules were restored."
@@ -795,7 +803,7 @@ msgstr "Fuente del logotipo de la distribución: {error}"
 msgid "Distribution logo glyph resolves with its intended font family"
 msgstr "El glifo del logotipo de la distribución usa la familia tipográfica prevista"
 
-#: common/hyprkill/design/notify.json:18
+#: common/hyprkill/control.py:332 common/hyprkill/design/notify.json:29
 msgid "Do Not Disturb"
 msgstr "No molestar"
 
@@ -908,6 +916,10 @@ msgstr "Editar perfil"
 msgid "Edit this profile"
 msgstr "Editar este perfil"
 
+#: common/hyprkill/control.py:206
+msgid "Effects"
+msgstr "Efectos"
+
 #: common/local/bin/hyprixe-display:317
 msgid "Empty Hyprland reply."
 msgstr "Respuesta vacía de Hyprland."
@@ -935,7 +947,7 @@ msgstr "Introduce la clave numérica de {device}."
 msgid "Enterprise (802.1X)"
 msgstr "Empresarial (802.1X)"
 
-#: common/hyprkill/control.py:239
+#: common/hyprkill/control.py:507
 msgid "Estimated time remaining (h)"
 msgstr "Autonomía restante estimada (h)"
 
@@ -987,7 +999,7 @@ msgstr "Origen externo de las dependencias: {repository}"
 msgid "FAIL:"
 msgstr "El fracaso:"
 
-#: common/config/hypr/hyprlock.conf:53
+#: common/config/hypr/hyprlock.conf:53 common/hyprkill/design/hyprlock-shell.conf:52
 msgid "Failed ($ATTEMPTS)"
 msgstr "Error ($ATTEMPTS)"
 
@@ -1016,7 +1028,7 @@ msgstr "Tema de SDDM, traducciones de Qt 6 y sesión de UWSM en Fedora"
 msgid "Fedora profile deployed. Log in to the Hyprland (uwsm-managed) session."
 msgstr "Perfil de Fedora instalado. Inicie la sesión Hyprland (uwsm-managed)."
 
-#: common/tools/deployment.py:246 profiles/fedora/install/hyprkill_deploy.py:212
+#: common/tools/deployment.py:246 profiles/fedora/install/hyprkill_deploy.py:231
 msgid "Files changed since installation; save your edits first. Nothing restored:\n"
 msgstr "Hay archivos que cambiaron desde la instalación. Guarde sus cambios. No se restauró ningún archivo:\n"
 
@@ -1068,6 +1080,10 @@ msgstr "Servicio de atributos genéricos"
 #, python-brace-format
 msgid "Git index entry is missing or unresolved: {path}"
 msgstr "Falta la entrada del índice de Git o está sin resolver: {path}"
+
+#: common/hyprkill/control.py:284
+msgid "Graphics processors"
+msgstr "Procesadores gráficos"
 
 #: common/tools/deployment.py:68
 msgid "HOME must be an absolute canonical path"
@@ -1222,7 +1238,7 @@ msgstr "Modo incorrecto en el índice de Git para {path}. Se esperaba {expected}
 msgid "Individual streams"
 msgstr "Flujos individuales"
 
-#: common/hyprkill/control.py:136
+#: common/hyprkill/control.py:212
 msgid "Inner gaps"
 msgstr "Espaciado interior"
 
@@ -1234,7 +1250,7 @@ msgstr "Entrada"
 msgid "Install optional package swappy."
 msgstr "Instale el paquete opcional swappy."
 
-#: profiles/fedora/install/hyprkill_deploy.py:286
+#: profiles/fedora/install/hyprkill_deploy.py:305
 msgid "Install or restore HyprKILL on Fedora."
 msgstr "Instalar o restaurar HyprKILL en Fedora."
 
@@ -1282,6 +1298,10 @@ msgstr "Instalar paquetes de Debian; sudo puede solicitar su contraseña."
 #: profiles/debian/install/install.sh:92
 msgid "Installing Dolphin Qt 6, preview and device dependencies from Debian stable."
 msgstr "Instalar las dependencias de vista previa y dispositivo de Dolphin Qt 6 desde Debian estable."
+
+#: common/hyprkill/control.py:196
+msgid "Instrument"
+msgstr "Instrumentación"
 
 #: common/theme/engine.py:264
 #, python-brace-format
@@ -1366,7 +1386,7 @@ msgstr "Autorización de sincronización SDDM inválida"
 msgid "Invalid Wi-Fi password. Check its length."
 msgstr "Una contraseña Wi-Fi inválida, comprueba su longitud."
 
-#: common/hyprkill/benchmark.py:124 common/hyprkill/benchmark.py:176 common/hyprkill/cleanup.py:101 common/hyprkill/cleanup.py:89 common/hyprkill/cli.py:109 common/hyprkill/gpu.py:195 common/hyprkill/power.py:137 common/hyprkill/power.py:155 common/hyprkill/power.py:68 common/hyprkill/power.py:74 common/hyprkill/power.py:80 common/hyprkill/power.py:83 common/hyprkill/power.py:85 common/hyprkill/theme.py:74 profiles/fedora/install/hyprkill_deploy.py:263
+#: common/hyprkill/benchmark.py:124 common/hyprkill/benchmark.py:176 common/hyprkill/cleanup.py:101 common/hyprkill/cleanup.py:89 common/hyprkill/cli.py:112 common/hyprkill/design.py:30 common/hyprkill/design.py:36 common/hyprkill/design.py:40 common/hyprkill/design.py:43 common/hyprkill/gpu.py:195 common/hyprkill/power.py:143 common/hyprkill/power.py:161 common/hyprkill/power.py:70 common/hyprkill/power.py:76 common/hyprkill/power.py:82 common/hyprkill/power.py:89 common/hyprkill/power.py:91 common/hyprkill/theme.py:78 profiles/fedora/install/hyprkill_deploy.py:282
 msgid "Invalid arguments"
 msgstr "Argumentos no válidos"
 
@@ -1407,7 +1427,7 @@ msgstr "Campos de estado inválido"
 msgid "Invalid state format/preference"
 msgstr "Formatos/preferencias de estado inválidos"
 
-#: common/hyprkill/cli.py:99
+#: common/hyprkill/cli.py:102
 msgid "Invalid wallpaper link"
 msgstr "Enlace de fondo de pantalla no válido"
 
@@ -1437,7 +1457,7 @@ msgstr "¿Conservar esta disposición de pantallas?"
 msgid "Keyboard"
 msgstr "Teclado"
 
-#: common/hyprkill/control.py:296
+#: common/hyprkill/control.py:538 common/hyprkill/control.py:539
 msgid "Keyboard shortcuts"
 msgstr "Atajos de teclado"
 
@@ -1449,7 +1469,7 @@ msgstr "Kitty es el terminal predeterminado para SUPER + Return, Rofi y KDE."
 msgid "Kitty uses your system account shell: Zsh with Powerlevel10k. Reconnect the desktop session; all Hyprixe .sh scripts remain Bash."
 msgstr "Kitty utiliza el shell de su cuenta de sistema: Zsh con Powerlevel10k. Reconecta la sesión de escritorio; todos los scripts Hyprixe .sh permanecen Bash."
 
-#: common/config/wlogout/layout:4
+#: common/config/wlogout/layout:4 common/hyprkill/control.py:347
 msgid "Lock"
 msgstr "Bloquear"
 
@@ -1481,10 +1501,6 @@ msgstr "El inicio de sesión requiere la sesión Hyprland (uwsm-managed)"
 msgid "MAC address"
 msgstr "Dirección MAC"
 
-#: common/hyprkill/control.py:287
-msgid "Maintenance"
-msgstr "Mantenimiento"
-
 #: common/hyprkill/cli.py:26
 msgid "Manage the HyprKILL desktop."
 msgstr "Gestionar el escritorio HyprKILL."
@@ -1492,6 +1508,10 @@ msgstr "Gestionar el escritorio HyprKILL."
 #: common/local/share/hyprixe/network/ip_editor.py:20 common/local/share/hyprixe/network/ui.py:528
 msgid "Manual"
 msgstr "Manual"
+
+#: common/hyprkill/control.py:282
+msgid "Memory"
+msgstr "Memoria"
 
 #: common/local/share/hyprixe/bluetooth/bt_model.py:26
 msgid "Message access"
@@ -1508,6 +1528,10 @@ msgstr "Ganancia del micrófono"
 #: common/local/share/hyprixe/audio/audio_ui.py:287
 msgid "Microphone level"
 msgstr "Nivel del micrófono"
+
+#: common/hyprkill/control.py:196
+msgid "Minimal"
+msgstr "Mínimo"
 
 #: common/local/bin/hyprixe-display:365
 msgid "Mirror two displays and turn off the others"
@@ -1575,7 +1599,7 @@ msgstr "Parser nativo rechazado {name}: {detail}"
 msgid "Netmask / prefix"
 msgstr "Máscara / prefijo"
 
-#: common/local/share/hyprixe/network/ui.py:154 common/local/share/hyprixe/network/ui.py:176 common/local/share/hyprixe/network/ui.py:269 common/local/share/hyprixe/network/ui.py:568
+#: common/hyprkill/control.py:76 common/local/share/hyprixe/network/ui.py:154 common/local/share/hyprixe/network/ui.py:176 common/local/share/hyprixe/network/ui.py:269 common/local/share/hyprixe/network/ui.py:568
 msgid "Network"
 msgstr "Red"
 
@@ -1583,7 +1607,7 @@ msgstr "Red"
 msgid "Network information"
 msgstr "Información de red"
 
-#: common/config/hypr/lua/keybinds.lua:41 common/hyprkill/control.py:190
+#: common/config/hypr/lua/keybinds.lua:41 common/hyprkill/control.py:76
 msgid "Network menu"
 msgstr "Menú de red"
 
@@ -1622,6 +1646,10 @@ msgstr "NetworkManager no pudo aplicar estas configuraciones a la interfaz."
 #: common/config/hypr/lua/keybinds.lua:104
 msgid "Next window on current workspace"
 msgstr "Siguiente ventana del espacio de trabajo actual"
+
+#: common/hyprkill/control.py:342
+msgid "Night light"
+msgstr "Luz nocturna"
 
 #: common/config/hypr/waybar/configs/Frosted-Glass:116 common/local/share/hyprixe/bluetooth/bt_ui.py:297
 msgid "No Bluetooth adapter found."
@@ -1696,7 +1724,7 @@ msgstr "No se encontraron sesiones. Compruebe la instalación de las sesiones de
 msgid "No unrestored SDDM backup found"
 msgstr "No se encontró copia de seguridad de SDDM no restaurada"
 
-#: profiles/debian/install/deploy.py:243 profiles/fedora/install/fedora_deploy.py:144 profiles/fedora/install/fedora_sddm.py:90 profiles/fedora/install/hyprkill_deploy.py:337
+#: profiles/debian/install/deploy.py:243 profiles/fedora/install/fedora_deploy.py:144 profiles/fedora/install/fedora_sddm.py:90 profiles/fedora/install/hyprkill_deploy.py:356
 msgid "No unrestored backup found"
 msgstr "No se encontró refuerzo sin restaurar"
 
@@ -1720,9 +1748,17 @@ msgstr "Sin emparejar"
 msgid "Not trusted"
 msgstr "Sin confianza"
 
-#: common/hyprkill/design/notify.json:17
+#: common/hyprkill/design/notify.json:24
 msgid "Notifications"
 msgstr "Notificaciones"
+
+#: common/hyprkill/control.py:202 common/hyprkill/control.py:362
+msgid "Off"
+msgstr "Desactivado"
+
+#: common/hyprkill/control.py:362
+msgid "On"
+msgstr "Activado"
 
 #: scripts/verify.py:274
 msgid "On Fedora, install bash, jq, util-linux and python3-pillow for the Python running verify.sh."
@@ -1792,7 +1828,7 @@ msgstr "La interfaz original utiliza un enlace simbólico; restablezca ese enlac
 msgid "Original login shell is no longer valid in /etc/shells"
 msgstr "El shell de inicio de sesión original ya no es válido en /etc/shells"
 
-#: common/hyprkill/control.py:137
+#: common/hyprkill/control.py:213
 msgid "Outer gaps"
 msgstr "Espaciado exterior"
 
@@ -1803,6 +1839,10 @@ msgstr "Salida"
 #: common/local/share/hyprixe/audio/audio_ui.py:303
 msgid "Output and input devices"
 msgstr "Dispositivos de salida y entrada"
+
+#: common/hyprkill/control.py:278
+msgid "Overview"
+msgstr "Vista general"
 
 #: profiles/debian/install/sddm_theme.py:99
 msgid "PASS: installed SDDM theme, exact wallpaper, disabled InputMethod and UWSM session entry"
@@ -1857,7 +1897,7 @@ msgstr "Pista fuera de la raíz del sistema o que contenga un recorrido: "
 msgid "Perform a multimedia-key action and report the resulting volume."
 msgstr "Ejecutar la acción de una tecla multimedia y mostrar el volumen resultante."
 
-#: common/hyprkill/control.py:202
+#: common/hyprkill/control.py:473
 msgid "Performance"
 msgstr "Rendimiento"
 
@@ -1887,17 +1927,21 @@ msgstr "Reproducción"
 msgid "Port"
 msgstr "Puerto"
 
-#: common/sddm/themes/hyprixe-frosted/Main.qml:289
+#: common/hyprkill/control.py:238 common/sddm/themes/hyprixe-frosted/Main.qml:289
 msgid "Power"
 msgstr "Energía"
 
-#: common/hyprkill/cli.py:133
+#: common/hyprkill/cli.py:138
 msgid "Power automation unavailable"
 msgstr "Automatización de energía no disponible"
 
-#: common/hyprkill/control.py:167 common/hyprkill/control.py:210 common/hyprkill/control.py:227
+#: common/hyprkill/control.py:243 common/hyprkill/control.py:282 common/hyprkill/control.py:481 common/hyprkill/control.py:495
 msgid "Power profile"
 msgstr "Perfil de energía"
+
+#: common/hyprkill/control.py:202
+msgid "Precise"
+msgstr "Preciso"
 
 #: common/local/share/hyprixe/network/ip_editor.py:35
 msgid "Prefix"
@@ -1919,7 +1963,7 @@ msgstr "Conservar archivos/metadatos de visualización de Dolphin modificados an
 msgid "Preview includes the optional SDDM theme. The display manager selection is preserved."
 msgstr "La vista previa incluye el tema opcional de SDDM. Se conserva el gestor de inicio de sesión seleccionado."
 
-#: common/hyprkill/control.py:243
+#: common/hyprkill/control.py:511
 msgid "Previous benchmark series"
 msgstr "Series de medición anteriores"
 
@@ -1939,6 +1983,10 @@ msgstr "Impresora"
 #, python-brace-format
 msgid "Profile {profile}: {len_changes} files to change"
 msgstr "Perfil {profile}: archivos {len_changes} a cambiar"
+
+#: common/hyprkill/bar.py:42 common/hyprkill/control.py:26 common/hyprkill/control.py:321
+msgid "Quick controls"
+msgstr "Controles rápidos"
 
 #: common/tools/deployment.py:279
 msgid "RESTORE"
@@ -2047,11 +2095,11 @@ msgstr "Falta el archivo de Waybar requerido: {source}"
 msgid "Restart"
 msgstr "Reiniciar"
 
-#: common/hyprkill/control.py:301 common/local/share/hyprixe/network/ui.py:706
+#: common/hyprkill/control.py:546 common/local/share/hyprixe/network/ui.py:706
 msgid "Restore"
 msgstr "Restaurar"
 
-#: common/hyprkill/control.py:153
+#: common/hyprkill/control.py:228
 msgid "Restore default theme"
 msgstr "Restaurar el tema predeterminado"
 
@@ -2067,7 +2115,7 @@ msgstr "Restaurar la disposición anterior"
 msgid "Restore the packages from this transaction?"
 msgstr "¿Restaurar los paquetes de esta transacción?"
 
-#: common/hyprkill/control.py:306
+#: common/hyprkill/control.py:551
 msgid "Restore the previous desktop configuration?"
 msgstr "¿Restaurar la configuración anterior del escritorio?"
 
@@ -2097,7 +2145,7 @@ msgstr "Raíz /: {percent}% usado\n{used:.1f} / {total:.1f} GiB\nTemperatura de 
 msgid "Run installed-layout checks on Debian 13 or Fedora 45."
 msgstr "Ejecuta las comprobaciones de la instalación en Debian 13 o Fedora 45."
 
-#: profiles/fedora/install/fedora_deploy.py:171 profiles/fedora/install/hyprkill_deploy.py:302 profiles/fedora/install/install.sh:72
+#: profiles/fedora/install/fedora_deploy.py:171 profiles/fedora/install/hyprkill_deploy.py:321 profiles/fedora/install/install.sh:72
 msgid "Run the Fedora installer as your desktop user. DNF and the optional SDDM theme use sudo separately."
 msgstr "Ejecute el instalador de Fedora con su usuario habitual. DNF y el tema opcional de SDDM usan sudo por separado."
 
@@ -2193,7 +2241,7 @@ msgstr "Guardar para futuras conexiones"
 msgid "Save full screenshot"
 msgstr "Guardar una captura de toda la pantalla"
 
-#: profiles/fedora/install/hyprkill_deploy.py:198
+#: profiles/fedora/install/hyprkill_deploy.py:217
 msgid "Save personal decorations in UserConfigs/hyprkill.lua"
 msgstr "Guarde la decoración personal en UserConfigs/hyprkill.lua"
 
@@ -2309,6 +2357,14 @@ msgstr "Sesión"
 msgid "Session confirmation failed: "
 msgstr "Confirmación de sesión fallida: "
 
+#: common/hyprkill/control.py:348
+msgid "Settings"
+msgstr "Ajustes"
+
+#: common/hyprkill/control.py:207
+msgid "Show date"
+msgstr "Mostrar la fecha"
+
 #: common/local/share/hyprixe/audio/audio_ui.py:283
 msgid "Show microphone level"
 msgstr "Mostrar el nivel del micrófono"
@@ -2357,7 +2413,7 @@ msgstr "Altavoz"
 msgid "Staging directory required"
 msgstr "Se requiere un directorio de puesta en escena"
 
-#: common/hyprkill/control.py:297
+#: common/hyprkill/control.py:534
 msgid "Startup applications"
 msgstr "Aplicaciones al inicio"
 
@@ -2378,7 +2434,11 @@ msgstr "La jerarquía de la superficie no está ordenada"
 msgid "Surface outside dark neutral range: {role}"
 msgstr "Superficie fuera del rango oscuro neutro: {role}"
 
-#: common/hyprkill/control.py:222
+#: common/hyprkill/design/session-layout.json:1
+msgid "Suspend"
+msgstr "Suspender"
+
+#: common/hyprkill/control.py:490
 msgid "Swap used (MiB)"
 msgstr "Swap usada (MiB)"
 
@@ -2404,11 +2464,11 @@ msgstr "Los datos de la entidad principal del SDDM sin vínculo/sin directorio: 
 msgid "Symlinked/non-regular SDDM configuration: "
 msgstr "Configuración de SDDM sin vínculo/no regular: "
 
-#: common/hyprkill/control.py:162 common/hyprkill/control.py:210
+#: common/hyprkill/control.py:542
 msgid "System"
 msgstr "Sistema"
 
-#: common/hyprkill/bar.py:28
+#: common/hyprkill/bar.py:38
 msgid "System monitors"
 msgstr "Indicadores del sistema"
 
@@ -2416,7 +2476,7 @@ msgstr "Indicadores del sistema"
 msgid "System palette configuration mismatch"
 msgstr "Desajuste de configuración de la paleta del sistema"
 
-#: common/hyprkill/control.py:228
+#: common/hyprkill/control.py:496
 msgid "System power profile"
 msgstr "Perfil de energía del sistema"
 
@@ -2432,7 +2492,11 @@ msgstr "La raíz del sistema debe ser un camino canónico absoluto"
 msgid "System snapshot checksum mismatch"
 msgstr "No coincidencia de las imágenes instantáneas del sistema"
 
-#: common/hyprkill/control.py:225
+#: common/hyprkill/control.py:197
+msgid "Technical"
+msgstr "Técnico"
+
+#: common/hyprkill/control.py:283 common/hyprkill/control.py:493
 msgid "Temperature (°C)"
 msgstr "Temperatura (°C)"
 
@@ -2628,7 +2692,7 @@ msgstr "El escaneo fue interrumpido."
 msgid "The type of security no longer corresponds to this access point."
 msgstr "El tipo de seguridad ya no corresponde a este punto de acceso."
 
-#: common/hyprkill/control.py:106
+#: common/hyprkill/control.py:168
 msgid "Theme"
 msgstr "Tema"
 
@@ -2688,7 +2752,7 @@ msgstr "Se agotó el tiempo. NetworkManager está restaurando los ajustes anteri
 msgid "Toggle pseudotiling"
 msgstr "Alternar el mosaico simulado"
 
-#: common/hyprkill/control.py:230
+#: common/hyprkill/control.py:498
 msgid "Top processes (PSS MiB)"
 msgstr "Procesos con más consumo (PSS en MiB)"
 
@@ -2856,7 +2920,7 @@ msgstr "Use el Flake de Hyprixe y Home Manager en NixOS. Consulte docs/wiki/NixO
 msgid "Use the primary display only"
 msgstr "Usar solo la pantalla principal"
 
-#: common/hyprkill/control.py:220
+#: common/hyprkill/control.py:488
 msgid "Used memory (MiB)"
 msgstr "Memoria usada (MiB)"
 
@@ -2876,7 +2940,7 @@ msgstr "Verificar el perfil de Hyprixe para Fedora."
 msgid "Visible to nearby devices"
 msgstr "Visible para dispositivos cercanos"
 
-#: common/local/bin/hyprixe-audio:46 common/local/share/hyprixe/audio/audio_ui.py:279
+#: common/hyprkill/control.py:335 common/local/bin/hyprixe-audio:46 common/local/share/hyprixe/audio/audio_ui.py:279
 msgid "Volume"
 msgstr "Volumen"
 
@@ -2900,7 +2964,7 @@ msgstr "ADVERTENCIA: papel pintado seleccionado no está disponible; utilizar pa
 msgid "Waiting for a connected display."
 msgstr "Esperando una pantalla conectada."
 
-#: common/hyprkill/control.py:121
+#: common/hyprkill/control.py:183
 msgid "Wallpaper"
 msgstr "Fondo de pantalla"
 
@@ -2959,13 +3023,17 @@ msgstr "Vigilando el portapapeles en la pantalla {display}."
 msgid "Waybar files installed; restart waybar.service from the active UWSM session."
 msgstr "Files de Waybar instalados; reiniciar waybar.service desde la sesión activa de UWSM."
 
-#: common/hyprkill/control.py:135
+#: common/hyprkill/control.py:211
 msgid "Waybar height"
 msgstr "Altura de Waybar"
 
 #: profiles/fedora/install/fedora_verify.py:76
 msgid "Waybar lacks required Hyprixe capabilities. Use --build-runtime."
 msgstr "Waybar no incluye las funciones que requiere Hyprixe. Use --build-runtime."
+
+#: common/hyprkill/control.py:200
+msgid "Waybar layout"
+msgstr "Diseño de Waybar"
 
 #: common/config/hypr/scripts/WaybarStartup.sh:9
 msgid "Waybar requires an active UWSM graphical session. Select \"Hyprland (uwsm-managed)\" in SDDM."
@@ -2979,6 +3047,10 @@ msgstr "El enchufe de Wayland {display} se ha ido."
 #: common/sddm/themes/hyprixe-frosted/Main.qml:166
 msgid "Welcome back"
 msgstr "Te damos la bienvenida"
+
+#: common/hyprkill/control.py:325
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 #: common/local/share/hyprixe/network/backend.py:24
 msgid "Wi-Fi authentication failed. Check the password and try again."
@@ -3012,7 +3084,7 @@ msgstr "Contraseña de Wi-Fi"
 msgid "Wi-Fi profile"
 msgstr "Profiles de conexión Wi-Fi"
 
-#: common/hyprkill/control.py:135
+#: common/hyprkill/control.py:211
 msgid "Window opacity"
 msgstr "Opacidad de las ventanas"
 

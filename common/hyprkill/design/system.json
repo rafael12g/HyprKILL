@@ -1,20 +1,141 @@
 {
   "palette": {
-    "background": "#080808", "surface": "#171717", "surface_alt": "#202020",
-    "foreground": "#e7e4de", "foreground_muted": "#a3a3a3",
-    "accent": "#ff5360", "accent_alt": "#80a5bd", "border": "#606060",
-    "border_focus": "#9b9891", "border_secondary": "#620c16",
-    "success": "#78b892", "warning": "#e8a134", "error": "#ff8aa7",
-    "selection": "#781927", "workspace": "#620c16"
+    "background": "#090909",
+    "surface": "#1b1b1b",
+    "surface_alt": "#242424",
+    "foreground": "#e8e4db",
+    "foreground_muted": "#989898",
+    "accent": "#f06a77",
+    "accent_alt": "#87a7bd",
+    "border": "#303030",
+    "border_focus": "#b6aea2",
+    "border_secondary": "#751322",
+    "success": "#82b29a",
+    "warning": "#d6a14b",
+    "error": "#ff8aa7",
+    "selection": "#3d2226",
+    "workspace": "#302629",
+    "carbon": "#141414",
+    "muted": "#666666",
+    "blood": "#d51b32"
   },
   "themes": {
     "inferno": {},
-    "monochrome": {"accent": "#e7e4de", "accent_alt": "#b7b7b7", "border_focus": "#e7e4de", "border_secondary": "#343434", "selection": "#454545", "workspace": "#343434"},
-    "industrial": {"accent": "#ffad72", "accent_alt": "#b1bfcc", "border_focus": "#f08332", "border_secondary": "#502b14", "selection": "#5e301a", "workspace": "#502b14"},
-    "cold-steel": {"accent": "#98c8e8", "accent_alt": "#b2c2d5", "border_focus": "#75bce7", "border_secondary": "#203b51", "selection": "#28445a", "workspace": "#203b51"},
+    "heresy": {
+      "background": "#10090c",
+      "carbon": "#1b1116",
+      "surface": "#25181e",
+      "surface_alt": "#32222a",
+      "accent": "#f793a6",
+      "blood": "#ac2946",
+      "selection": "#492833",
+      "workspace": "#38232d"
+    },
+    "violence": {
+      "background": "#101111",
+      "carbon": "#191a19",
+      "surface": "#222421",
+      "surface_alt": "#292d29",
+      "accent": "#f1ab70",
+      "blood": "#bb662f",
+      "border_focus": "#d1a878",
+      "selection": "#413224",
+      "workspace": "#353029"
+    },
+    "fraud": {
+      "background": "#0a1014",
+      "carbon": "#11191f",
+      "surface": "#172127",
+      "surface_alt": "#212e35",
+      "accent": "#a5d0e7",
+      "blood": "#5e99b7",
+      "border_focus": "#93aebc",
+      "selection": "#253b4a",
+      "workspace": "#243541"
+    },
+    "limbo": {
+      "background": "#ece7de",
+      "carbon": "#e0dbd2",
+      "surface": "#f5f0e8",
+      "surface_alt": "#ded8cd",
+      "foreground": "#24211e",
+      "foreground_muted": "#514b46",
+      "muted": "#79716a",
+      "accent": "#862339",
+      "accent_alt": "#36556b",
+      "border": "#c0b9ad",
+      "border_focus": "#635951",
+      "border_secondary": "#cfacae",
+      "blood": "#ab253a",
+      "selection": "#dbc0c1",
+      "workspace": "#d8d0c4",
+      "error": "#8c1f3a",
+      "success": "#315642",
+      "warning": "#70460b"
+    },
+    "monochrome": {
+      "accent": "#e7e4de",
+      "accent_alt": "#b7b7b7",
+      "border_focus": "#e7e4de",
+      "border_secondary": "#343434",
+      "selection": "#454545",
+      "workspace": "#343434"
+    },
+    "industrial": {
+      "accent": "#ffad72",
+      "accent_alt": "#b1bfcc",
+      "border_focus": "#f08332",
+      "border_secondary": "#502b14",
+      "selection": "#5e301a",
+      "workspace": "#502b14"
+    },
+    "cold-steel": {
+      "accent": "#98c8e8",
+      "accent_alt": "#b2c2d5",
+      "border_focus": "#75bce7",
+      "border_secondary": "#203b51",
+      "selection": "#28445a",
+      "workspace": "#203b51"
+    },
     "dynamic": {}
   },
-  "type": {"mono": "JetBrains Mono", "heading": "Sans Condensed", "icons": "Symbols Nerd Font Mono"},
-  "geometry": {"border": 1, "inner": 3, "outer": 8, "corner": 0, "bar": 28, "compact_bar": 24, "terminal_padding": 10},
-  "motion": {"curve": [[0.18, 0.8], [0.27, 1]], "balanced": 1.8, "performance": 2.5}
+  "type": {
+    "mono": "JetBrains Mono",
+    "heading": "Noto Sans",
+    "icons": "Symbols Nerd Font Mono",
+    "ui": "Noto Sans",
+    "body_size": 13,
+    "readout_size": 11
+  },
+  "geometry": {
+    "border": 1,
+    "inner": 4,
+    "outer": 8,
+    "corner": 0,
+    "bar": 32,
+    "compact_bar": 28,
+    "terminal_padding": 12,
+    "hairline": 2,
+    "xxs": 4,
+    "xs": 8,
+    "sm": 12,
+    "md": 16,
+    "lg": 24,
+    "xl": 32
+  },
+  "motion": {
+    "curve": [
+      [
+        0.18,
+        0.82
+      ],
+      [
+        0.28,
+        1
+      ]
+    ],
+    "balanced": 1.4,
+    "performance": 2.4,
+    "transition": 100
+  }
 }

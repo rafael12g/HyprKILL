@@ -14,19 +14,37 @@ def configuration(base, prefs, design):
     result = json.loads(base.read_text())
     geometry = design['geometry']
     eco = prefs['profile'] == 'eco'
-    result.update(height=prefs.get('bar', geometry['compact_bar' if eco else 'bar']),
-                  **{'margin-left': 0, 'margin-right': 0, 'margin-top': 0, 'fixed-center': True})
-    result['modules-center'] = ['clock#time', 'clock#date']
-    # Preserve the taskbar, the original tray drawer and every system control.
-    result['modules-left'] = ['hyprland/workspaces', 'cpu', 'memory', 'custom/temperature', 'wlr/taskbar', 'group/traygroup']
-    result['modules-right'] = ['group/meters', 'custom/profile', 'network', 'bluetooth', 'pulseaudio', 'backlight',
-                               'battery', 'custom/discharge', 'custom/notifications', 'custom/power']
+    layout = prefs.get('layout', 'instrument')
+    compact = eco or layout in ('compact', 'minimal')
+    result.update(height=prefs.get('bar', geometry['compact_bar' if compact else 'bar']),
+                  **{'margin-left': 0, 'margin-right': 0, 'margin-top': 0, 'fixed-center': True,
+                     'name': layout})
+    result['modules-center'] = ['clock#time']
+    if prefs.get('date', True) and layout in ('instrument', 'technical'):
+        result['modules-center'].append('clock#date')
+    result['modules-left'] = ['custom/launcher', 'hyprland/workspaces', 'wlr/taskbar',
+                              'group/traygroup', 'group/meters']
+    result['modules-right'] = ['network', 'bluetooth', 'pulseaudio', 'backlight', 'battery',
+                               'custom/discharge', 'custom/profile', 'custom/notifications',
+                               'custom/quick', 'custom/power']
     result['group/meters'] = {
-        'orientation': 'horizontal', 'drawer': {'click-to-reveal': True, 'transition-duration': 0 if eco else 80},
+        'orientation': 'horizontal',
+        'drawer': {'click-to-reveal': True, 'transition-duration': 0 if eco else design['motion']['transition']},
         'modules': ['custom/meters', 'idle_inhibitor'],
     }
+    meters = ['cpu', 'memory', 'custom/temperature']
+    target = result['modules-left'] if layout == 'technical' else result['group/meters']['modules']
+    target.extend(meters)
     result['custom/meters'] = {'format': '≡', 'tooltip-format': _('System monitors')}
     executable = '"$HOME/.local/bin/hyprkill"'
+    result['custom/launcher'] = {'format': 'HyprKILL', 'tooltip-format': _('Applications'),
+                                 'on-click': '"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/RofiLauncher.sh"'}
+    result['custom/quick'] = {'format': '⊞', 'tooltip-format': _('Quick controls'),
+                               'on-click': executable + ' control --quick'}
+    result['hyprland/workspaces']['format'] = '{icon} {name}'
+    result['hyprland/workspaces']['format-icons'] = {
+        'active': '▰', 'empty': '·', 'urgent': '!', 'default': '▪',
+    }
     result['custom/profile'] = {'exec': executable + ' power status --waybar',
                                 'interval': 'once', 'return-type': 'json',
                                 'on-click': executable + ' control'}
@@ -51,12 +69,48 @@ def configuration(base, prefs, design):
         result['custom/temperature']['interval'] = 30
         result['battery']['interval'] = 60
         result['network']['interval'] = 15
+    hidden = set(design['hidden_modules'])
+    for modules in ('modules-left', 'modules-right'):
+        result[modules] = [item for item in result[modules] if item not in hidden]
+    result['group/meters']['modules'] = [item for item in result['group/meters']['modules'] if item not in hidden]
+    if 'custom/traylauncher' in hidden:
+        result['modules-left'].remove('group/traygroup')
+    return result
+
+
+def output_layout(config, name=None, width=None):
+    result = json.loads(json.dumps(config))
+    if name:
+        result['output'] = name
+    small = width is not None and width < 1050
+    if small or result['name'] in ('compact', 'minimal'):
+        if 'clock#date' in result['modules-center']:
+            result['modules-center'].remove('clock#date')
+        drawer = result['group/meters']['modules']
+        for modules, items in (
+            (result['modules-right'], ('bluetooth', 'backlight', 'custom/discharge')),
+            (result['modules-left'], ('cpu', 'memory', 'temperature', 'custom/temperature')),
+        ):
+            for item in items:
+                if item in modules:
+                    modules.remove(item)
+                    drawer.append(item)
+        result['custom/launcher']['format'] = 'HK'
+        result['hyprland/workspaces']['format'] = '{name}'
+        result['network']['format-wifi'] = ''
+        result['pulseaudio']['format'] = ' {volume}%'
+    if result['name'] == 'minimal' and 'wlr/taskbar' in result['modules-left']:
+        result['modules-left'].remove('wlr/taskbar')
+        result['group/traygroup']['modules'].append('wlr/taskbar')
     return result
 
 
 def native_eco_sensors(config, sysfs=Path('/sys/class')):
     """Use native readers when the machine exposes unambiguous sensors."""
-    for chip in sorted((sysfs / 'hwmon').glob('hwmon*')):
+    sensors = next((modules for modules in (config['modules-left'], config['group/meters']['modules'])
+                    if 'custom/temperature' in modules), [])
+    chips = sorted((sysfs / 'hwmon').glob('hwmon*')) if sensors else []
+    for chip in chips:
         try:
             if (chip / 'name').read_text().strip() != 'coretemp':
                 continue
@@ -69,10 +123,9 @@ def native_eco_sensors(config, sysfs=Path('/sys/class')):
                         'critical-threshold': 90, 'format-warning': ' {temperatureC}°C',
                         'format-critical': ' {temperatureC}°C',
                     }
-                    left = config['modules-left']
-                    left[left.index('custom/temperature')] = 'temperature'
+                    sensors[sensors.index('custom/temperature')] = 'temperature'
                     break
-            if 'temperature' in config['modules-left']:
+            if 'temperature' in sensors:
                 break
         except OSError:
             continue
@@ -86,7 +139,8 @@ def native_eco_sensors(config, sysfs=Path('/sys/class')):
     if len(batteries) == 1 and (batteries[0] / 'power_now').is_file():
         battery = config['battery']
         battery['format-discharging'] = battery['format'] + ' {power:.1f} W'
-        config['modules-right'].remove('custom/discharge')
+        if 'custom/discharge' in config['modules-right']:
+            config['modules-right'].remove('custom/discharge')
 
 
 def launch(binary, base, style):
@@ -101,22 +155,8 @@ def launch(binary, base, style):
         monitors = []
     # Narrow or highly scaled displays keep primary controls visible and put
     # secondary controls in the existing click-to-reveal meter drawer.
-    configs = []
-    for monitor in monitors:
-        if monitor.get('disabled'):
-            continue
-        per_output = json.loads(json.dumps(config))
-        per_output['output'] = monitor['name']
-        if monitor['width'] / monitor['scale'] < 1050:
-            secondary = [name for name in ('bluetooth', 'backlight', 'custom/discharge')
-                         if name in per_output['modules-right']]
-            per_output['modules-right'] = [item for item in config['modules-right'] if item not in secondary]
-            per_output['group/meters']['modules'].extend(secondary)
-            per_output['modules-center'].remove('clock#date')
-            temperature = 'temperature' if 'temperature' in per_output['modules-left'] else 'custom/temperature'
-            per_output['modules-left'].remove(temperature)
-            per_output['group/meters']['modules'].append(temperature)
-        configs.append(per_output)
-    path = stable_config(json.dumps([translate_waybar(item) for item in configs] if configs
-                                    else translate_waybar(config), ensure_ascii=False))
+    configs = [output_layout(config, monitor['name'], monitor['width'] / monitor['scale'])
+               for monitor in monitors if not monitor.get('disabled')]
+    data = [translate_waybar(item) for item in configs] if configs else translate_waybar(output_layout(config))
+    path = stable_config(json.dumps(data, ensure_ascii=False))
     os.execv(binary, [binary, '-c', path, '-s', style])

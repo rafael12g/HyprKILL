@@ -1,0 +1,10 @@
+* { font: "@ui@ 11"; }
+window { border: 2px 1px 1px; border-color: @inferno-mark; }
+mainbox { padding: @md@px; spacing: @xs@px; }
+inputbar { padding: 8px 12px; border: 0px 0px 1px; border-color: @inferno-focus; }
+textbox-prompt-colon { str: "›"; }
+listview { padding: 0; spacing: 4px; border: 0; }
+element { padding: 8px; spacing: 12px; border: 0px 0px 0px 2px; border-color: transparent; }
+element selected.normal, element selected.active, element selected.urgent { border-color: @inferno-mark; }
+element-icon { size: 20px; }
+scrollbar { handle-width: 4px; }

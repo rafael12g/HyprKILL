@@ -7,3 +7,8 @@
 @define-color hx_selection @selection@;
 @define-color hx_error @error@;
 @define-color hx_border @border@;
+@define-color hx_carbon @carbon@;
+@define-color hx_blood @blood@;
+@define-color hx_accent_alt @accent_alt@;
+@define-color hx_warning @warning@;
+@define-color hx_success @success@;

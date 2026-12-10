@@ -1,22 +1,68 @@
-/* Optional scoped GTK3/GTK4 palette. */
-.hyprkill { background: @background@; color: @foreground@; font-family: "@mono@", monospace; }
-.hyprkill headerbar, .hyprkill entry, .hyprkill combobox button, .hyprkill button {
-    background: @surface@; color: @foreground@; border: 1px solid @border@; border-radius: @corner@px;
-    box-shadow: none; text-shadow: none;
+.hyprkill {
+    background: @background@;
+    color: @foreground@;
+    font-family: "@ui@", sans-serif;
+    font-size: @body_size@px;
+}
+.hyprkill .masthead, .hyprkill .navigation { background: @carbon@; }
+.hyprkill .masthead { border-top: @hairline@px solid @blood@; border-bottom: 1px solid @border@; }
+.hyprkill .navigation { border-right: 1px solid @border@; padding: @xs@px; }
+.hyprkill .navigation row {
+    border-left: @hairline@px solid transparent;
+    padding: @xs@px @sm@px;
+    color: @foreground_muted@;
+}
+.hyprkill .navigation row:hover { background: @surface@; color: @foreground@; }
+.hyprkill .navigation row:selected {
+    background: @surface_alt@;
+    border-left-color: @blood@;
+    color: @foreground@;
+}
+.hyprkill .brand { font-family: "@heading@", sans-serif; font-weight: 800; font-size: 17px; }
+.hyprkill .page-title { font-family: "@heading@", sans-serif; font-weight: 800; font-size: 28px; }
+.hyprkill .metric-card.primary { border-top-color: @blood@; }
+.hyprkill .metric-card {
+    background: @surface@;
+    border-top: @hairline@px solid @border_focus@;
+    padding: @sm@px @md@px;
+}
+.hyprkill .metric-label, .hyprkill .dim-label { color: @foreground_muted@; }
+.hyprkill .metric-value { font-family: "@mono@", monospace; font-weight: bold; font-size: 20px; }
+.hyprkill .diagnostic { font-family: "@mono@", monospace; font-size: 12px; }
+.hyprkill button, .hyprkill entry, .hyprkill combobox button {
+    background: @surface@;
+    color: @foreground@;
+    border: @border_width@px solid @border@;
+    border-radius: @corner@px;
+    box-shadow: none;
+    text-shadow: none;
+    padding: @xs@px @sm@px;
 }
 .hyprkill button:hover, .hyprkill button:focus, .hyprkill entry:focus {
-    border-color: @border_focus@; background: @surface_alt@;
+    border-color: @border_focus@;
+    background: @surface_alt@;
 }
-.hyprkill .suggested-action, .hyprkill row:selected, .hyprkill selection {
-    background: @selection@; color: @foreground@;
-}
+.hyprkill button:disabled, .hyprkill entry:disabled { color: @muted@; }
+.hyprkill .suggested-action, .hyprkill selection { background: @selection@; color: @foreground@; }
 .hyprkill .error { color: @error@; }
-.hyprkill .dim-label { color: @foreground_muted@; }
-
-.hyprkill checkbutton check {
-    background: @surface@; color: @foreground@; border: 1px solid @border@; border-radius: 0;
+.hyprkill checkbutton check, .hyprkill switch {
+    background: @surface@;
+    color: @foreground@;
+    border: 1px solid @border@;
+    border-radius: @corner@px;
 }
-.hyprkill checkbutton check:checked {
-    background: @selection@; border-color: @border_focus@;
+.hyprkill checkbutton check:checked, .hyprkill switch:checked {
+    background: @selection@;
+    border-color: @border_focus@;
 }
+.hyprkill scale trough { background: @surface_alt@; min-height: @xs@px; border-radius: 0; }
+.hyprkill scale highlight { background: @blood@; border-radius: 0; }
+.hyprkill scale slider {
+    background: @foreground@;
+    border: 1px solid @border_focus@;
+    border-radius: 0;
+    min-height: @md@px;
+    min-width: @sm@px;
+}
+.hyprkill scrollbar slider { background: @muted@; border-radius: 0; }
 .hyprkill .wallpaper-preview { border: 1px solid @border@; }

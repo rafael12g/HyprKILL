@@ -62,14 +62,17 @@ def validate(config, *, theme_dir=None):
     rows = layout_objects((folder / 'layout').read_text())
     expected = [dict(label=name, action='hyprixe-session ' + name, text=name.capitalize(), keybind=key)
                 for name, key in zip(ACTIONS, ('l', 'e', 's', 'r'))]
+    overlay = theme_dir is not None and Path(theme_dir).parts[-3:] == ('hyprkill', 'theme', 'current')
+    if overlay:
+        expected.insert(1, dict(label='suspend', action='hyprixe-session suspend', text='Suspend', keybind='u'))
     if rows != expected:
-        raise ValueError('Expected only Lock | Logout | Shutdown | Reboot with their fixed actions')
+        raise ValueError('Unexpected session menu actions or keyboard shortcuts')
     css = (folder / 'style.css').read_text()
     if any('bind "' + key + '"' not in css for key in ('Left', 'Right', 'Up', 'Down', 'Return', 'KP_Enter')):
         raise ValueError('Wlogout GTK keyboard navigation bindings are missing')
     icons = re.findall(r'url\("([^"]+)"\)', css)
-    if set(icons) != {'icons/' + name + '.svg' for name in ACTIONS}:
-        raise ValueError('The four local Wlogout icons must resolve')
+    if set(icons) != {'icons/' + row['label'] + '.svg' for row in expected}:
+        raise ValueError('The local Wlogout icons must resolve')
     for name in icons:
         ET.parse(folder / name)
     # Source paint may only use the unresolved token. Installed paint may use
@@ -77,7 +80,8 @@ def validate(config, *, theme_dir=None):
     expected_import = str(Path(theme_dir) / 'wlogout.css') if theme_dir is not None else '@HYPRIXE_THEME@/wlogout.css'
     imports = re.findall(r'@import\s+"([^"]+)"\s*;', css)
     audited = re.sub(r'@import\s+"' + re.escape(expected_import) + r'"\s*;', '', css)
-    if re.search(r'/home/|Virtual-1|killall|pkill|hibernate|suspend', audited + str(rows), re.I):
+    unsupported = r'/home/|Virtual-1|killall|pkill|hibernate'
+    if re.search(unsupported, audited + str(rows), re.I):
         raise ValueError('Machine-specific path or unsupported session action')
     if imports != [expected_import]:
         raise ValueError('Unexpected dynamic Wlogout import; expected the target theme cache')

@@ -14,6 +14,8 @@ from hyprixe_i18n import _
 
 
 PROFILES = {'eco': 'power-saver', 'balanced': 'balanced', 'performance': 'performance'}
+BAR_LAYOUTS = ('instrument', 'minimal', 'compact', 'technical')
+EFFECTS = ('off', 'precise', 'cinematic')
 SERVICE = 'org.freedesktop.UPower.PowerProfiles'
 OBJECT = '/org/freedesktop/UPower/PowerProfiles'
 MODE = re.compile(r'(\d+x\d+)@(\d+(?:\.\d+)?)Hz')
@@ -78,7 +80,11 @@ def validate_settings(prefs):
         if key == 'mode':
             if not isinstance(value, dict) or set(value) != {'output', 'mode'} or not OUTPUT.fullmatch(value['output']) or not MODE.fullmatch(value['mode'] + 'Hz'):
                 raise ValueError(_('Invalid arguments'))
-        elif key in ('animations', 'auto'):
+        elif key == 'layout' and value in BAR_LAYOUTS:
+            continue
+        elif key == 'effects' and value in EFFECTS:
+            continue
+        elif key in ('animations', 'auto', 'date'):
             if type(value) is not bool:
                 raise ValueError(_('Invalid arguments'))
         elif key not in SETTINGS or type(value) not in ((int, float) if key in ('opacity', 'refresh') else (int,)) or not SETTINGS[key][0] <= value <= SETTINGS[key][1]:
@@ -166,7 +172,7 @@ def reconfigure(*, profile=None, settings=None, sync_system=False, offline=False
                 errors = parse_config_errors(run('hyprctl', 'configerrors', '-j'))
                 if errors:
                     raise ValueError('\n'.join(errors))
-                if profile or settings and 'bar' in settings:
+                if profile or settings and {'bar', 'layout', 'date'}.intersection(settings):
                     run('systemctl', '--user', 'try-restart', 'waybar.service')
         except BaseException:
             if before is None:

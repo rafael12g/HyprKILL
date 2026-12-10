@@ -34,8 +34,8 @@ def digest(data):
 
 
 def content(home, roots):
-    design = Design()
     config, data = roots['config'], roots['data']
+    design = Design(config=config)
     app = data / 'hyprkill'
     hypr = config / 'hypr'
     cache = roots['cache'] / 'hyprkill/theme/current'
@@ -56,7 +56,7 @@ def content(home, roots):
                 .replace('@WALLPAPER_PATH@', str(app / 'current-wallpaper')))
 
     for path in sorted(APP.rglob('*')):
-        if path.is_file() and (path.suffix in ('.py', '.json', '.jpg', '.css', '.conf', '.lua', '.rasi') and not path.name.endswith('.pyc')):
+        if path.is_file() and (path.suffix in ('.py', '.json', '.jpg', '.css', '.conf', '.lua', '.rasi', '.svg') and not path.name.endswith('.pyc')):
             put(app / path.relative_to(APP), path.read_bytes())
     for name in ('engine.py', 'hyprland_errors.py', 'wallust.toml', 'raw.json', 'defaults/frosted-glass.json'):
         put(app / 'theme-engine' / name, (RESOURCES / name).read_bytes())
@@ -95,6 +95,7 @@ if personal then
   personal:close()
   dofile(base .. "UserConfigs/hyprkill.lua")
 end
+HYPRKILL_ENFORCE_ECO()
 ''')
     keybinds = hypr / 'lua/keybinds.lua'
     put(keybinds, upstream(keybinds))
@@ -107,15 +108,32 @@ end
     for path in sorted(hypr_path for hypr_path in normal if hypr_path.is_relative_to(hypr / 'rofi') and hypr_path.suffix == '.rasi'):
         text = upstream(path).replace(str(old_cache), str(cache)).replace(str(old_wallpaper), str(app / 'current-wallpaper'))
         text = re.sub(r'(border-radius:\s*)[^;]+;', r'\g<1>0px;', text)
+        if path.name == 'Frosted-Glass-Common.rasi':
+            text += '\n' + visual('rofi-shell.rasi')
+        if path.name == 'Frosted-Glass-Launcher.rasi':
+            text += '\n' + visual('rofi-launcher.rasi')
         put(path, text)
     kitty = config / 'kitty/kitty.conf'
     kitty_text = upstream(kitty).replace(str(old_cache), str(cache)).replace('background_opacity 0.92', 'background_opacity 1.0')
+    kitty_text = re.sub(r'^font_family .*$', 'font_family ' + design.system['type']['mono'],
+                        kitty_text, flags=re.MULTILINE)
+    kitty_text = re.sub(r'^window_padding_width .*$', f"window_padding_width {design.system['geometry']['terminal_padding']}",
+                        kitty_text, flags=re.MULTILINE)
     put(kitty, kitty_text + '\nglobinclude conf.d/*.conf\n')
-    logout = config / 'wlogout/style.css'
-    text = upstream(logout).replace(str(old_cache), str(cache))
-    text = re.sub(r'border-radius: \d+px;', 'border-radius: 0;', text)
-    text = text.replace('0.76', '0.97').replace('0.12', '0.75', 1)
-    put(logout, text)
+    put(config / 'wlogout/style.css', visual('session.css'))
+    layout = config / 'wlogout/layout'
+    first, rest = upstream(layout).split('}\n', 1)
+    suspend = (APP / 'design/session-layout.json').read_text().strip()
+    put(layout, first + '}\n' + suspend + '\n' + rest)
+    for action in ('lock', 'suspend', 'logout', 'shutdown', 'reboot'):
+        icon = (APP / 'design/icons' / f'{action}.svg').read_text()
+        put(config / 'wlogout/icons' / f'{action}.svg',
+            icon.replace('currentColor', design.palette('inferno')['foreground']))
+    session = home / '.local/bin/hyprixe-session'
+    text = upstream(session).replace("'reboot': _('Restart')", "'reboot': _('Restart'), 'suspend': _('Suspend')")
+    text = text.replace("'reboot': ['systemctl', 'reboot']", "'reboot': ['systemctl', 'reboot'], 'suspend': ['systemctl', 'suspend']")
+    text = text.replace("'--buttons-per-row', '4'", "'--buttons-per-row', '5'").replace("'shutdown', 'reboot'))", "'shutdown', 'reboot', 'suspend'))")
+    put(session, text, 0o755)
     put(config / 'swaync/style.css', visual('swaync-style.css'))
     put(config / 'swaync/config.json', (APP / 'design/notify.json').read_bytes())
     # Keep localization at runtime, using the locale inherited from UWSM.
@@ -163,7 +181,8 @@ if [[ ${HYPRKILL_GREETING:-0} == 1 && -t 1 ]]; then
   autoload -Uz add-zsh-hook
   function _hyprkill_greeting() {
     add-zsh-hook -d precmd _hyprkill_greeting
-    print -P '%F{red}HyprKILL%f · Fedora · Hyprland'
+    print -P '%F{red}╷%f  %BHyprKILL%b'
+  print -P '%F{red}╵%f  Inferno Premium'
   }
   add-zsh-hook precmd _hyprkill_greeting
 fi

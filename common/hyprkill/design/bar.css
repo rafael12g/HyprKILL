@@ -1,37 +1,71 @@
 @import "@THEME_PATH@/waybar.css";
+
 * {
     font-family: "@mono@", "@icons@", "FontAwesome", monospace;
-    font-size: 11px;
-    font-weight: bold;
+    font-size: @readout_size@px;
     border-radius: 0;
     box-shadow: none;
     text-shadow: none;
     min-height: 0;
 }
-window#waybar { background: @hx_background; border-bottom: 1px solid @hx_border; }
+
+window#waybar {
+    color: @hx_foreground;
+    background: @hx_background;
+    border-bottom: @border_width@px solid @hx_border;
+}
+
+#custom-launcher {
+    font-family: "@heading@", sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 0 @sm@px;
+    background: @hx_carbon;
+    border-left: @hairline@px solid @hx_blood;
+}
+
+#workspaces { margin: 0 @xxs@px; }
 #workspaces button, #taskbar button {
     background: transparent;
     color: @hx_foreground_muted;
     border: 0;
-    border-bottom: 2px solid transparent;
-    padding: 0 5px;
+    border-bottom: @hairline@px solid transparent;
+    padding: 0 @xs@px;
 }
+#workspaces button.empty { color: @hx_foreground_muted; }
+#workspaces button.persistent:not(.empty), #taskbar button.active { color: @hx_foreground; }
 #workspaces button.active, #taskbar button.active {
     background: @hx_workspace;
     color: @hx_foreground;
-    border-bottom-color: @hx_border_focus;
+    border-bottom-color: @hx_blood;
 }
 #workspaces button.urgent { color: @hx_background; background: @hx_error; }
-#workspaces button:hover, #taskbar button:hover { color: @hx_foreground; background: @hx_selection; }
+#workspaces button:hover, #workspaces button:focus, #taskbar button:hover,
+#taskbar button:focus { color: @hx_foreground; background: @hx_surface_alt; }
+
 #custom-traylauncher, #custom-meters, #custom-power, #custom-notifications, #custom-profile,
 #temperature, #custom-temperature, #custom-discharge, #memory, #cpu, #clock, #idle_inhibitor,
-#bluetooth, #backlight, #battery, #network, #pulseaudio, #tray, #mpris, #window, #submap {
+#bluetooth, #backlight, #battery, #network, #pulseaudio, #tray, #mpris, #window, #submap,
+#custom-quick { padding: 0 @xs@px; }
+#custom-traylauncher, #custom-meters, #clock.date { color: @hx_foreground_muted; }
+#clock.time {
+    background: @hx_carbon;
     color: @hx_foreground;
-    padding: 0 5px;
-    border-left: 1px solid @hx_surface_alt;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 0 @sm@px;
+    border-left: @border_width@px solid @hx_border;
 }
-#clock.time { background: @hx_surface_alt; color: @hx_foreground; padding: 0 9px; }
-#custom-power { background: @hx_workspace; color: @hx_foreground; padding: 0 8px; }
+#custom-profile { color: @hx_accent_alt; font-weight: 700; }
+#custom-quick {
+    color: @hx_foreground;
+    background: @hx_surface_alt;
+    border-bottom: @hairline@px solid @hx_blood;
+    font-size: 15px;
+}
+#custom-launcher:hover, #custom-meters:hover, #custom-quick:hover, #custom-profile:hover,
+#network:hover, #bluetooth:hover, #pulseaudio:hover, #backlight:hover, #custom-power:hover,
+#custom-notifications:hover { background: @hx_selection; }
 #custom-notifications.pending { color: @hx_accent; }
 #custom-notifications.dnd, #custom-temperature.unavailable, #custom-profile.unavailable,
 #bluetooth.disabled, #network.disconnected, #pulseaudio.muted { color: @hx_foreground_muted; }
