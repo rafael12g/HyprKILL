@@ -64,7 +64,7 @@ class AssetTests(unittest.TestCase):
     def test_wallpaper_pair_dimensions(self):
         from PIL import Image
         images = sorted((ROOT / 'common/hyprkill/wallpapers').glob('*.jpg'))
-        self.assertEqual(len(images), 12)
+        self.assertEqual(len(images), 14)
         for path in images:
             height = int(path.stem.split('-')[-1])
             with Image.open(path) as image:

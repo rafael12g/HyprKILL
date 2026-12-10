@@ -89,11 +89,11 @@ hyprkill-theme verify
 hyprkill-theme default
 ```
 
-Le choix du fond utilise les six compositions livrées en 1080p et 1440p.
+Le choix du fond utilise les sept compositions livrées en 1080p et 1440p.
 Le centre de contrôle ouvre par défaut ce dossier. Le moteur génère et
 valide les nouvelles couleurs avant de les publier. Les erreurs d’image,
 d’extraction et de rechargement préservent la génération précédente.
-Les six compositions sont dessinées en caractères ASCII et précalculées en JPEG.
+Les sept compositions sont précalculées en JPEG à partir de caractères ASCII. Le fond Duel utilise une grille de 320 × 120 caractères.
 Le fond est statique dans les trois profils.
 
 Le compositeur, Rofi, Waybar, SwayNC, Hyprlock, Wlogout, Kitty et les

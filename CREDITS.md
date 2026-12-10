@@ -8,6 +8,9 @@ GPL-3.0-or-later. The current wallpapers are original ASCII compositions rendere
 The artistic direction is influenced by retro FPS interfaces, including
 ULTRAKILL. The HyprKILL assets use original geometry and artwork.
 
+The Duel wallpaper uses an original ImageGen illustration rendered as coloured ASCII
+by `tools/render-hyprkill-ascii.py`.
+
 JetBrains Mono is supplied by Fedora under the SIL Open Font License.
 Symbols Nerd Font Mono retains the licences documented below and is supplied
 through the original Hyprixe runtime. The optional greeter and Qt artwork

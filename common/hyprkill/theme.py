@@ -19,7 +19,7 @@ class Theme(Engine):
     def __init__(self):
         super().__init__(RESOURCES, namespace='hyprkill')
         self.design = Design()
-        self.default_path = ROOT / 'wallpapers/01-foundry-1080.jpg'
+        self.default_path = ROOT / 'wallpapers/07-duel-1080.jpg'
         self.bundled_wallpaper = None
 
     def fingerprint(self):

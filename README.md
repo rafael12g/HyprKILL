@@ -4,9 +4,9 @@ Environnement Hyprland pour **Fedora Workstation**, avec des fonds en art ASCII,
 des bordures graphite et une barre d’état compacte. L’esthétique emprunte aux
 terminaux industriels et aux FPS rétro, dont ULTRAKILL.
 
-![Foundry, fond ASCII HyprKILL](common/hyprkill/wallpapers/01-foundry-1080.jpg)
+![Duel, fond ASCII HyprKILL](common/hyprkill/wallpapers/07-duel-1080.jpg)
 
-- Six compositions ASCII originales, livrées en 1080p et en 1440p.
+- Sept compositions ASCII originales, livrées en 1080p et en 1440p.
 - CPU, RAM, température, profil énergétique et signal Wi-Fi visibles dans Waybar.
 - Cinq palettes et trois profils énergétiques indépendants.
 - Centre de contrôle GTK, installation réversible et thème SDDM facultatif.
