@@ -80,7 +80,9 @@ local function cycle(next_window)
     for _, window in ipairs(hl.get_windows({ workspace = workspace, mapped = true })) do
       if not window.hidden and (window.accepts_input or fullscreen) then
         local address, id = window.address, window.stable_id
-        if type(address) == "string" and address:match("^0x%x+$") and type(id) == "number" then
+        -- Hyprland 0.57.2 exports stable IDs as hexadecimal strings.
+        if type(id) == "string" and id:match("^%x+$") then id = tonumber(id, 16) end
+        if type(address) == "string" and address:match("^0x%x+$") and math.type(id) == "integer" and id > 0 then
           windows[#windows + 1] = { address = address, id = id }
         end
       end

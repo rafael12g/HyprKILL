@@ -115,8 +115,8 @@ assert(binds["super + return"].fn.opts:find('LaunchTerminal.sh"', 1, true))
 assert(binds["super + return"].options.description == "Hyprixe | SUPER + Return | Kitty")
 window_snapshot = {
   {address="0xa", stable_id=1, accepts_input=true},
-  {address="0xb", stable_id=2, accepts_input=true, floating=true},
-  {address="0xc", stable_id=3, accepts_input=true},
+  {address="0xb", stable_id="2", accepts_input=true, floating=true},
+  {address="0xc", stable_id="a", accepts_input=true},
   {address="0xd", stable_id=4, accepts_input=true, hidden=true},
   {address="invalid", stable_id=5, accepts_input=true},
   {address="0xe", stable_id=6, accepts_input=false},

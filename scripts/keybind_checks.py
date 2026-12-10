@@ -218,7 +218,9 @@ local windows = hl.get_windows({workspace=workspace,mapped=true})
 assert(type(windows) == 'table', 'get_windows did not return a snapshot')
 for _, window in ipairs(windows) do
  assert(type(window.address) == 'string' and window.address:match('^0x%x+$'), 'Invalid window address')
- assert(type(window.stable_id) == 'number', 'Missing stable window ID')
+ local id = window.stable_id
+ if type(id) == 'string' and id:match('^%x+$') then id = tonumber(id, 16) end
+ assert(math.type(id) == 'integer' and id > 0, 'Invalid or missing stable window ID')
  assert(type(window.hidden) == 'boolean' and type(window.accepts_input) == 'boolean', 'Missing window input/visibility properties')
 end
 '''
@@ -331,9 +333,16 @@ def check_session_keybinds(report, root, environ=None, runner=None, which=None):
                if not (config / 'scripts' / name).is_file() or not os.access(config / 'scripts' / name, os.X_OK)]
     report(not missing, 'Installed keybind scripts exist and are executable' + (': ' + ', '.join(missing) if missing else ''))
     drift = []
+    from hyprkill_checks import overlay_entry
+    try:
+        branded_entry = overlay_entry(Path(root), home, config.parent, environ) if Path(root).joinpath('common/hyprkill').is_dir() else None
+    except (OSError, ValueError, KeyError) as error:
+        report(False, 'Cannot render the installed HyprKILL entrypoint: ' + str(error))
+        branded_entry = None
     for relative in ('hyprland.lua', 'lua/keybinds.lua', 'UserConfigs/user_defaults.lua', *('scripts/' + name for name in SCRIPTS)):
         try:
-            if (config / relative).read_bytes() != (source_path(Path(root), '.config/hypr') / relative).read_bytes():
+            expected = branded_entry if relative == 'hyprland.lua' and branded_entry is not None else (source_path(Path(root), '.config/hypr') / relative).read_bytes()
+            if (config / relative).read_bytes() != expected:
                 drift.append(relative)
         except OSError:
             drift.append(relative)

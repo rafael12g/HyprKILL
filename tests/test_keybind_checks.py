@@ -15,7 +15,7 @@ from support import source_path, configure_imports, shell_bytes
 configure_imports()
 
 sys.path.insert(0, str(ROOT / 'scripts'))
-from keybind_checks import (API_PROBE, EXPECTED, PREFIX,
+from keybind_checks import (API_PROBE, QUERY_PROBE, EXPECTED, PREFIX,
                             check_native_config, check_session_keybinds, handle_probe, registry_errors)
 
 
@@ -106,6 +106,10 @@ class NativeParserTests(unittest.TestCase):
             with self.subTest(label=label):
                 self.assertIn(label, handle_probe())
 
+
+    def test_live_probe_requires_positive_numeric_stable_window_ids(self):
+        self.assertIn("tonumber(id, 16)", QUERY_PROBE)
+        self.assertIn("math.type(id) == 'integer' and id > 0", QUERY_PROBE)
 
     def test_parser_failure_is_reported(self):
         results = []
