@@ -1,5 +1,13 @@
 # Changelog
 
+## Inferno Premium
+
+- Apply the shared industrial typography, spacing and semantic colors to the Fedora overlay.
+- Add four responsive Waybar layouts, a GTK settings sidebar and on-demand quick controls.
+- Add Heresy, Violence, Fraud and Limbo while keeping existing theme IDs.
+- Refresh the launcher, notifications, terminal, lock screen, optional greeter and confirmed session menu.
+- Keep palette changes independent from wallpaper updates.
+
 ## 0.2.0
 
 - Add a GTK Performance tab for system measurements and diagnostic actions.

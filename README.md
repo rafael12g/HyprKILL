@@ -1,5 +1,12 @@
 # HyprKILL
 
+![HyprKILL Inferno Premium](docs/hyprkill/artwork/inferno-premium.svg)
+
+Inferno Premium introduit une barre d’instrumentation, un centre de réglages GTK
+et des commandes rapides, avec des thèmes indépendants du fond d’écran.
+[Guide Inferno Premium](docs/hyprkill/inferno-premium.md) ·
+[Personnalisation](docs/hyprkill/customization.md)
+
 [English](README.en.md)
 
 Environnement Hyprland pour **Fedora Workstation**, avec des fonds en art ASCII,
@@ -9,8 +16,8 @@ terminaux industriels et aux FPS rétro, dont ULTRAKILL.
 ![Duel, fond ASCII HyprKILL](common/hyprkill/wallpapers/07-duel-1080.jpg)
 
 - Sept compositions ASCII originales, livrées en 1080p et en 1440p.
-- CPU, RAM, température, profil énergétique et signal Wi-Fi visibles dans Waybar.
-- Cinq palettes et trois profils énergétiques indépendants.
+- Quatre dispositions Waybar, avec les mesures secondaires dans un tiroir ou en vue technique.
+- Neuf palettes et trois profils énergétiques indépendants.
 - Centre de contrôle GTK, installation réversible et thème SDDM facultatif.
 
 ## Installation sur Fedora

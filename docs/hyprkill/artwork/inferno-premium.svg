@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img">
+  <title>HyprKILL — Inferno Premium</title>
+  <desc>A geometric HyprKILL wordmark and signal red mechanical monogram over a carbon field.</desc>
+  <path fill="#090909" d="M0 0h1280v400H0z"/>
+  <path fill="#141414" d="M40 40h1200v272l-48 48H40z"/>
+  <path fill="none" stroke="#303030" d="M40 40h1200v272l-48 48H40zM40 93h1200M40 307h1200M298 93v214M1152 93v214"/>
+  <path fill="#d51b32" d="M40 93h6v214h-6zM1168 109h56v4h-56z"/>
+  <g transform="translate(88 126) scale(2.3)">
+    <path fill="#242424" d="M0 0h64v48L48 64H0z"/>
+    <path fill="#e8e4db" d="M11 13h8v16h11V13h8v38h-8V36H19v15h-8z"/>
+    <path fill="#d51b32" d="M43 13h10L40 32l13 19H43L30 32z"/>
+  </g>
+  <g fill="#e8e4db" transform="translate(350 135) scale(4)">
+    <path d="M0 0h4v11h10V0h4v27h-4V15H4v12H0zM22 0h5l5 11 5-11h5l-8 16v11h-4V16zM47 0h17v15H51v12h-4zm4 4v7h9V4zM69 0h17v15h-4l6 12h-5l-6-12h-4v12h-4zm4 4v7h9V4zM92 0h4v11l10-11h5L99 13l12 14h-5L96 16v11h-4zM116 0h4v27h-4zM126 0h4v23h11v4h-15zM146 0h4v23h11v4h-15z"/>
+  </g>
+  <text x="350" y="280" fill="#989898" font-family="JetBrains Mono, monospace" font-size="16" letter-spacing="4">INFERNO PREMIUM</text>
+  <path stroke="#666666" stroke-width="2" d="M1168 260h30m-30 8h20m-20 8h30m-30 8h20"/>
+</svg>

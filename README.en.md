@@ -1,5 +1,10 @@
 # HyprKILL
 
+![HyprKILL Inferno Premium](docs/hyprkill/artwork/inferno-premium.svg)
+
+[Inferno Premium](docs/hyprkill/inferno-premium.md) ·
+[Customization](docs/hyprkill/customization.md)
+
 [Français](README.md)
 
 HyprKILL is an industrial, retro Hyprland desktop for Fedora Workstation 45
