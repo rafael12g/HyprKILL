@@ -10,6 +10,8 @@ ULTRAKILL. The HyprKILL assets use original geometry and artwork.
 
 The Duel wallpaper uses an original ImageGen illustration rendered as coloured ASCII
 by `tools/render-hyprkill-ascii.py`.
+Its visual references are the organ and the transition from red to blue and gold
+lighting in [ULTRAKILL 6-2: Aesthetics of Hate](https://ultrakill.wiki.gg/wiki/6-2%3A_Aesthetics_of_Hate).
 
 JetBrains Mono is supplied by Fedora under the SIL Open Font License.
 Symbols Nerd Font Mono retains the licences documented below and is supplied
