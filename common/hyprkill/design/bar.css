@@ -1,0 +1,46 @@
+@import "@THEME_PATH@/waybar.css";
+* {
+    font-family: "@mono@", "@icons@", "FontAwesome", monospace;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+    min-height: 0;
+}
+window#waybar { background: @hx_background; border-bottom: 1px solid @hx_border; }
+#workspaces button, #taskbar button {
+    background: transparent;
+    color: @hx_foreground_muted;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 0 5px;
+}
+#workspaces button.active, #taskbar button.active {
+    background: @hx_workspace;
+    color: @hx_foreground;
+    border-bottom-color: @hx_border_focus;
+}
+#workspaces button.urgent { color: @hx_background; background: @hx_error; }
+#workspaces button:hover, #taskbar button:hover { color: @hx_foreground; background: @hx_selection; }
+#custom-traylauncher, #custom-meters, #custom-power, #custom-notifications, #custom-profile,
+#custom-temperature, #custom-discharge, #memory, #cpu, #clock, #idle_inhibitor,
+#bluetooth, #backlight, #battery, #network, #pulseaudio, #tray, #mpris, #window, #submap {
+    color: @hx_foreground;
+    padding: 0 5px;
+    border-left: 1px solid @hx_surface_alt;
+}
+#clock.time { background: @hx_surface_alt; color: @hx_foreground; padding: 0 9px; }
+#custom-power { background: @hx_workspace; color: @hx_foreground; padding: 0 8px; }
+#custom-notifications.pending { color: @hx_accent; }
+#custom-notifications.dnd, #custom-temperature.unavailable, #custom-profile.unavailable,
+#bluetooth.disabled, #network.disconnected, #pulseaudio.muted { color: @hx_foreground_muted; }
+#custom-temperature.warning, #battery.warning:not(.charging) { color: @hx_warning; }
+#custom-temperature.critical, #battery.critical:not(.charging) {
+    background: @hx_error;
+    color: @hx_background;
+}
+#battery.charging, #battery.full, #battery.plugged { color: @hx_success; }
+#custom-discharge { color: @hx_accent_alt; }
+tooltip { background: @hx_surface; border: 1px solid @hx_border; }
+tooltip label { color: @hx_foreground; }

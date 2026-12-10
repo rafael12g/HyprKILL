@@ -1,0 +1,14 @@
+* {
+    background: rgba(@surface_rgb@, 0.97);
+    foreground: @foreground@;
+    background-alt: @background@;
+    selected: @selection@;
+    active: @selection@;
+    urgent: @error@;
+    launcher-glass: rgba(@surface_rgb@, 0.97);
+    launcher-input: rgba(@surface_alt_rgb@, 0.92);
+    launcher-button: rgba(@surface_alt_rgb@, 0.95);
+    launcher-selection: rgba(@selection_rgb@, 0.92);
+    launcher-hover: rgba(@selection_rgb@, 0.92);
+    launcher-edge: rgba(@accent_rgb@, 0.55);
+}

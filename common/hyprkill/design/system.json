@@ -1,0 +1,20 @@
+{
+  "palette": {
+    "background": "#080808", "surface": "#171717", "surface_alt": "#202020",
+    "foreground": "#e7e4de", "foreground_muted": "#a3a3a3",
+    "accent": "#ff5360", "accent_alt": "#80a5bd", "border": "#606060",
+    "border_focus": "#9b9891", "border_secondary": "#620c16",
+    "success": "#78b892", "warning": "#e8a134", "error": "#ff8aa7",
+    "selection": "#781927", "workspace": "#620c16"
+  },
+  "themes": {
+    "inferno": {},
+    "monochrome": {"accent": "#e7e4de", "accent_alt": "#b7b7b7", "border_focus": "#e7e4de", "border_secondary": "#343434", "selection": "#454545", "workspace": "#343434"},
+    "industrial": {"accent": "#ffad72", "accent_alt": "#b1bfcc", "border_focus": "#f08332", "border_secondary": "#502b14", "selection": "#5e301a", "workspace": "#502b14"},
+    "cold-steel": {"accent": "#98c8e8", "accent_alt": "#b2c2d5", "border_focus": "#75bce7", "border_secondary": "#203b51", "selection": "#28445a", "workspace": "#203b51"},
+    "dynamic": {}
+  },
+  "type": {"mono": "JetBrains Mono", "heading": "Sans Condensed", "icons": "Symbols Nerd Font Mono"},
+  "geometry": {"border": 1, "inner": 3, "outer": 8, "corner": 0, "bar": 28, "compact_bar": 24, "terminal_padding": 10},
+  "motion": {"curve": [[0.18, 0.8], [0.27, 1]], "balanced": 1.8, "performance": 2.5}
+}

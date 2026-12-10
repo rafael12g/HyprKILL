@@ -1,0 +1,11 @@
+# Optional: not installed automatically.
+shellcheck
+lua5.4
+ripgrep
+btop
+swappy
+qalc
+pamixer
+ddcutil
+hyprsunset
+# Historical KoolDots provenance is documented in docs/wiki/Assets.md.

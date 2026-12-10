@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "HyprKILL Inferno",
+  "version": "0.1.0",
+  "theme": {
+    "colors": {
+      "frame": [@background_rgb@],
+      "frame_inactive": [@surface_rgb@],
+      "toolbar": [@surface_alt_rgb@],
+      "tab_text": [@foreground_rgb@],
+      "tab_background_text": [@foreground_muted_rgb@],
+      "bookmark_text": [@foreground_rgb@],
+      "ntp_background": [@background_rgb@],
+      "ntp_text": [@foreground_rgb@],
+      "omnibox_background": [@surface_rgb@],
+      "omnibox_text": [@foreground_rgb@]
+    }
+  }
+}

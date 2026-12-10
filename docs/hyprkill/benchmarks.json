@@ -1,0 +1,681 @@
+{
+  "hyprixe": {
+    "scenario": "hyprixe_battery",
+    "seconds": 30,
+    "cpu_busy_pct": 12.58,
+    "ram_used_mib_median": 5170.1,
+    "discharge_w_mean": 48.656,
+    "runtime_h_full_estimate": 1.12,
+    "samples": [
+      {
+        "timestamp": "2026-12-10T14:25:46+01:00",
+        "cpu_ticks": 7688709,
+        "cpu_idle_ticks": 6873563,
+        "ram_used_mib": 5122.3,
+        "discharge_w": 47.61,
+        "batteries": {
+          "BAT1": {
+            "status": "Discharging",
+            "full_uwh": 54460000,
+            "remaining_uwh": 51710000
+          }
+        },
+        "gpu": {
+          "card1": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          },
+          "card2": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          }
+        },
+        "cpu_temperature_c": 51.0,
+        "runnable": 2,
+        "context_switches": 43177014
+      },
+      {
+        "timestamp": "2026-12-10T14:25:51+01:00",
+        "cpu_ticks": 7694743,
+        "cpu_idle_ticks": 6879310,
+        "ram_used_mib": 5125.1,
+        "discharge_w": 47.665,
+        "batteries": {
+          "BAT1": {
+            "status": "Discharging",
+            "full_uwh": 54460000,
+            "remaining_uwh": 51650000
+          }
+        },
+        "gpu": {
+          "card1": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          },
+          "card2": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          }
+        },
+        "cpu_temperature_c": 51.0,
+        "runnable": 3,
+        "context_switches": 43215005
+      },
+      {
+        "timestamp": "2026-12-10T14:25:56+01:00",
+        "cpu_ticks": 7700795,
+        "cpu_idle_ticks": 6884707,
+        "ram_used_mib": 5170.1,
+        "discharge_w": 48.033,
+        "batteries": {
+          "BAT1": {
+            "status": "Discharging",
+            "full_uwh": 54460000,
+            "remaining_uwh": 51610000
+          }
+        },
+        "gpu": {
+          "card1": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          },
+          "card2": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          }
+        },
+        "cpu_temperature_c": 51.0,
+        "runnable": 2,
+        "context_switches": 43262652
+      },
+      {
+        "timestamp": "2026-12-10T14:26:01+01:00",
+        "cpu_ticks": 7706829,
+        "cpu_idle_ticks": 6890454,
+        "ram_used_mib": 5154.2,
+        "discharge_w": 48.081,
+        "batteries": {
+          "BAT1": {
+            "status": "Discharging",
+            "full_uwh": 54460000,
+            "remaining_uwh": 51470000
+          }
+        },
+        "gpu": {
+          "card1": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          },
+          "card2": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          }
+        },
+        "cpu_temperature_c": 52.0,
+        "runnable": 1,
+        "context_switches": 43297730
+      },
+      {
+        "timestamp": "2026-12-10T14:26:06+01:00",
+        "cpu_ticks": 7712885,
+        "cpu_idle_ticks": 6895462,
+        "ram_used_mib": 5516.3,
+        "discharge_w": 48.783,
+        "batteries": {
+          "BAT1": {
+            "status": "Discharging",
+            "full_uwh": 54460000,
+            "remaining_uwh": 51420000
+          }
+        },
+        "gpu": {
+          "card1": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          },
+          "card2": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          }
+        },
+        "cpu_temperature_c": 52.0,
+        "runnable": 6,
+        "context_switches": 43353921
+      },
+      {
+        "timestamp": "2026-12-10T14:26:11+01:00",
+        "cpu_ticks": 7718946,
+        "cpu_idle_ticks": 6900383,
+        "ram_used_mib": 5541.7,
+        "discharge_w": 49.394,
+        "batteries": {
+          "BAT1": {
+            "status": "Discharging",
+            "full_uwh": 54460000,
+            "remaining_uwh": 51350000
+          }
+        },
+        "gpu": {
+          "card1": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          },
+          "card2": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          }
+        },
+        "cpu_temperature_c": 52.0,
+        "runnable": 2,
+        "context_switches": 43411744
+      },
+      {
+        "timestamp": "2026-12-10T14:26:16+01:00",
+        "cpu_ticks": 7725007,
+        "cpu_idle_ticks": 6905293,
+        "ram_used_mib": 5556.8,
+        "discharge_w": 51.026,
+        "batteries": {
+          "BAT1": {
+            "status": "Discharging",
+            "full_uwh": 54460000,
+            "remaining_uwh": 51230000
+          }
+        },
+        "gpu": {
+          "card1": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          },
+          "card2": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          }
+        },
+        "cpu_temperature_c": 52.0,
+        "runnable": 2,
+        "context_switches": 43471729
+      }
+    ],
+    "zsh_non_tty_interactive": {
+      "median_ms": 312.1,
+      "samples_ms": [
+        361.6,
+        319.8,
+        276.6,
+        287.0,
+        292.6,
+        286.4,
+        344.4,
+        342.5,
+        369.6,
+        304.4
+      ]
+    },
+    "kitty_version_process": {
+      "median_ms": 2.9,
+      "samples_ms": [
+        2.9,
+        2.9,
+        3.0,
+        3.5,
+        3.4,
+        3.0,
+        2.8,
+        2.7,
+        2.9,
+        2.8
+      ]
+    }
+  },
+  "hyprkill_balanced": {
+    "scenario": "hyprkill_balanced_battery",
+    "seconds": 30,
+    "cpu_busy_pct": 2.53,
+    "ram_used_mib_median": 5198.3,
+    "discharge_w_mean": 40.00714285714286,
+    "runtime_h_full_estimate": 1.36,
+    "samples": [
+      {
+        "timestamp": "2026-12-10T14:41:34+01:00",
+        "cpu_ticks": 8830663,
+        "cpu_idle_ticks": 7920023,
+        "ram_used_mib": 5222.9,
+        "discharge_w": 41.941,
+        "batteries": {
+          "BAT1": {
+            "status": "Discharging",
+            "full_uwh": 54460000,
+            "remaining_uwh": 37100000
+          }
+        },
+        "gpu": {
+          "card1": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          },
+          "card2": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          }
+        },
+        "cpu_temperature_c": 48.0,
+        "runnable": 1,
+        "context_switches": 47871135
+      },
+      {
+        "timestamp": "2026-12-10T14:41:39+01:00",
+        "cpu_ticks": 8836685,
+        "cpu_idle_ticks": 7925850,
+        "ram_used_mib": 5205.5,
+        "discharge_w": 42.285,
+        "batteries": {
+          "BAT1": {
+            "status": "Discharging",
+            "full_uwh": 54460000,
+            "remaining_uwh": 37030000
+          }
+        },
+        "gpu": {
+          "card1": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          },
+          "card2": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          }
+        },
+        "cpu_temperature_c": 48.0,
+        "runnable": 1,
+        "context_switches": 47887632
+      },
+      {
+        "timestamp": "2026-12-10T14:41:44+01:00",
+        "cpu_ticks": 8842685,
+        "cpu_idle_ticks": 7931741,
+        "ram_used_mib": 5198.3,
+        "discharge_w": 42.565,
+        "batteries": {
+          "BAT1": {
+            "status": "Discharging",
+            "full_uwh": 54460000,
+            "remaining_uwh": 36970000
+          }
+        },
+        "gpu": {
+          "card1": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          },
+          "card2": {
+            "runtime_pm": "suspended",
+            "busy_pct": null
+          }
+        },
+        "cpu_temperature_c": 46.0,
+        "runnable": 1,
+        "context_switches": 47894211
+      },
+      {
+        "timestamp": "2026-12-10T14:41:49+01:00",
+        "cpu_ticks": 8848687,
+        "cpu_idle_ticks": 7937630,
+        "ram_used_mib": 5205.0,
+        "discharge_w": 40.522,
+        "batteries": {
+          "BAT1": {
+            "status": "Discharging",
+            "full_uwh": 54460000,
+            "remaining_uwh": 36890000
+          }
+        },
+        "gpu": {
+          "card1": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          },
+          "card2": {
+            "runtime_pm": "suspended",
+            "busy_pct": null
+          }
+        },
+        "cpu_temperature_c": 45.0,
+        "runnable": 2,
+        "context_switches": 47900203
+      },
+      {
+        "timestamp": "2026-12-10T14:41:54+01:00",
+        "cpu_ticks": 8854689,
+        "cpu_idle_ticks": 7943523,
+        "ram_used_mib": 5185.8,
+        "discharge_w": 36.405,
+        "batteries": {
+          "BAT1": {
+            "status": "Discharging",
+            "full_uwh": 54460000,
+            "remaining_uwh": 36870000
+          }
+        },
+        "gpu": {
+          "card1": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          },
+          "card2": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          }
+        },
+        "cpu_temperature_c": 47.0,
+        "runnable": 1,
+        "context_switches": 47909340
+      },
+      {
+        "timestamp": "2026-12-10T14:41:59+01:00",
+        "cpu_ticks": 8860695,
+        "cpu_idle_ticks": 7949382,
+        "ram_used_mib": 5177.5,
+        "discharge_w": 36.683,
+        "batteries": {
+          "BAT1": {
+            "status": "Discharging",
+            "full_uwh": 54460000,
+            "remaining_uwh": 36830000
+          }
+        },
+        "gpu": {
+          "card1": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          },
+          "card2": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          }
+        },
+        "cpu_temperature_c": 48.0,
+        "runnable": 1,
+        "context_switches": 47918305
+      },
+      {
+        "timestamp": "2026-12-10T14:42:04+01:00",
+        "cpu_ticks": 8866726,
+        "cpu_idle_ticks": 7955175,
+        "ram_used_mib": 5186.1,
+        "discharge_w": 39.649,
+        "batteries": {
+          "BAT1": {
+            "status": "Discharging",
+            "full_uwh": 54460000,
+            "remaining_uwh": 36710000
+          }
+        },
+        "gpu": {
+          "card1": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          },
+          "card2": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          }
+        },
+        "cpu_temperature_c": 47.0,
+        "runnable": 2,
+        "context_switches": 47935592
+      }
+    ],
+    "zsh_non_tty_interactive": {
+      "median_ms": 102.4,
+      "samples_ms": [
+        100.4,
+        102.4,
+        103.5,
+        117.2,
+        105.1,
+        105.9,
+        102.4,
+        97.7,
+        102.2,
+        101.5
+      ]
+    },
+    "kitty_version_process": {
+      "median_ms": 2.6,
+      "samples_ms": [
+        3.0,
+        2.7,
+        2.8,
+        2.5,
+        2.4,
+        2.2,
+        2.6,
+        2.6,
+        2.9,
+        2.3
+      ]
+    }
+  },
+  "hyprkill_eco": {
+    "scenario": "hyprkill_eco_battery",
+    "seconds": 30,
+    "cpu_busy_pct": 6.76,
+    "ram_used_mib_median": 5211.5,
+    "discharge_w_mean": 39.647,
+    "runtime_h_full_estimate": 1.37,
+    "samples": [
+      {
+        "timestamp": "2026-12-10T14:43:20+01:00",
+        "cpu_ticks": 8957532,
+        "cpu_idle_ticks": 8041557,
+        "ram_used_mib": 5205.4,
+        "discharge_w": 42.875,
+        "batteries": {
+          "BAT1": {
+            "status": "Discharging",
+            "full_uwh": 54460000,
+            "remaining_uwh": 35760000
+          }
+        },
+        "gpu": {
+          "card1": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          },
+          "card2": {
+            "runtime_pm": "suspended",
+            "busy_pct": null
+          }
+        },
+        "cpu_temperature_c": 45.0,
+        "runnable": 3,
+        "context_switches": 48174266
+      },
+      {
+        "timestamp": "2026-12-10T14:43:25+01:00",
+        "cpu_ticks": 8963584,
+        "cpu_idle_ticks": 8046973,
+        "ram_used_mib": 5208.3,
+        "discharge_w": 39.508,
+        "batteries": {
+          "BAT1": {
+            "status": "Discharging",
+            "full_uwh": 54460000,
+            "remaining_uwh": 35650000
+          }
+        },
+        "gpu": {
+          "card1": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          },
+          "card2": {
+            "runtime_pm": "suspended",
+            "busy_pct": null
+          }
+        },
+        "cpu_temperature_c": 44.0,
+        "runnable": 2,
+        "context_switches": 48208634
+      },
+      {
+        "timestamp": "2026-12-10T14:43:30+01:00",
+        "cpu_ticks": 8969624,
+        "cpu_idle_ticks": 8052576,
+        "ram_used_mib": 5233.0,
+        "discharge_w": 36.037,
+        "batteries": {
+          "BAT1": {
+            "status": "Discharging",
+            "full_uwh": 54460000,
+            "remaining_uwh": 35630000
+          }
+        },
+        "gpu": {
+          "card1": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          },
+          "card2": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          }
+        },
+        "cpu_temperature_c": 48.0,
+        "runnable": 1,
+        "context_switches": 48236834
+      },
+      {
+        "timestamp": "2026-12-10T14:43:35+01:00",
+        "cpu_ticks": 8975661,
+        "cpu_idle_ticks": 8058370,
+        "ram_used_mib": 5203.9,
+        "discharge_w": 36.868,
+        "batteries": {
+          "BAT1": {
+            "status": "Discharging",
+            "full_uwh": 54460000,
+            "remaining_uwh": 35580000
+          }
+        },
+        "gpu": {
+          "card1": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          },
+          "card2": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          }
+        },
+        "cpu_temperature_c": 47.0,
+        "runnable": 1,
+        "context_switches": 48255839
+      },
+      {
+        "timestamp": "2026-12-10T14:43:40+01:00",
+        "cpu_ticks": 8981703,
+        "cpu_idle_ticks": 8064112,
+        "ram_used_mib": 5211.5,
+        "discharge_w": 40.383,
+        "batteries": {
+          "BAT1": {
+            "status": "Discharging",
+            "full_uwh": 54460000,
+            "remaining_uwh": 35480000
+          }
+        },
+        "gpu": {
+          "card1": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          },
+          "card2": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          }
+        },
+        "cpu_temperature_c": 47.0,
+        "runnable": 1,
+        "context_switches": 48278861
+      },
+      {
+        "timestamp": "2026-12-10T14:43:45+01:00",
+        "cpu_ticks": 8987736,
+        "cpu_idle_ticks": 8069696,
+        "ram_used_mib": 5249.5,
+        "discharge_w": 41.605,
+        "batteries": {
+          "BAT1": {
+            "status": "Discharging",
+            "full_uwh": 54460000,
+            "remaining_uwh": 35420000
+          }
+        },
+        "gpu": {
+          "card1": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          },
+          "card2": {
+            "runtime_pm": "suspended",
+            "busy_pct": null
+          }
+        },
+        "cpu_temperature_c": 44.0,
+        "runnable": 2,
+        "context_switches": 48300361
+      },
+      {
+        "timestamp": "2026-12-10T14:43:50+01:00",
+        "cpu_ticks": 8993756,
+        "cpu_idle_ticks": 8075332,
+        "ram_used_mib": 5288.5,
+        "discharge_w": 40.253,
+        "batteries": {
+          "BAT1": {
+            "status": "Discharging",
+            "full_uwh": 54460000,
+            "remaining_uwh": 35370000
+          }
+        },
+        "gpu": {
+          "card1": {
+            "runtime_pm": "active",
+            "busy_pct": null
+          },
+          "card2": {
+            "runtime_pm": "suspended",
+            "busy_pct": null
+          }
+        },
+        "cpu_temperature_c": 44.0,
+        "runnable": 2,
+        "context_switches": 48316481
+      }
+    ]
+  },
+  "kitty_window_mapped": {
+    "Hyprixe": {
+      "median_ms": 244.1,
+      "samples_ms": [
+        232.9,
+        244.1,
+        454.4,
+        229.2,
+        269.5
+      ]
+    },
+    "HyprKILL": {
+      "median_ms": 263.1,
+      "samples_ms": [
+        263.1,
+        432.4,
+        261.3,
+        270.6,
+        259.0
+      ]
+    }
+  }
+}

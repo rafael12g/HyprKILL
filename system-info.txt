@@ -1,0 +1,19 @@
+Hyprixe Debian — target and validation context
+
+Target OS: Debian GNU/Linux 13 (trixie)
+Reference compositor: Hyprland 0.56.2, native Lua configuration
+Installer minimum accepted version: 0.55.2 (0.56.2 accepted; no exact APT version pin)
+User-reported working version: 0.56.2
+Source/API audit: v0.56.2, efb50993780079460b0cbed1363e2166a2de1d9f
+Metadata checked: trixie-backports 0.55.2+ds-1~bpo13+1
+Qt/KDE target: Qt 6 / KDE Frameworks 6; qt6-style-kvantum
+Default profile: native
+Default keyboard: fr / latin9 (AZERTY)
+Default monitor: all outputs, preferred mode, automatic scale/position
+
+Original configuration was made in a VMware guest. The original system-info
+did not contain a usable Hyprland version (no running instance signature).
+
+Audit environment: Windows host, Debian 13 under WSL2, x86_64.
+No physical Hyprland session was launched or visually validated here.
+See docs/wiki/Maintenance.md for current verification commands and limits.

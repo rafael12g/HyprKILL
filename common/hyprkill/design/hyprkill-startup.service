@@ -1,0 +1,10 @@
+[Unit]
+After=graphical-session.target
+Requisite=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=-%t/uwsm/env_session.conf
+ExecStart="%h/.local/bin/hyprkill" autostart
+RemainAfterExit=yes

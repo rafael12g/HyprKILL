@@ -1,0 +1,4 @@
+-- Personal additions are loaded after lua/keybinds.lua.
+-- To replace a binding, first disable its handle in KOOLDOTS_BINDS:
+-- KOOLDOTS_BINDS["SUPER + E"]:set_enabled(false)
+-- hl.bind("SUPER + E", hl.dsp.exec_cmd("dolphin"))

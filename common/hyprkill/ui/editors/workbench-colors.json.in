@@ -1,0 +1,20 @@
+{
+  "workbench.colorCustomizations": {
+    "editor.background": "@surface@",
+    "editor.foreground": "@foreground@",
+    "editor.selectionBackground": "@selection@",
+    "editorCursor.foreground": "@border_focus@",
+    "editorError.foreground": "@error@",
+    "editorWarning.foreground": "@warning@",
+    "editorInfo.foreground": "@accent_alt@",
+    "activityBar.background": "@background@",
+    "sideBar.background": "@surface@",
+    "statusBar.background": "@surface_alt@",
+    "statusBar.foreground": "@foreground@",
+    "focusBorder": "@border_focus@",
+    "list.activeSelectionBackground": "@selection@",
+    "list.activeSelectionForeground": "@foreground@",
+    "terminal.background": "@background@",
+    "terminal.foreground": "@foreground@"
+  }
+}

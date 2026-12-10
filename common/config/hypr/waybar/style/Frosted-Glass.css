@@ -1,0 +1,95 @@
+@import "@HYPRIXE_THEME@/waybar.css";
+/* Frosted Glass — original Senshi-inspired palette and translucent top bar. */
+* {
+    border: none;
+    box-shadow: none;
+    text-shadow: none;
+    font-family: "JetBrains Mono", "FontAwesome", sans-serif;
+    font-weight: bold;
+    font-size: 11px;
+    min-height: 0;
+}
+window#waybar {
+    background: alpha(@hx_background, 0.76);
+    border-radius: 14px;
+    border-bottom: 1px solid alpha(@hx_accent, 0.20);
+}
+#workspaces, #mpris, #tray, #submap, #idle_inhibitor, #clock,
+#window, #pulseaudio, #cpu, #memory, #network, #bluetooth, #custom-power,
+#custom-traylauncher, #custom-temperature, #custom-distro, #backlight, #battery {
+    background: alpha(@hx_surface, 0.32);
+    color: @hx_foreground;
+    margin: 4px 2px;
+    padding: 0 8px;
+    border-radius: 10px;
+    border: 1px solid alpha(@hx_foreground, 0.20);
+}
+#cpu, #memory, #network, #bluetooth, #custom-power,
+#custom-traylauncher, #custom-temperature, #custom-distro, #backlight, #battery {
+    background: alpha(@hx_border_secondary, 0.45);
+    border-color: alpha(@hx_accent, 0.18);
+}
+#cpu, #network { color: @hx_accent; }
+#memory, #bluetooth { color: @hx_accent_alt; }
+#workspaces { padding: 0 4px; }
+#workspaces button {
+    background: transparent;
+    color: @hx_foreground_muted;
+    padding: 0 5px;
+    margin: 2px 1px;
+    border-radius: 7px;
+    transition: all 0.25s ease;
+}
+#workspaces button.active {
+    background: @hx_workspace;
+    color: @hx_foreground;
+    padding: 0 11px;
+}
+#workspaces button:hover { background: @hx_accent; color: @hx_background; }
+#workspaces button.urgent { background: @hx_error; color: @hx_background; }
+/* One compact icon per window; focus is reported by the toplevel protocol. */
+#taskbar {
+    background: alpha(@hx_border_secondary, 0.45);
+    margin: 4px 2px;
+    padding: 0 3px;
+    border-radius: 10px;
+    border: 1px solid alpha(@hx_accent, 0.18);
+}
+#taskbar button {
+    background: transparent;
+    padding: 0 4px;
+    margin: 1px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+}
+#taskbar button:hover { background: alpha(@hx_accent, 0.25); }
+#taskbar button.active {
+    background: alpha(@hx_border_focus, 0.68);
+    border-color: @hx_accent;
+}
+#taskbar.empty { background: transparent; border: none; padding: 0; margin: 0; }
+
+tooltip {
+    background: alpha(@hx_border_secondary, 0.92);
+    border: 1px solid alpha(@hx_accent, 0.45);
+    border-radius: 10px;
+}
+tooltip label { color: @hx_foreground; }
+#network.disconnected { color: @hx_error; }
+
+/* Equal-width pairs keep the Debian logo at the actual bar midpoint.
+   Existing font, padding, margins and Frosted Glass paints are retained. */
+#custom-temperature, #idle_inhibitor { min-width: 60px; }
+#memory, #clock.date { min-width: 80px; }
+#cpu, #clock.time { min-width: 60px; }
+#custom-distro {
+    font-family: "Hyprixe Debian";
+    font-size: 14px;
+    color: @hx_accent;
+}
+#battery.charging, #battery.plugged, #battery.full { color: @hx_success; }
+#battery.warning:not(.charging):not(.plugged) { color: @hx_warning; }
+#battery.critical:not(.charging):not(.plugged) {
+    color: @hx_error;
+    border-color: @hx_error;
+}

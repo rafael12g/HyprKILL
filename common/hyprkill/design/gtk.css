@@ -1,0 +1,22 @@
+/* Optional scoped GTK3/GTK4 palette. */
+.hyprkill { background: @background@; color: @foreground@; font-family: "@mono@", monospace; }
+.hyprkill headerbar, .hyprkill entry, .hyprkill combobox button, .hyprkill button {
+    background: @surface@; color: @foreground@; border: 1px solid @border@; border-radius: @corner@px;
+    box-shadow: none; text-shadow: none;
+}
+.hyprkill button:hover, .hyprkill button:focus, .hyprkill entry:focus {
+    border-color: @border_focus@; background: @surface_alt@;
+}
+.hyprkill .suggested-action, .hyprkill row:selected, .hyprkill selection {
+    background: @selection@; color: @foreground@;
+}
+.hyprkill .error { color: @error@; }
+.hyprkill .dim-label { color: @foreground_muted@; }
+
+.hyprkill checkbutton check {
+    background: @surface@; color: @foreground@; border: 1px solid @border@; border-radius: 0;
+}
+.hyprkill checkbutton check:checked {
+    background: @selection@; border-color: @border_focus@;
+}
+.hyprkill .wallpaper-preview { border: 1px solid @border@; }
