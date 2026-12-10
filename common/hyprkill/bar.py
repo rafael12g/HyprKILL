@@ -22,7 +22,7 @@ def configuration(base, prefs, design):
     result['modules-right'] = ['group/meters', 'custom/profile', 'network', 'bluetooth', 'pulseaudio', 'backlight',
                                'battery', 'custom/discharge', 'custom/notifications', 'custom/power']
     result['group/meters'] = {
-        'orientation': 'horizontal', 'drawer': {'click-to-reveal': True, 'transition-duration': 80},
+        'orientation': 'horizontal', 'drawer': {'click-to-reveal': True, 'transition-duration': 0 if eco else 80},
         'modules': ['custom/meters', 'idle_inhibitor'],
     }
     result['custom/meters'] = {'format': '≡', 'tooltip-format': _('System monitors')}
@@ -31,7 +31,7 @@ def configuration(base, prefs, design):
                                 'interval': 'once', 'return-type': 'json',
                                 'on-click': executable + ' control'}
     result['custom/discharge'] = {'exec': executable + ' discharge', 'return-type': 'json',
-                                  'interval': 30 if eco else 15, 'tooltip': False}
+                                  'interval': 45 if eco else 15, 'tooltip': False}
     result['custom/notifications'] = {'exec': 'swaync-client --subscribe-waybar', 'return-type': 'json',
                                        'format': '{icon}', 'format-icons': {
                                            'notification': '●', 'none': '○', 'dnd-notification': '⊘',
@@ -45,9 +45,12 @@ def configuration(base, prefs, design):
     result['wlr/taskbar'].update({'all-outputs': False, 'icon-size': 14})
     result['hyprland/workspaces'].pop('ignore-workspaces', None)
     if eco:
+        result['group/traygroup']['drawer']['transition-duration'] = 0
         result['cpu']['interval'] = 15
         result['memory']['interval'] = 20
-        result['custom/temperature']['interval'] = 20
+        result['custom/temperature']['interval'] = 30
+        result['battery']['interval'] = 60
+        result['network']['interval'] = 15
     return result
 
 

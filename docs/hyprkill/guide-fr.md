@@ -1,7 +1,7 @@
 # Guide HyprKILL
 
 HyprKILL associe des surfaces opaques, une typographie monospace, des angles
-droits et des compositions industrielles. Inferno utilise le rouge pour le
+droits et des compositions industrielles en caractères ASCII. Inferno utilise le rouge pour le
 focus, l’ambre pour la batterie faible ou une température élevée et un
 rose pâle pour les alertes critiques. Les fonds statiques réinterprètent des
 ambiances mécaniques et des affichages rétro avec des formes originales.
@@ -93,6 +93,7 @@ Le choix du fond utilise les six compositions livrées en 1080p et 1440p.
 Le centre de contrôle ouvre par défaut ce dossier. Le moteur génère et
 valide les nouvelles couleurs avant de les publier. Les erreurs d’image,
 d’extraction et de rechargement préservent la génération précédente.
+Les six compositions sont dessinées en caractères ASCII et précalculées en JPEG.
 Le fond est statique dans les trois profils.
 
 Le compositeur, Rofi, Waybar, SwayNC, Hyprlock, Wlogout, Kitty et les
@@ -126,7 +127,9 @@ hyprkill-power auto off
 ```
 
 ECO force l’opacité, coupe les animations et les effets et choisit 60 Hz
-si l’écran interne annonce un mode correspondant. BALANCED utilise des
+si l’écran interne annonce un mode correspondant. ECO ralentit le sondage de
+la batterie, du réseau et de la température et coupe les transitions des tiroirs
+Waybar. BALANCED utilise des
 transitions courtes et la fréquence interne disponible choisie dans le centre
 de contrôle. PERFORMANCE sélectionne la fréquence interne maximale dans la
 résolution active et permet les ombres et le flou avec une opacité adaptée.

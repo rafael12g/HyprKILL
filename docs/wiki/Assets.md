@@ -87,12 +87,12 @@ Source pins and checksums live with their assets; do not rewrite license texts.
 
 ## Screenshots
 
-The current captures under `docs/screenshots/` are listed separately from
+The archived Hyprixe captures formerly under `docs/screenshots/` are listed separately from
 the 2026-10-30 historical entries in the asset inventory. Captures 1–3
-depict `min_forest.jpg` and remain blocked for redistribution. The current
+depict `min_forest.jpg` and remain blocked for redistribution. The historical
 capture 1 also shows an account, host and local network details.
 
-Captures 4–9 now come from the NixOS VM with project-generated wallpapers.
+Archived captures 4–9 come from the NixOS VM with project-generated wallpapers.
 They cover the desktop, the Rofi launcher and Hyprlock with both palettes.
 The asset inventory records the source capture, current hash and previous
 hash for each replacement. The only account visible is a disposable VM

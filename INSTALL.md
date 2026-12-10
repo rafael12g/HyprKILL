@@ -1,16 +1,16 @@
-# Installing Hyprixe
+# Installer HyprKILL
 
-Choose the installation guide for your distribution.
+HyprKILL cible Fedora Workstation 45 x86_64 et Hyprland sous UWSM.
+Voir le [guide HyprKILL](docs/hyprkill/guide-fr.md#installation-fedora)
+pour les prérequis sur une installation Fedora neuve.
 
-- [Debian 13](docs/wiki/Debian-Installation.md)
-- [NixOS 26.05](docs/wiki/NixOS-Installation.md)
-- [Fedora Linux 45 preview](docs/wiki/Fedora-Installation.md)
+```bash
+./install-hyprkill.sh doctor
+./install-hyprkill.sh install --dry-run
+./install-hyprkill.sh install
+hyprkill control
+```
 
-Run the Debian and Fedora installers as your regular sudo-enabled desktop
-user. On NixOS, use the declarative Flake and Home Manager configuration.
-See [maintenance](docs/wiki/Maintenance.md) for updates, verification and
-restoration, or [troubleshooting](docs/wiki/Troubleshooting.md) for recovery.
-
-Use **Super + P** or `hyprixe-display` in the Hyprland session to change the
-projection mode. See [display projection](docs/wiki/Display-Projection.md)
-for the four modes, confirmation and physical tests.
+La commande est à lancer comme utilisateur du bureau. Pour remonter d’une
+transaction, utiliser `hyprkill restore`. Les autres procédures figurent
+dans le [guide de sauvegarde et restauration](docs/hyprkill/guide-fr.md#sauvegarde-restauration-et-dépannage).
