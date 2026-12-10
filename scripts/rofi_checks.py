@@ -85,14 +85,14 @@ def check_source(report, root):
            (': ' + '; '.join(errors) if errors else ''))
 
 
-def check_installed(report):
+def check_installed(report, overlay=False):
     config = Path(os.environ.get('XDG_CONFIG_HOME', Path.home() / '.config')) / 'hypr'
     data = Path(os.environ.get('XDG_DATA_HOME', Path.home() / '.local/share'))
     errors = []
     try:
         wrapper = (config / 'rofi/config-launcher.rasi').read_text()
         theme = (config / 'rofi' / OVERLAY).read_text()
-        wallpaper = data / 'hyprixe/current-wallpaper'
+        wallpaper = data / ('hyprkill' if overlay else 'hyprixe') / 'current-wallpaper'
         if str(wallpaper) not in theme:
             errors.append('Launcher wallpaper path does not match XDG_DATA_HOME; reinstall')
         if not wallpaper.is_file():

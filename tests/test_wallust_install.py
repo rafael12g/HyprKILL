@@ -61,5 +61,5 @@ class WallustInstallTests(unittest.TestCase):
                 command = ['runuser', '-u', 'nobody', '--', *command]
             result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=15)
             self.assertNotEqual(result.returncode, 0)
-            self.assertIn('Wallust 3.5.1 required', result.stderr)
+            self.assertRegex(result.stderr, r'Wallust 3\.5\.1 (?:is )?required\b')
             self.assertEqual(list(home.iterdir()), [])

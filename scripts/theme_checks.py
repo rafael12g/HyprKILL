@@ -63,9 +63,14 @@ def check_source(report, root=ROOT):
            'Wallpaper startup resolves persisted state')
 
 
-def check_installed(report):
+def check_installed(report, overlay=False):
     try:
-        engine = Engine()
+        if overlay:
+            sys.path.insert(0, str(ROOT / 'common/hyprkill'))
+            from theme import Theme
+            engine = Theme()
+        else:
+            engine = Engine()
         saved = engine.load_state()
         report(bool(saved), 'Persistent theme state valid (XDG_STATE, independent of cache)')
         meta = engine.read()
@@ -90,6 +95,6 @@ def check_installed(report):
         for name, label in (('hypr/rofi/themes/Frosted-Glass-Launcher.rasi', 'Rofi'),
                             ('hypr/hyprlock.conf', 'Hyprlock')):
             report(str(engine.current_wallpaper) in (config / name).read_text(),
-                   label + ' uses current Hyprixe wallpaper')
+                   label + ' uses the current desktop wallpaper')
     except (OSError, ValueError, KeyError) as exc:
         report(False, 'Dynamic theme state: ' + str(exc))

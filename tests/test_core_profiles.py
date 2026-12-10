@@ -361,6 +361,15 @@ class DebianEquivalenceTests(unittest.TestCase):
                             self.assertEqual(data.count(module), 1)
                             data = data.replace(module, b'')
                         if target == roots['config'] / 'hypr/lua/keybinds.lua':
+                            # The compatibility shim accepts the compositor's
+                            # hexadecimal IDs without changing the bind graph.
+                            stable_ids = (
+                                b'        -- Hyprland 0.57.2 exports stable IDs as hexadecimal strings.\n'
+                                b'        if type(id) == "string" and id:match("^%x+$") then id = tonumber(id, 16) end\n'
+                                b'        if type(address) == "string" and address:match("^0x%x+$") and math.type(id) == "integer" and id > 0 then'
+                            )
+                            self.assertEqual(data.count(stable_ids), 1)
+                            data = data.replace(stable_ids, b'        if type(address) == "string" and address:match("^0x%x+$") and type(id) == "number" then')
                             end = b'-- hyprctl\'s JSON'
                             self.assertIn(b'local translations = {}\n', data)
                             data = re.sub(rb'local translations = \{\}\n.*?(?=' + re.escape(end) + b')', b'',

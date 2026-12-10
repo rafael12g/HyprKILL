@@ -25,6 +25,7 @@ from rofi_compat import has_wayland_support
 from rofi_launcher import has_display_countdown, has_launcher_actions, has_launcher_cover
 from rofi_checks import check_source as check_rofi_source, check_installed as check_rofi_installed
 from session_checks import check_session, check_source_order
+from hyprkill_checks import selected as hyprkill_selected
 from keybind_checks import check_native_config, check_session_keybinds
 from terminal_checks import check_source as check_terminal_source, check_installed as check_terminal_installed
 from wlogout_checks import check_source as check_wlogout_source, check_installed as check_wlogout_installed
@@ -239,6 +240,7 @@ def main():
                         help=_('Select a distribution profile or use automatic detection.'))
     args = parser.parse_args()
     selected = args.profile or detect_profile()
+    overlay = selected == 'fedora' and hyprkill_selected(Path.home(), os.environ)
     if selected == 'nixos' and (args.dependencies or args.session or args.sddm or args.waybar
                                 or args.dolphin or args.diagnostics):
         parser.error(_('See profiles/nixos/README.md for installed-session checks on NixOS.'))
@@ -276,11 +278,11 @@ def main():
         if args.sddm or args.diagnostics:
             parser.error('--dolphin is a component-only check; run session/SDDM/diagnostic checks separately')
         check_dolphin_source(report, ROOT)
-        check_dolphin_installed(report)
-        check_dolphin_runtime(report, selected or 'debian')
+        check_dolphin_installed(report, overlay=overlay)
+        check_dolphin_runtime(report, selected or 'debian', overlay=overlay)
         if args.session:
             check_session(report)
-            check_dolphin_session(report)
+            check_dolphin_session(report, overlay=overlay)
         print(f'RESULT: {failed} failed check(s)')
         return 1 if failed else 0
     entries = [p for p in ROOT.rglob('*') if not any(x in p.relative_to(ROOT).parts for x in ('.git', '.validation', '__pycache__'))]
@@ -420,19 +422,19 @@ def main():
         css = ROOT / waybar_css
         report(css.is_file() and not css.is_symlink(), 'Waybar style.css is a regular file on disk')
     if args.dependencies:
-        check_theme_installed(report)
+        check_theme_installed(report, overlay=overlay)
         if selected == 'fedora':
             run([sys.executable, str(ROOT / 'profiles/fedora/install/fedora_verify.py'), '--runtime', '--installed'],
                 _('Fedora RPM runtime, SELinux, UWSM and deployed translations'))
         else:
             run(['python3', str(source_path(ROOT, 'scripts/check-deps.py'))], 'Installed runtime dependencies')
         check_terminal_installed(report)
-        check_rofi_installed(report)
+        check_rofi_installed(report, overlay=overlay)
         check_shell_installed(report, selected or 'debian')
         check_wlogout_installed(report, ROOT, selected or 'debian')
         check_waybar_installed(report, selected or 'debian')
-        check_dolphin_installed(report)
-        check_dolphin_runtime(report, selected or 'debian')
+        check_dolphin_installed(report, overlay=overlay)
+        check_dolphin_runtime(report, selected or 'debian', overlay=overlay)
     elif selected != 'nixos':
         print('SKIPPED: installed graphical dependencies (use --dependencies on target)')
         print('SKIPPED: Wallust installed/current wallpaper/generated palette checks (use --dependencies on target)')
@@ -443,7 +445,7 @@ def main():
             check_shell_installed(report, selected or 'debian')
             check_wlogout_installed(report, ROOT, selected or 'debian')
         check_session(report)
-        check_dolphin_session(report)
+        check_dolphin_session(report, overlay=overlay)
         check_session_keybinds(report, ROOT)
         if shutil.which('hyprctl') and os.environ.get('HYPRLAND_INSTANCE_SIGNATURE'):
             run(['hyprctl', 'monitors', '-j'], 'hyprctl monitors')

@@ -70,6 +70,10 @@ if $preview; then
 fi
 
 [[ $EUID -ne 0 ]] || { hx 'Run the Fedora installer as your desktop user. DNF and the optional SDDM theme use sudo separately.' >&2; exit 1; }
+# Reject an incompatible Wallust before fetching shell assets or creating XDG files.
+if ! $packages; then
+    python3 "$repo/common/tools/wallust.py" --check
+fi
 # Check home conflicts before any DNF transaction or source build.
 python3 "$backend/fedora_deploy.py" "${deploy[@]}" --preflight
 

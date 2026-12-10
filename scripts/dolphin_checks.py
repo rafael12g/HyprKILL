@@ -101,16 +101,23 @@ def runtime_errors(platform='debian'):
     return errors
 
 
-def check_installed(report, environ=None):
+def check_installed(report, environ=None, overlay=False):
     environ = os.environ if environ is None else environ
     home = Path(environ.get('HOME', Path.home()))
     config = Path(environ.get('XDG_CONFIG_HOME', home / '.config'))
     data = Path(environ.get('XDG_DATA_HOME', home / '.local/share'))
     try:
-        assert_theme(*(config / name for name in THEME_FILES))
+        if overlay:
+            from hyprkill_checks import overlay_payload
+            payload = overlay_payload(REPOSITORY_ROOT, home, environ)
+            for path in (*(config / name for name in THEME_FILES), data / SCHEME_FILE):
+                if path.read_bytes() != payload[path][0]:
+                    raise ValueError(f'HyprKILL Qt presentation differs from the deployment source: {path.name}')
+        else:
+            assert_theme(*(config / name for name in THEME_FILES))
+            assert_color_scheme(data / SCHEME_FILE)
         if read_ini(config / 'dolphinrc').get('UiSettings', 'ColorScheme', fallback=None) not in (SCHEME_NAME, SCHEME_ID):
             raise ValueError('Dolphin per-application color scheme is not selected')
-        assert_color_scheme(data / SCHEME_FILE)
         settings = read_ini(config / 'Kvantum/kvantum.kvconfig')
         if settings['Applications'][THEME] != 'dolphin':
             raise ValueError('Dolphin-specific Kvantum association missing')
@@ -130,7 +137,7 @@ def check_installed(report, environ=None):
         report(True, 'Installed Dolphin-only Kvantum paint; no conflicting Qt style (interface not prescribed)')
 
 
-def check_runtime(report, platform='debian'):
+def check_runtime(report, platform='debian', overlay=False):
     errors = runtime_errors(platform)
     report(not errors, 'Dolphin Qt 6 linkage, previews and Kvantum plugin' + (': ' + '; '.join(errors) if errors else ''))
     probe = '''from PyQt6.QtCore import QCoreApplication
@@ -149,14 +156,18 @@ print(json.dumps({'style':a.style().objectName(),'window':p.color(QPalette.Color
             print('SKIPPED: Qt style/palette instantiation (optional python3-pyqt6 unavailable)')
         else:
             actual = json.loads(result.stdout) if result.returncode == 0 else {}
-            ok = actual.get('style') == 'kvantum' and actual.get('window') == '#e7e9e8' and actual.get('text') == '#2d3437'
+            window, text = '#e7e9e8', '#2d3437'
+            if overlay:
+                palette = json.loads((REPOSITORY_ROOT / 'common/hyprkill/design/system.json').read_text())['palette']
+                window, text = palette['surface'], palette['foreground']
+            ok = actual.get('style') == 'kvantum' and actual.get('window') == window and actual.get('text') == text
             report(ok, 'Actual Qt 6 Kvantum style and theme palette for Dolphin: ' + (str(actual) if actual else result.stderr.strip()))
     except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
         report(False, 'Qt 6 style/palette instantiation: ' + str(exc))
     print('SKIPPED: visible transparency, compositor blur and unchanged on-screen interface require a real desktop check')
 
 
-def blur_option_enabled(output):
+def blur_option_value(output):
     """Read current bool and legacy int getoption values, never the set flag."""
     try:
         values = json.loads(output)
@@ -165,15 +176,27 @@ def blur_option_enabled(output):
         values = {key.lower(): value.strip().lower() for key, value in re.findall(
             r'^\s*(bool|int)\s*:\s*([^\r\n]*)', output, re.MULTILINE | re.IGNORECASE)}
     if not isinstance(values, dict):
-        return False
+        return None
     if 'bool' in values:
         value = values['bool']
-        return value is True or (isinstance(value, str) and value.strip().lower() == 'true')
+        if type(value) is bool:
+            return value
+        if isinstance(value, str):
+            return {'true': True, 'false': False}.get(value.strip().lower())
+        return None
     value = values.get('int')
-    return (type(value) is int and value == 1) or (isinstance(value, str) and value.strip() == '1')
+    if type(value) is int and value in (0, 1):
+        return bool(value)
+    if isinstance(value, str):
+        return {'1': True, '0': False}.get(value.strip())
+    return None
 
 
-def check_session(report):
+def blur_option_enabled(output):
+    return blur_option_value(output) is True
+
+
+def check_session(report, overlay=False):
     """Inspect the UWSM manager and compositor; never dispatch changes."""
     try:
         result = subprocess.run(['systemctl', '--user', 'show-environment'], capture_output=True, text=True, timeout=10)
@@ -181,10 +204,14 @@ def check_session(report):
         report(result.returncode == 0 and env.get('QT_STYLE_OVERRIDE', '').lower() == 'kvantum',
                'UWSM/systemd user manager exports QT_STYLE_OVERRIDE=kvantum')
         blur = subprocess.run(['hyprctl', '-j', 'getoption', 'decoration:blur:enabled'], capture_output=True, text=True, timeout=10)
-        from hyprkill_checks import expected_blur
-        expected = expected_blur(Path.home(), os.environ)
-        report(blur.returncode == 0 and blur_option_enabled(blur.stdout) == expected,
-               'Active Hyprland compositor blur matches the desktop profile')
+        if overlay:
+            from hyprkill_checks import expected_blur
+            expected = expected_blur(Path.home(), os.environ)
+            report(blur.returncode == 0 and blur_option_value(blur.stdout) is expected,
+                   'Active Hyprland compositor blur matches the desktop profile')
+        else:
+            report(blur.returncode == 0 and blur_option_enabled(blur.stdout),
+                   'Active Hyprland compositor blur enabled')
         pids = subprocess.run(['pgrep', '-u', str(os.getuid()), '-x', 'dolphin'], capture_output=True, text=True, timeout=10)
         for pid in pids.stdout.split():
             values = (Path('/proc') / pid / 'environ').read_bytes().split(b'\0')

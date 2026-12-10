@@ -13,9 +13,7 @@ def selected(home, environ):
     return (data_root(home, environ) / 'hyprkill/install.json').is_file()
 
 
-def overlay_entry(root, home, config, environ):
-    if not selected(home, environ):
-        return None
+def overlay_payload(root, home, environ):
     directory = root / 'profiles/fedora/install'
     sys.path.insert(0, str(directory))
     try:
@@ -23,10 +21,15 @@ def overlay_entry(root, home, config, environ):
         paths = {key: Path(environ.get('XDG_' + key.upper() + '_HOME', home / suffix))
                  for key, suffix in (('data', '.local/share'), ('config', '.config'),
                                      ('state', '.local/state'), ('cache', '.cache'))}
-        path = config / 'hypr/hyprland.lua'
-        return content(home, paths)[0][path][0]
+        return content(home, paths)[0]
     finally:
         sys.path.remove(str(directory))
+
+
+def overlay_entry(root, home, config, environ):
+    if not selected(home, environ):
+        return None
+    return overlay_payload(root, home, environ)[config / 'hypr/hyprland.lua'][0]
 
 
 def expected_blur(home, environ):
