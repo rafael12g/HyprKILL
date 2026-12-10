@@ -33,47 +33,22 @@ def artwork(scene):
                 put(x+i, y, char, weight)
 
     if scene == 'foundry':
-        # Red halftone behind an asymmetric skull cut from steel plates.
-        for y in range(3, 43):
-            for x in range(20, 100):
-                r = math.hypot((x-60)*.48, y-22)
-                if 18.1 < r < 18.9 or 15.9 < r < 16.3 and (x+y)%3 == 0:
-                    put(x, y, '+', 2)
-                elif r < 18 and (x*7+y*13)%11 < 2:
-                    put(x, y, '.', 0)
-
-        def plate(points, weight, glyphs):
-            mask = Image.new("1", (COLUMNS, ROWS))
-            ImageDraw.Draw(mask).polygon(points, fill=1)
-            for x in range(33, 89):
-                for y in range(4, 41):
-                    if mask.getpixel((x, y)):
-                        if weight is not None:
-                            put(x, y, glyphs[(x*17+y*11+x*y)%len(glyphs)], weight)
-                        else:
-                            cells.pop((x,y), None)
-
-        # Broad forehead, slanted cheek plates, split jaw.
-        plate([(45,8),(57,5),(72,6),(81,11),(84,18),(82,24),(76,27),
-               (75,34),(68,39),(53,38),(46,34),(45,27),(37,23),(35,15)], 3, '#%&@')
-        plate([(58,6),(72,6),(81,11),(84,18),(82,24),(76,27),(75,34),
-               (68,39),(66,28),(69,20)], 2, '#*+%')
-        plate([(39,15),(49,9),(56,8),(53,13),(42,17)], 4, '#@&')
-        plate([(38,19),(43,16),(55,16),(58,20),(53,24),(44,24),(40,22)], None, '')
-        plate([(65,17),(76,15),(81,17),(80,22),(73,24),(65,22)], None, '')
-        plate([(60,21),(64,26),(59,28),(56,26)], None, '')
-        plate([(47,28),(52,29),(61,28),(69,29),(75,27),(73,33),
-               (68,35),(54,35),(48,32)], None, '')
-        for x in (51,54,57,60,63,66,69,72):
-            put(x, 30 if x%2 else 31, '|', 4 if x < 64 else 2)
-            put(x, 34, 'I', 3 if x < 64 else 2)
-        label(68, 20, '[##]', 5)
-        label(45, 20, '::', 2)
-        label(68, 9, '//', 0)
-        trace(29, 22, 33, 22, '=', 2)
-        trace(87, 22, 91, 22, '=', 2)
-        label(6, 8, 'SIGNAL / ACTIVE', 2)
-        label(95, 35, '+--[ 01 ]', 2)
+        # Fine engraved lines gather into a sweep on the lower right.
+        marks = '._-~=+'
+        for x in range(10, COLUMNS):
+            t = (x - 10) / (COLUMNS - 10)
+            bend = 10 * math.sin(t * math.pi) ** 2
+            center = 36 - 17 * t - bend + 5 * t**4
+            spacing = .35 + 1.24 * math.sin(t * math.pi) ** 2
+            for line in range(13):
+                k = line - 6
+                y = center + k * spacing + .11 * k * k * t
+                if x < 23 + abs(k) or x > 118 - abs(k):
+                    continue
+                slope = -.38 * math.sin(2 * math.pi * t) + .09 * k * math.sin(2 * math.pi * t) - .15
+                char = '/' if slope < -.21 else chr(92) if slope > .21 else marks[(x+line) % len(marks)]
+                tone = 2 if line in (3, 4) and .30 < t < .82 else 1 if line in (5, 6, 7, 8) and .39 < t < .91 else 0
+                put(x, round(y), char, tone)
     elif scene == 'reactor':
         for y in range(7, 40):
             for x in range(20, 100):
@@ -109,9 +84,10 @@ def artwork(scene):
         trace(54, 12, 66, 12, '=', 2)
         trace(41, 34, 79, 34, '-', 0)
 
-    label(5, 3, 'H Y P R K I L L', 2)
-    label(5, ROWS-4, '+-- ' + scene.upper(), 1)
-    label(101, ROWS-4, '::::  ////', 1)
+    if scene != 'foundry':
+        label(5, 3, 'H Y P R K I L L', 2)
+        label(5, ROWS-4, '+-- ' + scene.upper(), 1)
+        label(101, ROWS-4, '::::  ////', 1)
     return cells
 
 
@@ -124,7 +100,7 @@ def main():
         font = Path(subprocess.check_output(['fc-match', '-f', '%{file}', 'JetBrains Mono'], text=True))
     for number, scene in enumerate(SCENES, 1):
         ink = {
-            'foundry': ('#632329','#7a5150','#c62c39','#c8aaa0','#ffdbc0','#ff4934'),
+            'foundry': ('#514945','#b6a89b','#984b55'),
             'monolith': ('#272727','#505050','#929292'),
         }.get(scene, ('#282423','#57504c','#a65446'))
         for width, height in ((1920,1080),(2560,1440)):
