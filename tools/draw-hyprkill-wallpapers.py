@@ -33,22 +33,47 @@ def artwork(scene):
                 put(x+i, y, char, weight)
 
     if scene == 'foundry':
-        # Receding steel arches, with the vanishing point below the title.
-        for scale in (.23, .32, .44, .60, .82, 1.10):
-            left, right = round(60-46*scale), round(60+46*scale)
-            top, bottom = round(28-20*scale), round(28+14*scale)
-            offset = round(9*scale)
-            trace(left, bottom, left, top+offset, '|')
-            trace(right, bottom, right, top+offset, '|')
-            trace(left, top+offset, left+offset, top, '/')
-            trace(right-offset, top, right, top+offset, chr(92))
-            trace(left+offset, top, right-offset, top, '=', 2 if scale >= .82 else 1)
-            trace(left, bottom, right, bottom, '-', 0)
-        for x in range(6, COLUMNS, 8):
-            trace(60, 29, x, 44, '/' if x < 60 else chr(92), 0)
-        label(56, 27, '[====]', 2)
-        label(56, 28, '| :: |', 2)
-        label(56, 29, '[____]', 2)
+        # Red halftone behind an asymmetric skull cut from steel plates.
+        for y in range(3, 43):
+            for x in range(20, 100):
+                r = math.hypot((x-60)*.48, y-22)
+                if 18.1 < r < 18.9 or 15.9 < r < 16.3 and (x+y)%3 == 0:
+                    put(x, y, '+', 2)
+                elif r < 18 and (x*7+y*13)%11 < 2:
+                    put(x, y, '.', 0)
+
+        def plate(points, weight, glyphs):
+            mask = Image.new("1", (COLUMNS, ROWS))
+            ImageDraw.Draw(mask).polygon(points, fill=1)
+            for x in range(33, 89):
+                for y in range(4, 41):
+                    if mask.getpixel((x, y)):
+                        if weight is not None:
+                            put(x, y, glyphs[(x*17+y*11+x*y)%len(glyphs)], weight)
+                        else:
+                            cells.pop((x,y), None)
+
+        # Broad forehead, slanted cheek plates, split jaw.
+        plate([(45,8),(57,5),(72,6),(81,11),(84,18),(82,24),(76,27),
+               (75,34),(68,39),(53,38),(46,34),(45,27),(37,23),(35,15)], 3, '#%&@')
+        plate([(58,6),(72,6),(81,11),(84,18),(82,24),(76,27),(75,34),
+               (68,39),(66,28),(69,20)], 2, '#*+%')
+        plate([(39,15),(49,9),(56,8),(53,13),(42,17)], 4, '#@&')
+        plate([(38,19),(43,16),(55,16),(58,20),(53,24),(44,24),(40,22)], None, '')
+        plate([(65,17),(76,15),(81,17),(80,22),(73,24),(65,22)], None, '')
+        plate([(60,21),(64,26),(59,28),(56,26)], None, '')
+        plate([(47,28),(52,29),(61,28),(69,29),(75,27),(73,33),
+               (68,35),(54,35),(48,32)], None, '')
+        for x in (51,54,57,60,63,66,69,72):
+            put(x, 30 if x%2 else 31, '|', 4 if x < 64 else 2)
+            put(x, 34, 'I', 3 if x < 64 else 2)
+        label(68, 20, '[##]', 5)
+        label(45, 20, '::', 2)
+        label(68, 9, '//', 0)
+        trace(29, 22, 33, 22, '=', 2)
+        trace(87, 22, 91, 22, '=', 2)
+        label(6, 8, 'SIGNAL / ACTIVE', 2)
+        label(95, 35, '+--[ 01 ]', 2)
     elif scene == 'reactor':
         for y in range(7, 40):
             for x in range(20, 100):
@@ -98,7 +123,10 @@ def main():
     if font is None and shutil.which('fc-match'):
         font = Path(subprocess.check_output(['fc-match', '-f', '%{file}', 'JetBrains Mono'], text=True))
     for number, scene in enumerate(SCENES, 1):
-        ink = ('#282423','#57504c','#a65446') if scene != 'monolith' else ('#272727','#505050','#929292')
+        ink = {
+            'foundry': ('#632329','#7a5150','#c62c39','#c8aaa0','#ffdbc0','#ff4934'),
+            'monolith': ('#272727','#505050','#929292'),
+        }.get(scene, ('#282423','#57504c','#a65446'))
         for width, height in ((1920,1080),(2560,1440)):
             canvas = Image.new('RGB',(width,height),'#0c0b0b')
             draw = ImageDraw.Draw(canvas)
