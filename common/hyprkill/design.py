@@ -5,9 +5,8 @@ import os
 from pathlib import Path
 import re
 
-from hyprixe_i18n import _
-
 from engine import HEX, TOKEN, contrast, hexcolor, rgb
+from hyprixe_i18n import _
 
 
 HIDEABLE = {'cpu', 'memory', 'custom/temperature', 'bluetooth', 'backlight',

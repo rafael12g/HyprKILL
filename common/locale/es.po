@@ -1386,7 +1386,7 @@ msgstr "Autorización de sincronización SDDM inválida"
 msgid "Invalid Wi-Fi password. Check its length."
 msgstr "Una contraseña Wi-Fi inválida, comprueba su longitud."
 
-#: common/hyprkill/benchmark.py:124 common/hyprkill/benchmark.py:176 common/hyprkill/cleanup.py:101 common/hyprkill/cleanup.py:89 common/hyprkill/cli.py:112 common/hyprkill/design.py:30 common/hyprkill/design.py:36 common/hyprkill/design.py:40 common/hyprkill/design.py:43 common/hyprkill/gpu.py:195 common/hyprkill/power.py:143 common/hyprkill/power.py:161 common/hyprkill/power.py:70 common/hyprkill/power.py:76 common/hyprkill/power.py:82 common/hyprkill/power.py:89 common/hyprkill/power.py:91 common/hyprkill/theme.py:78 profiles/fedora/install/hyprkill_deploy.py:282
+#: common/hyprkill/benchmark.py:124 common/hyprkill/benchmark.py:176 common/hyprkill/cleanup.py:101 common/hyprkill/cleanup.py:89 common/hyprkill/cli.py:112 common/hyprkill/design.py:29 common/hyprkill/design.py:35 common/hyprkill/design.py:39 common/hyprkill/design.py:42 common/hyprkill/gpu.py:195 common/hyprkill/power.py:143 common/hyprkill/power.py:161 common/hyprkill/power.py:70 common/hyprkill/power.py:76 common/hyprkill/power.py:82 common/hyprkill/power.py:89 common/hyprkill/power.py:91 common/hyprkill/theme.py:78 profiles/fedora/install/hyprkill_deploy.py:282
 msgid "Invalid arguments"
 msgstr "Argumentos no válidos"
 

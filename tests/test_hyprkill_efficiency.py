@@ -3,6 +3,7 @@
 import contextlib
 import io
 import json
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -159,6 +160,12 @@ class EfficiencyTests(unittest.TestCase):
             from theme import Theme
             render_env = {'HOME': str(home), **{f'XDG_{key.upper()}_HOME': str(path)
                                                 for key, path in roots.items()}}
+            launcher_env = os.environ | render_env
+            launcher_env.pop('PYTHONPATH', None)
+            launcher_env.pop('HYPRIXE_LOCALE_DIR', None)
+            result = subprocess.run([str(home / '.local/bin/hyprkill'), 'version'],
+                                    env=launcher_env, capture_output=True, text=True, timeout=15)
+            self.assertEqual(result.returncode, 0, result.stderr)
             with patch.dict('os.environ', render_env):
                 Theme().select(offline=True)
             if shutil.which('rofi'):
