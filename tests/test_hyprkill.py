@@ -89,3 +89,27 @@ class AssetTests(unittest.TestCase):
         self.assertIn('custom/profile', normal['modules-right'])
         self.assertGreater(eco['custom/discharge']['interval'], normal['custom/discharge']['interval'])
         self.assertGreater(eco['cpu']['interval'], normal['cpu']['interval'])
+
+    def test_native_eco_readers_only_replace_modules_with_real_sensors(self):
+        from bar import configuration, native_eco_sensors
+        from tempfile import TemporaryDirectory
+        base = ROOT / 'common/config/hypr/waybar/configs/Frosted-Glass'
+        config = configuration(base, {'profile': 'eco'}, Design().system)
+        with TemporaryDirectory() as folder:
+            sysfs = Path(folder)
+            native_eco_sensors(config, sysfs)
+            self.assertIn('custom/temperature', config['modules-left'])
+            self.assertIn('custom/discharge', config['modules-right'])
+            chip = sysfs / 'hwmon/hwmon0'
+            chip.mkdir(parents=True)
+            for name, value in {'name': 'coretemp', 'temp1_label': 'Package id 0',
+                                'temp1_input': '46000'}.items():
+                (chip / name).write_text(value)
+            battery = sysfs / 'power_supply/BAT1'
+            battery.mkdir(parents=True)
+            (battery / 'type').write_text('Battery')
+            (battery / 'power_now').write_text('5900000')
+            native_eco_sensors(config, sysfs)
+            self.assertIn('temperature', config['modules-left'])
+            self.assertNotIn('custom/discharge', config['modules-right'])
+            self.assertIn('{power:.1f}', config['battery']['format-discharging'])

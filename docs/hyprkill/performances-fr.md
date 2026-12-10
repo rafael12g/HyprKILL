@@ -92,3 +92,17 @@ python3 -B tools/measure-hyprkill.py eco-repos --seconds 300 --step 5 --startup 
 Le script garde les mesures sur le poste. Les profils Brave, la lecture vidéo,
 Dolphin, la compilation, les réveils CPU et l’écran externe nécessitent
 encore des séries comparables.
+
+## Affinage ECO
+
+Sur secteur, deux séries de 25 secondes ont donné 6,95 % puis 1,23 % de
+CPU occupé et 5 287 puis 5 425 Mio de RAM système médiane. Les charges de
+fond variaient. Ces essais ne mesurent pas un gain causal ni la décharge.
+La luminosité a été réduite de 81 % à 50 % sur l’écran interne, déjà à 60 Hz.
+
+Une lecture PSS instantanée a attribué environ 2 094 Mio à Brave et 124 Mio
+au compositeur. Les compteurs DRM du processus Hyprland montrent une
+activité de rendu sur le GPU intégré. Brave et d’autres applications
+avaient encore des descripteurs ouverts sur l’Arc. Pour attribuer un gain
+de décharge, répéter le protocole sur batterie avec les mêmes applications
+ouvertes et une luminosité fixe.

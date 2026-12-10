@@ -129,7 +129,11 @@ hyprkill-power auto off
 ECO force l’opacité, coupe les animations et les effets et choisit 60 Hz
 si l’écran interne annonce un mode correspondant. ECO ralentit le sondage de
 la batterie, du réseau et de la température et coupe les transitions des tiroirs
-Waybar. BALANCED utilise des
+Waybar. Une sonde CPU compatible et une batterie unique avec capteur de
+puissance sont lues directement par les modules Waybar, sans relancer Python
+à chaque relevé. ECO autorise le scanout direct pour les fenêtres plein écran
+compatibles. Le bureau se verrouille après quatre minutes et éteint l’écran
+après cinq minutes d’inactivité. BALANCED utilise des
 transitions courtes et la fréquence interne disponible choisie dans le centre
 de contrôle. PERFORMANCE sélectionne la fréquence interne maximale dans la
 résolution active et permet les ombres et le flou avec une opacité adaptée.

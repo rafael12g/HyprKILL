@@ -101,6 +101,9 @@ end
     startup = hypr / 'lua/startup.lua'
     put(startup, upstream(startup))
     put(hypr / 'hyprlock.conf', visual('hyprlock-shell.conf'))
+    idle = hypr / 'hypridle.conf'
+    put(idle, upstream(idle).replace('timeout = 600', 'timeout = 240')
+                            .replace('timeout = 720', 'timeout = 300'))
     for path in sorted(hypr_path for hypr_path in normal if hypr_path.is_relative_to(hypr / 'rofi') and hypr_path.suffix == '.rasi'):
         text = upstream(path).replace(str(old_cache), str(cache)).replace(str(old_wallpaper), str(app / 'current-wallpaper'))
         text = re.sub(r'(border-radius:\s*)[^;]+;', r'\g<1>0px;', text)
@@ -228,7 +231,7 @@ def refresh_live(home):
     subprocess.run(['systemctl', '--user', 'daemon-reload'], check=True, timeout=15)
     executable = home / '.local/bin/hyprixe-theme'
     subprocess.run([str(executable), 'restore'], check=True, timeout=55)
-    subprocess.run(['systemctl', '--user', 'try-restart', 'waybar.service', 'swaync.service'], check=True, timeout=20)
+    subprocess.run(['systemctl', '--user', 'try-restart', 'waybar.service', 'swaync.service', 'hypridle.service'], check=True, timeout=20)
 
 
 def check_dependencies(home, roots):
@@ -356,7 +359,7 @@ def main():
                     refresh_live(home)
             if args.theme and not args.offline and os.environ.get('HYPRLAND_INSTANCE_SIGNATURE'):
                 subprocess.run(['systemctl', '--user', 'daemon-reload'], check=True, timeout=15)
-                subprocess.run(['systemctl', '--user', 'try-restart', 'waybar.service', 'swaync.service'], check=True, timeout=20)
+                subprocess.run(['systemctl', '--user', 'try-restart', 'waybar.service', 'swaync.service', 'hypridle.service'], check=True, timeout=20)
         except BaseException:
             if backup:
                 deployment.restore(backup, home, rollback=True)

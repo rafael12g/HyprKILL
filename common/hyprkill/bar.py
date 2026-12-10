@@ -54,9 +54,47 @@ def configuration(base, prefs, design):
     return result
 
 
+def native_eco_sensors(config, sysfs=Path('/sys/class')):
+    """Use native readers when the machine exposes unambiguous sensors."""
+    for chip in sorted((sysfs / 'hwmon').glob('hwmon*')):
+        try:
+            if (chip / 'name').read_text().strip() != 'coretemp':
+                continue
+            for label in sorted(chip.glob('temp*_label')):
+                sensor = label.with_name(label.name.replace('_label', '_input'))
+                if label.read_text().startswith('Package id ') and sensor.is_file():
+                    config['temperature'] = {
+                        'hwmon-path': str(sensor), 'interval': 30,
+                        'format': ' {temperatureC}°C', 'warning-threshold': 80,
+                        'critical-threshold': 90, 'format-warning': ' {temperatureC}°C',
+                        'format-critical': ' {temperatureC}°C',
+                    }
+                    left = config['modules-left']
+                    left[left.index('custom/temperature')] = 'temperature'
+                    break
+            if 'temperature' in config['modules-left']:
+                break
+        except OSError:
+            continue
+    batteries = []
+    for supply in sorted((sysfs / 'power_supply').glob('*')):
+        try:
+            if (supply / 'type').read_text().strip() == 'Battery':
+                batteries.append(supply)
+        except OSError:
+            continue
+    if len(batteries) == 1 and (batteries[0] / 'power_now').is_file():
+        battery = config['battery']
+        battery['format-discharging'] = battery['format'] + ' {power:.1f} W'
+        config['modules-right'].remove('custom/discharge')
+
+
 def launch(binary, base, style):
     from design import Design
-    config = configuration(Path(base), read_settings(), Design().system)
+    prefs = read_settings()
+    config = configuration(Path(base), prefs, Design().system)
+    if prefs['profile'] == 'eco':
+        native_eco_sensors(config)
     try:
         monitors = json.loads(run('hyprctl', '-j', 'monitors'))
     except (ValueError, OSError):
@@ -70,12 +108,14 @@ def launch(binary, base, style):
         per_output = json.loads(json.dumps(config))
         per_output['output'] = monitor['name']
         if monitor['width'] / monitor['scale'] < 1050:
-            secondary = ['bluetooth', 'backlight', 'custom/discharge']
+            secondary = [name for name in ('bluetooth', 'backlight', 'custom/discharge')
+                         if name in per_output['modules-right']]
             per_output['modules-right'] = [item for item in config['modules-right'] if item not in secondary]
             per_output['group/meters']['modules'].extend(secondary)
             per_output['modules-center'].remove('clock#date')
-            per_output['modules-left'].remove('custom/temperature')
-            per_output['group/meters']['modules'].append('custom/temperature')
+            temperature = 'temperature' if 'temperature' in per_output['modules-left'] else 'custom/temperature'
+            per_output['modules-left'].remove(temperature)
+            per_output['group/meters']['modules'].append(temperature)
         configs.append(per_output)
     path = stable_config(json.dumps([translate_waybar(item) for item in configs] if configs
                                     else translate_waybar(config), ensure_ascii=False))

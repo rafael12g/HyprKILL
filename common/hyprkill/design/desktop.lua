@@ -20,6 +20,7 @@ local opacity = eco and 1 or (settings.opacity or 1)
 hl.config({
     general = { border_size = settings.border or @border_width@, gaps_in = settings.inner or @inner@,
                 gaps_out = settings.outer or @outer@ },
+    ["render.direct_scanout"] = eco and 1 or 0,
     misc = { background_color = "rgb(@background_hex@)" },
     decoration = { rounding = @corner@, active_opacity = opacity, inactive_opacity = opacity,
         fullscreen_opacity = 1.0, blur = { enabled = fast and opacity < 1, passes = 1,

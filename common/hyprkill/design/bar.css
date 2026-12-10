@@ -24,7 +24,7 @@ window#waybar { background: @hx_background; border-bottom: 1px solid @hx_border;
 #workspaces button.urgent { color: @hx_background; background: @hx_error; }
 #workspaces button:hover, #taskbar button:hover { color: @hx_foreground; background: @hx_selection; }
 #custom-traylauncher, #custom-meters, #custom-power, #custom-notifications, #custom-profile,
-#custom-temperature, #custom-discharge, #memory, #cpu, #clock, #idle_inhibitor,
+#temperature, #custom-temperature, #custom-discharge, #memory, #cpu, #clock, #idle_inhibitor,
 #bluetooth, #backlight, #battery, #network, #pulseaudio, #tray, #mpris, #window, #submap {
     color: @hx_foreground;
     padding: 0 5px;
@@ -35,8 +35,8 @@ window#waybar { background: @hx_background; border-bottom: 1px solid @hx_border;
 #custom-notifications.pending { color: @hx_accent; }
 #custom-notifications.dnd, #custom-temperature.unavailable, #custom-profile.unavailable,
 #bluetooth.disabled, #network.disconnected, #pulseaudio.muted { color: @hx_foreground_muted; }
-#custom-temperature.warning, #battery.warning:not(.charging) { color: @hx_warning; }
-#custom-temperature.critical, #battery.critical:not(.charging) {
+#temperature.warning, #custom-temperature.warning, #battery.warning:not(.charging) { color: @hx_warning; }
+#temperature.critical, #custom-temperature.critical, #battery.critical:not(.charging) {
     background: @hx_error;
     color: @hx_background;
 }
