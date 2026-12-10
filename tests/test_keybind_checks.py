@@ -101,6 +101,12 @@ class NativeParserTests(unittest.TestCase):
         self.assertEqual(len(results), 1)
         self.assertTrue(results[0][0])
 
+    def test_probe_includes_shipped_localized_labels(self):
+        for label in ('Menu de session Wlogout', 'Projection d’écran', 'Menu réseau'):
+            with self.subTest(label=label):
+                self.assertIn(label, handle_probe())
+
+
     def test_parser_failure_is_reported(self):
         results = []
         with patch('keybind_checks.shutil.which', return_value='/usr/bin/Hyprland'), \

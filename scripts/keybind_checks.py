@@ -18,6 +18,7 @@ import subprocess
 import tempfile
 from hyprland_version import assess
 from hyprland_errors import parse_config_errors
+from hyprixe_i18n import catalog
 
 PREFIX = 'Hyprixe | '
 MODIFIERS = {'SHIFT': 1, 'CTRL': 4, 'ALT': 8, 'SUPER': 64}
@@ -141,7 +142,26 @@ conflict-free and are reported rather than silently accepted.
 def handle_probe():
     """Read retained real HL.Keybind objects, including later disable/unbind."""
     expected = ','.join(f'[{json.dumps(spec.chord)}]={spec.mask}' for spec in EXPECTED)
-    return '''assert(KOOLDOTS_DEFAULTS and KOOLDOTS_DEFAULTS.term == 'kitty', 'Terminal default is not Kitty; reinstall and log in again')
+    checked_labels = {
+        'SUPER + Return': ('Kitty', 'terminal'),
+        'SUPER + Backspace': ('Wlogout session menu', 'session-menu'),
+        'SUPER + SHIFT + E': ('Wlogout session menu', 'session-menu'),
+        'SUPER + P': ('Display projection', 'display'),
+        'SUPER + N': ('Network menu', 'network'),
+    }
+    # The compositor and audit may inherit different locale environments.
+    # Accept only labels from the shipped catalogs for this exact action.
+    quote = lambda value: json.dumps(value, ensure_ascii=False)
+    translations = {chord: sorted({message, *(catalog((lang,)).gettext(message)
+                                              for lang in ('fr', 'es', 'de'))})
+                    for chord, (message, _) in checked_labels.items()}
+    labels = ','.join(f'[{quote(chord)}]={{' + ','.join(quote(label) for label in values) + '}'
+                      for chord, values in translations.items())
+    kinds = ','.join(f'[{quote(chord)}]={quote(kind)}'
+                     for chord, (_, kind) in checked_labels.items())
+    return '''local labels = {''' + labels + '''}
+local kinds = {''' + kinds + '''}
+assert(KOOLDOTS_DEFAULTS and KOOLDOTS_DEFAULTS.term == 'kitty', 'Terminal default is not Kitty; reinstall and log in again')
 assert(os.getenv('TERMINAL') == 'kitty', 'Compositor TERMINAL is not kitty; log in again')
 assert(HYPRIXE_KEYBINDS_REVISION == 4, 'Old/missing Hyprixe keybind audit metadata; reinstall and reload')
 assert(type(KOOLDOTS_BINDS) == 'table', 'KOOLDOTS_BINDS is not loaded')
@@ -157,17 +177,12 @@ assert(not b.ignore_mods and not b.transparent and not b.non_consuming and not b
  and not b.dont_inhibit and not b.device_inclusive and #b.devices == 0, 'Unexpected flags/device filter ' .. chord)
 local identity = 'Hyprixe | ' .. chord
 assert(b.description and (b.description == identity or b.description:sub(1, #identity+3) == identity .. ' | '), 'Changed identity ' .. chord)
-if chord == 'SUPER + Return' then
- assert(b.description == identity .. ' | Kitty', 'Stale terminal binding; reinstall and reload')
-end
-if chord == 'SUPER + Backspace' or chord == 'SUPER + SHIFT + E' then
- assert(b.description == identity .. ' | Wlogout session menu', 'Stale session-menu binding; reinstall and reload')
-end
-if chord == 'SUPER + P' then
- assert(b.description == identity .. ' | Display projection', 'Stale display binding; reinstall and reload')
-end
-if chord == 'SUPER + N' then
- assert(b.description == identity .. ' | Network menu', 'Stale network binding; reinstall and reload')
+if labels[chord] then
+ local matches = false
+ for _, label in ipairs(labels[chord]) do
+  matches = matches or b.description == identity .. ' | ' .. label
+ end
+ assert(matches, 'Stale ' .. kinds[chord] .. ' binding; reinstall and reload')
 end
 end'''
 
