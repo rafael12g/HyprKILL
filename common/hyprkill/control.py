@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path
+import time
 import subprocess
 import sys
 
@@ -40,6 +41,7 @@ class Control(Gtk.ApplicationWindow):
         self.panel.pack_end(self.status, False, False, 0)
         self.appearance()
         self.device()
+        self.performance()
         self.maintenance()
 
     def reload_css(self):
@@ -191,6 +193,95 @@ class Control(Gtk.ApplicationWindow):
             args = ['--toggle'] if command == 'hyprixe-brightness-popup' else []
             self.button(grid, row, label, lambda command=command, args=args: self.work(
                 lambda: subprocess.Popen([command, *args], start_new_session=True) and ''))
+
+    def performance(self):
+        from benchmark import command
+        from gpu import topology
+        from metrics import cpu_busy, snapshot
+
+        grid = self.page(_('Performance'))
+        scroll = grid.get_parent()
+        output = Gtk.Label(xalign=0, yalign=0, selectable=True, wrap=True,
+                           max_width_chars=68, hexpand=True)
+        grid.attach(output, 0, 0, 2, 1)
+        self.button(grid, 1, _('Diagnostics'), lambda: self.invoke('gpu', 'audit'))
+        self.button(grid, 2, _('Browser settings'), lambda: self.invoke('browser', 'audit'))
+        self.button(grid, 3, _('Cleanup audit'), lambda: self.invoke('cleanup', 'audit'))
+        self.button(grid, 4, _('Power profile'), lambda: self.pages.set_visible_child_name(_('System')))
+        previous = None
+        pending = False
+        timer = 0
+
+        def collect():
+            first = snapshot()
+            time.sleep(.25)
+            current = snapshot(pss=True)
+            data = {
+                _('Used memory (MiB)'): round(current['ram_used_kib'] / 1024, 1),
+                _('Available memory (MiB)'): round(current['ram_available_kib'] / 1024, 1),
+                _('Swap used (MiB)'): round(current['swap_used_kib'] / 1024, 1),
+                'zram': current['zram'],
+                'CPU (%)': cpu_busy(first, current),
+                _('Temperature (°C)'): current['cpu_temperature_c'],
+                _('Discharge (W)'): current['instantaneous_discharge_w'],
+                _('Power profile'): power.read_settings()['profile'],
+                _('System power profile'): power.system_profile(),
+                'GPU': {row['pci'] or row['card']: row['runtime_status'] for row in topology()},
+                _('Top processes (PSS MiB)'): [
+                    [item['name'], round(item['pss_kib'] / 1024, 1)]
+                    for item in current['processes'][:8]
+                ],
+                _('Active user services'): command('systemctl', '--user', 'list-units', '--type=service',
+                                                   '--state=running', '--no-legend', '--plain'),
+            }
+            watts = current['instantaneous_discharge_w']
+            energy = [bat['remaining_uwh'] for bat in current['batteries'].values()]
+            data[_('Estimated time remaining (h)')] = (
+                round(sum(energy) / 1e6 / watts, 2)
+                if watts and energy and all(value is not None for value in energy) else None)
+            latest = sorted((power.state_root() / 'benchmarks').glob('*/result.json'))[-2:]
+            data[_('Previous benchmark series')] = [
+                [{key: row[key] for key in ('scenario', 'ram_mib', 'cpu_pct', 'battery_delta_w')}
+                 for row in json.loads(path.read_text())['series']]
+                for path in latest
+            ]
+            return data
+
+        def show(future):
+            nonlocal pending, previous
+            pending = False
+            if scroll is self.pages.get_visible_child() and self.get_mapped():
+                try:
+                    value = future.result()
+                    text = '\n'.join(f'{key}  {val if val is not None else "—"}'
+                                     for key, val in value.items())
+                    if text != previous:
+                        output.set_text(text)
+                        previous = text
+                except (OSError, KeyError, ValueError, subprocess.SubprocessError) as error:
+                    output.set_text(str(error))
+            return False
+
+        def refresh():
+            nonlocal pending
+            if not pending and self.get_mapped() and scroll is self.pages.get_visible_child():
+                pending = True
+                self.pool.submit(collect).add_done_callback(lambda future: GLib.idle_add(show, future))
+            return True
+
+        def visibility(*_args):
+            nonlocal timer
+            if self.get_mapped() and scroll is self.pages.get_visible_child():
+                if not timer:
+                    refresh()
+                    timer = GLib.timeout_add_seconds(15, refresh)
+            elif timer:
+                GLib.source_remove(timer)
+                timer = 0
+
+        self.pages.connect('notify::visible-child', visibility)
+        self.connect('map', visibility)
+        self.connect('unmap', visibility)
 
     def maintenance(self):
         grid = self.page(_('Maintenance'))

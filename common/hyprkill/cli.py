@@ -8,13 +8,18 @@ import shutil
 import subprocess
 import sys
 
+if __name__ == '__main__' and sys.argv[1:] == ['discharge']:
+    from telemetry import main as discharge
+    discharge()
+    sys.exit()
+
 sys.dont_write_bytecode = True
 from theme import ROOT, Theme, legacy
 import power
 from hyprixe_i18n import _
 
 
-VERSION = '0.1.0'
+VERSION = '0.2.0'
 
 
 def main(argv=None):
@@ -47,6 +52,20 @@ def main(argv=None):
     energy_actions.add_parser('set').add_argument('profile', choices=power.PROFILES)
     energy_actions.add_parser('auto').add_argument('state', choices=('on', 'off', 'tick'))
     supplied = sys.argv[1:] if argv is None else argv
+    if supplied and supplied[0] in ('benchmark', 'browser', 'cleanup', 'gpu'):
+        from importlib import import_module
+
+        name = supplied[0]
+        module = import_module(name)
+        parser = argparse.ArgumentParser(prog=f'hyprkill {name}')
+        module.register(parser)
+        module_args = parser.parse_args(supplied[1:])
+        if name == 'benchmark' and module_args.action is None:
+            parser.print_help()
+            return
+        return module.run(module_args)
+    for name in ('benchmark', 'browser', 'cleanup', 'gpu'):
+        commands.add_parser(name)
     maintenance = ('backup', 'restore', 'install', 'update', 'reinstall', 'uninstall')
     if supplied and supplied[0] in maintenance:
         install = Path(json.loads((ROOT / 'install.json').read_text())['installer'])

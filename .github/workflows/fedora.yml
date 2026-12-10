@@ -19,8 +19,16 @@ jobs:
           mapfile -t rpm_names < <(cat profiles/fedora/packages/{runtime,sddm,vmware,audio}.txt)
           dnf --repo=fedora --repo=updates repoquery --available --queryformat "%{name}\n" "${rpm_names[@]}" > /tmp/hyprixe-rpms
           for package in "${rpm_names[@]}"; do grep -Fx "$package" /tmp/hyprixe-rpms >/dev/null; done
+      - name: Check Lua tools and test the HyprKILL overlay in isolated HOME
+        env:
+          PYTHONPATH: .:scripts:common/tools:common/compat:common/locale:common/theme
+        run: |
+          command -v lua
+          command -v luac
+          python3 -B -m unittest discover -s tests -p 'test_hyprkill*.py'
+          python3 -B scripts/i18n.py compile
       - name: Run source and Fedora deployment checks
         run: |
-          bash ./install.sh native --dry-run
+          bash ./install-hyprkill.sh bootstrap --dry-run --with-copr
           bash ./verify.sh --profile fedora
           python3 -B scripts/i18n.py check

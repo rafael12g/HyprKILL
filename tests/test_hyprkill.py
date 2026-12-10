@@ -34,7 +34,8 @@ class LuaTemplateTests(unittest.TestCase):
         outputs = generated_lua(ROOT)
         self.assertEqual(len(outputs), 2 * len(Design().themes) + 1)
         self.assertIn(ROOT / 'common/hyprkill/design/desktop.lua', lua_templates(ROOT))
-        self.assertTrue(all('@' not in text for text in outputs.values()))
+        from engine import TOKEN
+        self.assertTrue(all(not TOKEN.search(text) for text in outputs.values()))
 
 
 class HardwareTests(unittest.TestCase):

@@ -34,17 +34,21 @@ def system_profile(value=None):
     if value is not None and value not in PROFILES.values():
         raise ValueError(value)
     for service, path in ((SERVICE, OBJECT), ('net.hadess.PowerProfiles', '/net/hadess/PowerProfiles')):
-        method = 'Get' if value is None else 'Set'
-        args = ['gdbus', 'call', '--system', '--dest', service, '--object-path', path,
-                '--method', f'org.freedesktop.DBus.Properties.{method}', service, 'ActiveProfile']
-        if value is not None:
-            args.append(f"<'{value}'>")
-        result = run(*args, check=False)
-        if value is not None and result == '()':
-            return value
-        match = re.fullmatch(r"\(<'([a-z-]+)'>,\)", result)
-        if match and match[1] in PROFILES.values():
+        address = ['gdbus', 'call', '--system', '--dest', service, '--object-path', path]
+        property_args = [service, 'ActiveProfile']
+        get = [*address, '--method', 'org.freedesktop.DBus.Properties.Get', *property_args]
+        match = re.fullmatch(r"\(<'([a-z-]+)'>,\)", run(*get, check=False))
+        if not match or match[1] not in PROFILES.values():
+            continue
+        if value is None or value == match[1]:
             return match[1]
+        set_profile = [*address, '--method', 'org.freedesktop.DBus.Properties.Set', *property_args,
+                       f"<'{value}'>"]
+        if run(*set_profile, check=False) == '()':
+            if run(*get, check=False) == f"(<'{value}'>,)":
+                return value
+            run(*set_profile[:-1], f"<'{match[1]}'>", check=False)
+        return None
     return None
 
 
