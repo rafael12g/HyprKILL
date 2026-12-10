@@ -395,12 +395,12 @@ def image_valid(path):
 
 
 class Engine:
-    def __init__(self, resources=None):
+    def __init__(self, resources=None, namespace="hyprixe"):
         home = Path.home()
         self.resources = resources or Path(__file__).resolve().parent
-        self.cache = Path(os.environ.get('XDG_CACHE_HOME', home / '.cache')) / 'hyprixe/theme'
-        self.state = Path(os.environ.get('XDG_STATE_HOME', home / '.local/state')) / 'hyprixe'
-        self.data = Path(os.environ.get('XDG_DATA_HOME', home / '.local/share')) / 'hyprixe'
+        self.cache = Path(os.environ.get('XDG_CACHE_HOME', home / '.cache')) / namespace / 'theme'
+        self.state = Path(os.environ.get('XDG_STATE_HOME', home / '.local/state')) / namespace
+        self.data = Path(os.environ.get('XDG_DATA_HOME', home / '.local/share')) / namespace
         self.current_wallpaper = self.data / 'current-wallpaper'
         self.current = self.cache / 'current'
         self.state_file = self.state / 'theme.json'
@@ -414,7 +414,8 @@ class Engine:
                 raise ValueError(_('XDG paths must be absolute and canonical'))
             if path.is_relative_to('/nix/store'):
                 raise ValueError(_('Runtime state must stay outside the Nix store'))
-            if any((p / '.git').exists() for p in (path.resolve(), *path.resolve().parents)):
+            if any(git.is_file() or (git / 'HEAD').is_file()
+                   for git in (parent / '.git' for parent in (path.resolve(), *path.resolve().parents))):
                 raise ValueError(_('Runtime state must stay outside the Git checkout'))
             for parent in (path, *path.parents):
                 if parent.is_symlink():
@@ -445,7 +446,12 @@ class Engine:
 
     @staticmethod
     def validate_state(saved):
-        if not isinstance(saved, dict) or set(saved) != {'format', 'enabled', 'wallpaper', 'wallpaper_hash'}:
+        required = {'format', 'enabled', 'wallpaper', 'wallpaper_hash'}
+        if not isinstance(saved, dict) or set(saved) - {'variant', 'accent'} != required:
+            raise ValueError(_('Invalid state fields'))
+        if 'variant' in saved and not re.fullmatch(r'[a-z-]+', str(saved['variant'])):
+            raise ValueError(_('Invalid state fields'))
+        if 'accent' in saved and saved['accent'] is not None and not HEX.fullmatch(str(saved['accent'])):
             raise ValueError(_('Invalid state fields'))
         if saved['format'] != 2 or type(saved['enabled']) is not bool:
             raise ValueError(_('Invalid state format/preference'))
@@ -589,7 +595,7 @@ class Engine:
             if (resolved / 'wallpaper-path').read_text().strip() != meta['wallpaper']:
                 return None
             palette = json.loads((resolved / 'palette.json').read_text())
-            validate_palette(palette, self.base)
+            self.validate_generation_palette(palette)
             if set(meta['files']) != set(FILES) | {'palette.json'}:
                 return None
             if any((resolved / name).is_symlink() or sha(resolved / name) != digest for name, digest in meta['files'].items()):
@@ -598,6 +604,21 @@ class Engine:
             return meta
         except (OSError, ValueError, KeyError, TypeError):
             return None
+
+    def validate_generation_palette(self, palette):
+        validate_palette(palette, self.base)
+
+    def palette_for(self, variant):
+        return dict(self.base)
+
+    def customize(self, palette, saved):
+        return palette
+
+    def render_generation(self, palette):
+        return render(self.resources, palette)
+
+    def wallpaper_palette(self, raw):
+        return normalize(raw, self.base)
 
     def wallpaper(self, saved=None):
         saved = self.load_state() if saved is None else saved
@@ -719,7 +740,7 @@ class Engine:
                     warnings.append(_('SwayNC: CSS reload failed'))
         return warnings
 
-    def transact(self, wallpaper=None, *, enabled=None, force=False, apply=True, reload=True, use_default=False, restore=False, initialize=False, reapply=False):
+    def transact(self, wallpaper=None, *, enabled=None, force=False, apply=True, reload=True, use_default=False, restore=False, initialize=False, reapply=False, variant=None, strict=False, accent=False):
         with self.locked():
             state_error = False
             try:
@@ -739,8 +760,13 @@ class Engine:
                 saved = {'format': 2, 'enabled': bool(initialize), 'wallpaper': None, 'wallpaper_hash': None}
             if enabled is not None:
                 saved = dict(saved, enabled=enabled)
-            # Record an explicit choice even if extraction/rendering later fails.
-            persist(saved)
+            if variant is not None:
+                saved = dict(saved, variant=variant)
+            if accent is not False:
+                saved = dict(saved, accent=accent)
+            # Legacy preference updates are deliberately independent of rendering.
+            if not strict:
+                persist(saved)
             old = self.read()
             previous = self.current.resolve() if old else None
             is_enabled = saved['enabled']
@@ -776,7 +802,7 @@ class Engine:
             fingerprint = self.fingerprint()
             # default now selects the calibrated bundled image. Its generated
             # palette is also correct for restore, without a second extraction.
-            key = hashlib.sha256(f'{digest}:{fingerprint}:{is_enabled}'.encode()).hexdigest()
+            key = hashlib.sha256(f'{digest}:{fingerprint}:{is_enabled}:{saved.get("variant", "")}:{saved.get("accent", "")}'.encode()).hexdigest()
             if old and old['key'] == key and old['wallpaper'] == str(path) and old.get('state_hash') == self.state_hash(selected) and not force:
                 self.link_wallpaper(path)
                 if apply and (restore or reapply):
@@ -786,8 +812,8 @@ class Engine:
                 return old
             with tempfile.TemporaryDirectory(prefix='.build-', dir=self.cache / 'generations') as temporary:
                 stage = Path(temporary)
-                palette, source = dict(self.base), 'frosted-glass'
-                if is_enabled and not use_default:
+                palette, source = self.palette_for(saved.get('variant')), 'frosted-glass'
+                if is_enabled and (not use_default or strict):
                     try:
                         cached = None if force else next((p for p in (self.cache / 'generations').iterdir()
                                   if not p.name.startswith('.') and (self.read(p) or {}).get('key') == key
@@ -797,20 +823,23 @@ class Engine:
                         # bundled image, even when it has been renamed/copied.
                         reference = self.data / 'wallpapers/min_forest.jpg'
                         calibrated = reference.is_file() and digest == sha(reference)
-                        palette = json.loads((cached / 'palette.json').read_text()) if cached else normalize(raw, self.base)
+                        palette = json.loads((cached / 'palette.json').read_text()) if cached else self.wallpaper_palette(raw)
                         if calibrated:
                             palette = dict(self.base)
                         source = 'wallust-calibrated' if calibrated else 'wallust'
                     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+                        if strict:
+                            raise
                         source = 'fallback'
                         print(_('WARNING: ') + str(exc) + '; using Frosted Glass colours.', file=sys.stderr)
                 try:
-                    outputs = render(self.resources, palette)
+                    palette = self.customize(palette, saved)
+                    outputs = self.render_generation(palette)
                     for name, content in outputs.items():
                         (stage / name).write_text(content)
                     validate_outputs(stage)
                 except (OSError, ValueError, subprocess.SubprocessError):
-                    if old:
+                    if old or strict:
                         raise  # Never publish an invalid template over a good generation.
                     # A validated installation-time default remains usable even
                     # if editable templates are later damaged.
@@ -863,6 +892,10 @@ class Engine:
                             self.apply_image(old_link if old_link and old_link.is_file() else self.default_image())
                         if reload:
                             self.reload()
+                    elif strict:
+                        self.current.unlink(missing_ok=True)
+                        if changed_image and old_link:
+                            self.apply_image(old_link)
                     elif changed_image:
                         # Recovery without an intact predecessor must still
                         # leave importable defaults, never an empty current/.

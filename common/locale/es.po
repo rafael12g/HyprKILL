@@ -43,6 +43,10 @@ msgstr "Después del cambio se recuperó un diseño de pantalla utilizable."
 msgid "ACCOUNT"
 msgstr "CUENTA"
 
+#: common/hyprkill/control.py:130
+msgid "Accent colour"
+msgstr "Color de acento"
+
 #: common/theme/engine.py:262
 #, python-brace-format
 msgid "Accent outside restrained chroma/lightness range: {role}"
@@ -65,7 +69,7 @@ msgstr "Se han añadido backports oficiales de Debian: {path}"
 msgid "Address"
 msgstr "Dirección"
 
-#: common/config/hypr/lua/keybinds.lua:104
+#: common/config/hypr/lua/keybinds.lua:106
 msgid "All windows (Rofi)"
 msgstr "Todas las ventanas (Rofi)"
 
@@ -99,6 +103,10 @@ msgstr "Ya está actualizado, no se ha creado ninguna copia de seguridad adicion
 msgid "Also deploy the system SDDM theme through sudo"
 msgstr "También despliegue el tema SDDM del sistema a través de sudo"
 
+#: common/hyprkill/control.py:141
+msgid "Animations"
+msgstr "Animaciones"
+
 #: common/local/share/hyprixe/bluetooth/bt_ui.py:38
 msgid "Another Bluetooth operation is in progress."
 msgstr "Hay otra operación Bluetooth en curso."
@@ -106,6 +114,10 @@ msgstr "Hay otra operación Bluetooth en curso."
 #: common/local/share/hyprixe/bluetooth/bt_ui.py:314
 msgid "Another application is searching for devices…"
 msgstr "Otra aplicación está buscando dispositivos…"
+
+#: common/hyprkill/control.py:98
+msgid "Appearance"
+msgstr "Apariencia"
 
 #: common/local/share/hyprixe/audio/audio_ui.py:148
 msgid "Application volume"
@@ -115,7 +127,11 @@ msgstr "Volumen de la aplicación"
 msgid "Applications"
 msgstr "Aplicaciones"
 
-#: common/local/share/hyprixe/network/ip_editor.py:118
+#: common/hyprkill/control.py:83
+msgid "Applied"
+msgstr "Aplicado"
+
+#: common/hyprkill/control.py:150 common/local/share/hyprixe/network/ip_editor.py:118
 msgid "Apply"
 msgstr "Aplicar"
 
@@ -131,7 +147,7 @@ msgstr "Aplicaciones que usan este micrófono"
 msgid "At least one independent display must stay enabled."
 msgstr "Al menos una pantalla independiente debe mantenerse activada."
 
-#: common/local/share/hyprixe/audio/audio_ui.py:230
+#: common/hyprkill/control.py:189 common/local/share/hyprixe/audio/audio_ui.py:230
 msgid "Audio"
 msgstr "Audio"
 
@@ -174,6 +190,10 @@ msgstr "Automático"
 #: common/local/share/hyprixe/network/ip_editor.py:19
 msgid "Automatic (DHCP)"
 msgstr "Automático (DHCP)"
+
+#: common/hyprkill/control.py:167
+msgid "Automatic power profiles"
+msgstr "Perfiles de energía automáticos"
 
 #: common/local/share/hyprixe/network/ui.py:718
 #, python-brace-format
@@ -218,6 +238,10 @@ msgstr "El respaldo:"
 #: common/local/share/hyprixe/audio/audio_ui.py:320 common/local/share/hyprixe/audio/audio_ui.py:324
 msgid "Balance"
 msgstr "Balance"
+
+#: common/hyprkill/control.py:182
+msgid "Balanced refresh rate"
+msgstr "Frecuencia en modo equilibrado"
 
 #: common/local/share/hyprixe/bluetooth/bt_ui.py:396
 msgid "Battery"
@@ -299,7 +323,11 @@ msgstr "Bluetooth: {num_connections} conexiones\n{device_enumerate}"
 msgid "Bookmarks added since that backup are retained; other desktop files are not restored."
 msgstr "Los marcadores se añaden desde que se mantiene esa copia de seguridad; otros archivos de escritorio no se restauran."
 
-#: common/local/bin/hyprixe-brightness-popup:416 common/local/bin/hyprixe-brightness-popup:422
+#: common/hyprkill/control.py:134
+msgid "Border width"
+msgstr "Ancho del borde"
+
+#: common/hyprkill/control.py:190 common/local/bin/hyprixe-brightness-popup:416 common/local/bin/hyprixe-brightness-popup:422
 msgid "Brightness"
 msgstr "Brillo"
 
@@ -324,7 +352,7 @@ msgstr "Construcción de Wallust 3.5.1 (SHA-256 liberación verificada, dependen
 msgid "Building awww v0.12.1 (pinned upstream commit)."
 msgstr "Construir aww v0.12.1 (compromiso en aguas arriba)."
 
-#: common/theme/engine.py:611
+#: common/theme/engine.py:632
 msgid "Bundled wallpaper link does not point to the active package"
 msgstr "Enlace de papel pintado en paquete no apunta al paquete activo"
 
@@ -420,6 +448,10 @@ msgstr "Cambiando la visibilidad…"
 msgid "Charging: {capacity}% · {time}"
 msgstr "Cargando: {capacity}% · {time}"
 
+#: common/hyprkill/control.py:209
+msgid "Check restoration"
+msgstr "Simular restauración"
+
 #: common/local/share/hyprixe/bluetooth/bt_ui.py:456
 #, python-brace-format
 msgid "Check that this code matches the one on {device}."
@@ -441,6 +473,10 @@ msgstr "Compruebe la conexión antes de conservar los ajustes."
 msgid "Choose a profile"
 msgstr "Elegir un perfil"
 
+#: common/hyprkill/control.py:106
+msgid "Choose a wallpaper"
+msgstr "Elegir fondo de pantalla"
+
 #: common/local/bin/hyprixe-display:669
 msgid "Choose the display to mirror to"
 msgstr "Elegir la pantalla de destino"
@@ -448,6 +484,10 @@ msgstr "Elegir la pantalla de destino"
 #: common/local/bin/hyprixe-display:664
 msgid "Choose the display to use"
 msgstr "Elegir la pantalla que se usará"
+
+#: common/hyprkill/design/notify.json:17
+msgid "Clear All"
+msgstr "Borrar todo"
 
 #: common/config/hypr/scripts/ClipManager.sh:25
 msgid "Clipboard"
@@ -568,7 +608,7 @@ msgstr "Error de conexión"
 msgid "Connection timed out. Check the network or password."
 msgstr "Verifique la red o la contraseña."
 
-#: common/config/hypr/lua/keybinds.lua:107
+#: common/config/hypr/lua/keybinds.lua:109
 msgid "Copy screenshot of selected area"
 msgstr "Copiar una captura del área seleccionada"
 
@@ -626,6 +666,10 @@ msgstr "No pude guardar el perfil, vuelve a cargarlo antes de volver a intentarl
 msgid "Could not start the connection. Try again."
 msgstr "No pude iniciar la conexión."
 
+#: common/hyprkill/control.py:208
+msgid "Create backup"
+msgstr "Crear copia de seguridad"
+
 #: common/tools/deployment.py:270
 msgid "Current Dolphin files/metadata preserved in:"
 msgstr "Archivos/metadatos actuales de Dolphin conservados en:"
@@ -682,6 +726,10 @@ msgstr "Volumen del dispositivo"
 msgid "Devices"
 msgstr "Dispositivos"
 
+#: common/hyprkill/control.py:207
+msgid "Diagnostics"
+msgstr "Diagnóstico"
+
 #: common/local/share/hyprixe/network/ip_editor.py:23
 msgid "Disabled"
 msgstr "Desactivado"
@@ -698,7 +746,7 @@ msgstr "Desconectado"
 msgid "Disconnecting…"
 msgstr "Desconectando…"
 
-#: common/config/hypr/lua/keybinds.lua:40 common/local/bin/hyprixe-display:347 common/local/bin/hyprixe-display:654
+#: common/config/hypr/lua/keybinds.lua:40 common/hyprkill/control.py:188 common/local/bin/hyprixe-display:347 common/local/bin/hyprixe-display:654
 msgid "Display projection"
 msgstr "Proyección de pantalla"
 
@@ -714,6 +762,10 @@ msgstr "Fuente del logotipo de la distribución: {error}"
 #: scripts/waybar_checks.py:96
 msgid "Distribution logo glyph resolves with its intended font family"
 msgstr "El glifo del logotipo de la distribución usa la familia tipográfica prevista"
+
+#: common/hyprkill/design/notify.json:18
+msgid "Do Not Disturb"
+msgstr "No molestar"
 
 #: profiles/debian/install/install.sh:111
 msgid "Dolphin Kvantum paint installed. Interface, other Qt themes and desktop/session configuration were preserved."
@@ -735,7 +787,7 @@ msgstr "Duplicar"
 msgid "ERROR:"
 msgstr "El error:"
 
-#: common/theme/engine.py:926
+#: common/theme/engine.py:959
 msgid "ERROR: "
 msgstr "El error: "
 
@@ -924,7 +976,7 @@ msgstr "Tema de SDDM, traducciones de Qt 6 y sesión de UWSM en Fedora"
 msgid "Fedora profile deployed. Log in to the Hyprland (uwsm-managed) session."
 msgstr "Perfil de Fedora instalado. Inicie la sesión Hyprland (uwsm-managed)."
 
-#: common/tools/deployment.py:246
+#: common/tools/deployment.py:246 profiles/fedora/install/hyprkill_deploy.py:209
 msgid "Files changed since installation; save your edits first. Nothing restored:\n"
 msgstr "Hay archivos que cambiaron desde la instalación. Guarde sus cambios. No se restauró ningún archivo:\n"
 
@@ -1037,7 +1089,7 @@ msgstr "Hyprixe Bluetooth"
 msgid "Hyprixe Network"
 msgstr "Red Hyprixe"
 
-#: common/theme/engine.py:885
+#: common/theme/engine.py:918
 msgid "Hyprixe dynamic Frosted Glass colours"
 msgstr "Colores dinámicos de Hyprixe Frosted Glass"
 
@@ -1049,11 +1101,11 @@ msgstr "Hyprixe requiere un fondo oscuro"
 msgid "Hyprland 0.55.2 or newer with the Lua API is required."
 msgstr "Se requiere Hyprland 0.55.2 o posterior con la API de Lua."
 
-#: common/theme/engine.py:697
+#: common/theme/engine.py:718
 msgid "Hyprland configerrors query failed: "
 msgstr "Hyprland configerrors consulta falló: "
 
-#: common/theme/engine.py:700
+#: common/theme/engine.py:721
 msgid "Hyprland configerrors: "
 msgstr "Configuración de las tierras: "
 
@@ -1069,7 +1121,7 @@ msgstr "La producción de Hyprland no es un fragmento solo de color"
 msgid "Hyprland rejected the shared Lua configuration."
 msgstr "Hyprland rechazó la configuración compartida de Lua."
 
-#: common/theme/engine.py:694
+#: common/theme/engine.py:715
 #, python-brace-format
 msgid "Hyprland reload failed: {error}"
 msgstr "Fallo de recarga de Hyprland: {error}"
@@ -1126,6 +1178,10 @@ msgstr "Modo incorrecto en el índice de Git para {path}. Se esperaba {expected}
 msgid "Individual streams"
 msgstr "Flujos individuales"
 
+#: common/hyprkill/control.py:134
+msgid "Inner gaps"
+msgstr "Espaciado interior"
+
 #: common/local/share/hyprixe/audio/audio_ui.py:18
 msgid "Input"
 msgstr "Entrada"
@@ -1133,6 +1189,10 @@ msgstr "Entrada"
 #: common/config/hypr/scripts/ScreenShot.sh:61
 msgid "Install optional package swappy."
 msgstr "Instale el paquete opcional swappy."
+
+#: profiles/fedora/install/hyprkill_deploy.py:283
+msgid "Install or restore HyprKILL on Fedora."
+msgstr "Instalar o restaurar HyprKILL en Fedora."
 
 #: profiles/fedora/install/fedora_sddm.py:40
 msgid "Install or restore the Hyprixe Fedora SDDM theme."
@@ -1262,6 +1322,10 @@ msgstr "Autorización de sincronización SDDM inválida"
 msgid "Invalid Wi-Fi password. Check its length."
 msgstr "Una contraseña Wi-Fi inválida, comprueba su longitud."
 
+#: common/hyprkill/cli.py:90 common/hyprkill/power.py:133 common/hyprkill/power.py:151 common/hyprkill/power.py:64 common/hyprkill/power.py:70 common/hyprkill/power.py:76 common/hyprkill/power.py:79 common/hyprkill/power.py:81 common/hyprkill/theme.py:74 profiles/fedora/install/hyprkill_deploy.py:260
+msgid "Invalid arguments"
+msgstr "Argumentos no válidos"
+
 #: common/tools/deployment.py:190
 #, python-brace-format
 msgid "Invalid backup manifest: {path}"
@@ -1279,11 +1343,11 @@ msgstr "Nombre de archivo de copia de seguridad de interfaz inválido"
 msgid "Invalid output dimensions or scale"
 msgstr "Dimensiones o escala de salida inválidas"
 
-#: common/theme/engine.py:458
+#: common/theme/engine.py:464
 msgid "Invalid persistent wallpaper hash"
 msgstr "Invalido persistente de papel de pantalla hash"
 
-#: common/theme/engine.py:456
+#: common/theme/engine.py:462
 msgid "Invalid persistent wallpaper path"
 msgstr "Camino persistente de papel de pantalla inválido"
 
@@ -1291,15 +1355,19 @@ msgstr "Camino persistente de papel de pantalla inválido"
 msgid "Invalid root-owned SDDM sync authorization"
 msgstr "Autorización de sincronización SDDM de propiedad raíz inválida"
 
-#: common/theme/engine.py:449
+#: common/theme/engine.py:451 common/theme/engine.py:453 common/theme/engine.py:455
 msgid "Invalid state fields"
 msgstr "Campos de estado inválido"
 
-#: common/theme/engine.py:451
+#: common/theme/engine.py:457
 msgid "Invalid state format/preference"
 msgstr "Formatos/preferencias de estado inválidos"
 
-#: common/theme/engine.py:767
+#: common/hyprkill/cli.py:80
+msgid "Invalid wallpaper link"
+msgstr "Enlace de fondo de pantalla no válido"
+
+#: common/theme/engine.py:793
 #, python-brace-format
 msgid "Invalid wallpaper; previous theme preserved: {error}"
 msgstr "Papel de fondo inválido; tema anterior conservado: {error}"
@@ -1324,6 +1392,10 @@ msgstr "¿Conservar esta disposición de pantallas?"
 #: common/local/share/hyprixe/bluetooth/bt_model.py:40
 msgid "Keyboard"
 msgstr "Teclado"
+
+#: common/hyprkill/control.py:205
+msgid "Keyboard shortcuts"
+msgstr "Atajos de teclado"
 
 #: profiles/debian/install/install.sh:166
 msgid "Kitty is the terminal default for SUPER + Return, Rofi and KDE. Existing Alacritty installations/configs were left untouched."
@@ -1364,6 +1436,14 @@ msgstr "El inicio de sesión requiere la sesión Hyprland (uwsm-managed)"
 #: common/local/share/hyprixe/bluetooth/bt_ui.py:393
 msgid "MAC address"
 msgstr "Dirección MAC"
+
+#: common/hyprkill/control.py:196
+msgid "Maintenance"
+msgstr "Mantenimiento"
+
+#: common/hyprkill/cli.py:21
+msgid "Manage the HyprKILL desktop."
+msgstr "Gestionar el escritorio HyprKILL."
 
 #: common/local/share/hyprixe/network/ip_editor.py:20 common/local/share/hyprixe/network/ui.py:528
 msgid "Manual"
@@ -1459,7 +1539,7 @@ msgstr "Red"
 msgid "Network information"
 msgstr "Información de red"
 
-#: common/config/hypr/lua/keybinds.lua:41
+#: common/config/hypr/lua/keybinds.lua:41 common/hyprkill/control.py:188
 msgid "Network menu"
 msgstr "Menú de red"
 
@@ -1495,7 +1575,7 @@ msgstr "NetworkManager no está activo en este sistema."
 msgid "NetworkManager was unable to apply these settings to the interface."
 msgstr "NetworkManager no pudo aplicar estas configuraciones a la interfaz."
 
-#: common/config/hypr/lua/keybinds.lua:102
+#: common/config/hypr/lua/keybinds.lua:104
 msgid "Next window on current workspace"
 msgstr "Siguiente ventana del espacio de trabajo actual"
 
@@ -1572,7 +1652,7 @@ msgstr "No se encontraron sesiones. Compruebe la instalación de las sesiones de
 msgid "No unrestored SDDM backup found"
 msgstr "No se encontró copia de seguridad de SDDM no restaurada"
 
-#: profiles/debian/install/deploy.py:243 profiles/fedora/install/fedora_deploy.py:144 profiles/fedora/install/fedora_sddm.py:90
+#: profiles/debian/install/deploy.py:243 profiles/fedora/install/fedora_deploy.py:144 profiles/fedora/install/fedora_sddm.py:90 profiles/fedora/install/hyprkill_deploy.py:334
 msgid "No unrestored backup found"
 msgstr "No se encontró refuerzo sin restaurar"
 
@@ -1595,6 +1675,10 @@ msgstr "Sin emparejar"
 #: common/local/share/hyprixe/bluetooth/bt_ui.py:395
 msgid "Not trusted"
 msgstr "Sin confianza"
+
+#: common/hyprkill/design/notify.json:17
+msgid "Notifications"
+msgstr "Notificaciones"
 
 #: scripts/verify.py:252
 msgid "On Fedora, install bash, jq, util-linux and python3-pillow for the Python running verify.sh."
@@ -1660,6 +1744,10 @@ msgstr "La interfaz original utiliza un enlace simbólico; restablezca ese enlac
 msgid "Original login shell is no longer valid in /etc/shells"
 msgstr "El shell de inicio de sesión original ya no es válido en /etc/shells"
 
+#: common/hyprkill/control.py:135
+msgid "Outer gaps"
+msgstr "Espaciado exterior"
+
 #: common/local/share/hyprixe/audio/audio_ui.py:18
 msgid "Output"
 msgstr "Salida"
@@ -1721,7 +1809,7 @@ msgstr "Pista fuera de la raíz del sistema o que contenga un recorrido: "
 msgid "Perform a multimedia-key action and report the resulting volume."
 msgstr "Ejecutar la acción de una tecla multimedia y mostrar el volumen resultante."
 
-#: common/theme/engine.py:491
+#: common/theme/engine.py:497
 #, python-brace-format
 msgid "Persistent theme state is invalid; preserve/repair {path}"
 msgstr "Estado del tema persistente es inválido; preservación/reparación {path}"
@@ -1751,6 +1839,14 @@ msgstr "Puerto"
 msgid "Power"
 msgstr "Energía"
 
+#: common/hyprkill/cli.py:114
+msgid "Power automation unavailable"
+msgstr "Automatización de energía no disponible"
+
+#: common/hyprkill/control.py:165
+msgid "Power profile"
+msgstr "Perfil de energía"
+
 #: common/local/share/hyprixe/network/ip_editor.py:35
 msgid "Prefix"
 msgstr "Prefijo"
@@ -1775,7 +1871,7 @@ msgstr "La vista previa incluye el tema opcional de SDDM. Se conserva el gestor 
 msgid "Previous display layout restored."
 msgstr "Se restauró la disposición anterior."
 
-#: common/config/hypr/lua/keybinds.lua:103
+#: common/config/hypr/lua/keybinds.lua:105
 msgid "Previous window on current workspace"
 msgstr "Ventana anterior del espacio de trabajo actual"
 
@@ -1817,22 +1913,22 @@ msgstr "Actualizar redes"
 msgid "Refusing SDDM target outside the allowed paths: {path}"
 msgstr "Rechazo del objetivo SDDM fuera de los caminos permitidos: {path}"
 
-#: common/theme/engine.py:650
+#: common/theme/engine.py:671
 #, python-brace-format
 msgid "Refusing an unmanaged current-wallpaper: {path}"
 msgstr "Rechazo de un papel de pared de corriente no administrado: {path}"
 
-#: common/theme/engine.py:438
+#: common/theme/engine.py:439
 #, python-brace-format
 msgid "Refusing an unowned theme cache: {path}"
 msgstr "Rechazar una caché de tema no propiedad: {path}"
 
-#: common/theme/engine.py:467 common/theme/engine.py:486 common/theme/engine.py:495
+#: common/theme/engine.py:473 common/theme/engine.py:492 common/theme/engine.py:501
 #, python-brace-format
 msgid "Refusing to replace unowned state: {path}"
 msgstr "Rechazo de sustituir a un estado sin propietarios: {path}"
 
-#: common/theme/engine.py:440
+#: common/theme/engine.py:441
 #, python-brace-format
 msgid "Refusing unowned theme cache entries: {path}"
 msgstr "Rechazar las entradas de caché de temas no propiedad: {path}"
@@ -1875,9 +1971,13 @@ msgstr "Falta el archivo de Waybar requerido: {source}"
 msgid "Restart"
 msgstr "Reiniciar"
 
-#: common/local/share/hyprixe/network/ui.py:706
+#: common/hyprkill/control.py:210 common/local/share/hyprixe/network/ui.py:706
 msgid "Restore"
 msgstr "Restaurar"
+
+#: common/hyprkill/control.py:151
+msgid "Restore default theme"
+msgstr "Restaurar el tema predeterminado"
 
 #: profiles/debian/install/deploy.py:180
 msgid "Restore only interface changes introduced by 9259fa5 from an existing backup"
@@ -1886,6 +1986,10 @@ msgstr "Restaurar sólo los cambios de interfaz introducidos por 9259fa5 desde u
 #: common/local/bin/hyprixe-display:614
 msgid "Restore previous layout"
 msgstr "Restaurar la disposición anterior"
+
+#: common/hyprkill/control.py:215
+msgid "Restore the previous desktop configuration?"
+msgstr "¿Restaurar la configuración anterior del escritorio?"
 
 #: common/tools/deployment.py:250
 msgid "Restore this backup through its platform profile."
@@ -1913,15 +2017,15 @@ msgstr "Raíz /: {percent}% usado\n{used:.1f} / {total:.1f} GiB\nTemperatura de 
 msgid "Run installed-layout checks on Debian 13 or Fedora 45."
 msgstr "Ejecuta las comprobaciones de la instalación en Debian 13 o Fedora 45."
 
-#: profiles/fedora/install/fedora_deploy.py:171 profiles/fedora/install/install.sh:72
+#: profiles/fedora/install/fedora_deploy.py:171 profiles/fedora/install/hyprkill_deploy.py:299 profiles/fedora/install/install.sh:72
 msgid "Run the Fedora installer as your desktop user. DNF and the optional SDDM theme use sudo separately."
 msgstr "Ejecute el instalador de Fedora con su usuario habitual. DNF y el tema opcional de SDDM usan sudo por separado."
 
-#: common/theme/engine.py:421
+#: common/theme/engine.py:422
 msgid "Runtime state cannot follow directory symlinks"
 msgstr "El estado de tiempo de ejecución no puede seguir los enlaces simbólicos del directorio"
 
-#: common/theme/engine.py:418
+#: common/theme/engine.py:419
 msgid "Runtime state must stay outside the Git checkout"
 msgstr "El estado de tiempo de ejecución debe permanecer fuera de la caja de Git"
 
@@ -2001,11 +2105,15 @@ msgstr "SESIÓN"
 msgid "Save for future connections"
 msgstr "Guardar para futuras conexiones"
 
-#: common/config/hypr/lua/keybinds.lua:108
+#: common/config/hypr/lua/keybinds.lua:110
 msgid "Save full screenshot"
 msgstr "Guardar una captura de toda la pantalla"
 
-#: common/config/hypr/lua/keybinds.lua:109
+#: profiles/fedora/install/hyprkill_deploy.py:195
+msgid "Save personal decorations in UserConfigs/hyprkill.lua"
+msgstr "Guarde la decoración personal en UserConfigs/hyprkill.lua"
+
+#: common/config/hypr/lua/keybinds.lua:111
 msgid "Save screenshot of selected area"
 msgstr "Guardar una captura del área seleccionada"
 
@@ -2165,6 +2273,10 @@ msgstr "Altavoz"
 msgid "Staging directory required"
 msgstr "Se requiere un directorio de puesta en escena"
 
+#: common/hyprkill/control.py:206
+msgid "Startup applications"
+msgstr "Aplicaciones al inicio"
+
 #: common/local/share/hyprixe/bluetooth/bt_ui.py:303
 msgid "Stop searching"
 msgstr "Detener la búsqueda"
@@ -2182,7 +2294,7 @@ msgstr "La jerarquía de la superficie no está ordenada"
 msgid "Surface outside dark neutral range: {role}"
 msgstr "Superficie fuera del rango oscuro neutro: {role}"
 
-#: common/theme/engine.py:719
+#: common/theme/engine.py:740
 msgid "SwayNC: CSS reload failed"
 msgstr "SwayNC: La recarga de CSS falló"
 
@@ -2203,6 +2315,14 @@ msgstr "Los datos de la entidad principal del SDDM sin vínculo/sin directorio: 
 #: common/sddm/sddm_deployment.py:228
 msgid "Symlinked/non-regular SDDM configuration: "
 msgstr "Configuración de SDDM sin vínculo/no regular: "
+
+#: common/hyprkill/control.py:160
+msgid "System"
+msgstr "Sistema"
+
+#: common/hyprkill/bar.py:28
+msgid "System monitors"
+msgstr "Indicadores del sistema"
 
 #: common/sddm/sddm_deployment.py:525
 msgid "System palette configuration mismatch"
@@ -2408,6 +2528,10 @@ msgstr "El escaneo fue interrumpido."
 msgid "The type of security no longer corresponds to this access point."
 msgstr "El tipo de seguridad ya no corresponde a este punto de acceso."
 
+#: common/hyprkill/control.py:104
+msgid "Theme"
+msgstr "Tema"
+
 #: common/sddm/sddm_deployment.py:54
 msgid "Theme must not force a virtual keyboard: "
 msgstr "El tema no debe obligar a un teclado virtual: "
@@ -2552,7 +2676,7 @@ msgstr "Directorio de instantáneas del sistema inseguro"
 msgid "Unsafe target: {path}"
 msgstr "Objetivo inseguro: {path}"
 
-#: common/theme/engine.py:429
+#: common/theme/engine.py:430
 msgid "Unsafe theme lock"
 msgstr "Bloqueo de tema inseguro"
 
@@ -2636,19 +2760,19 @@ msgstr "Visible para dispositivos cercanos"
 msgid "Volume"
 msgstr "Volumen"
 
-#: common/theme/engine.py:806 common/theme/engine.py:847
+#: common/theme/engine.py:834 common/theme/engine.py:876
 msgid "WARNING: "
 msgstr "Advertencia: "
 
-#: common/theme/engine.py:731
+#: common/theme/engine.py:752
 msgid "WARNING: Invalid theme state; restoring defaults without changing preferences."
 msgstr "ADVERTENCIA: Estado de tema inválido; restablecimiento de los valores predeterminados sin cambiar las preferencias."
 
-#: common/theme/engine.py:687
+#: common/theme/engine.py:708
 msgid "WARNING: Login theme sync failed; session theme is active: "
 msgstr "ADVERTENCIA: Sincronización del tema de inicio de sesión falló; el tema de sesión está activo: "
 
-#: common/theme/engine.py:770
+#: common/theme/engine.py:796
 msgid "WARNING: Selected wallpaper unavailable; using Frosted Glass wallpaper and preserving its saved path/preference."
 msgstr "ADVERTENCIA: papel pintado seleccionado no está disponible; utilizar papel pintado de vidrio congelado y conservar su ruta/preferencia guardada."
 
@@ -2656,7 +2780,11 @@ msgstr "ADVERTENCIA: papel pintado seleccionado no está disponible; utilizar pa
 msgid "Waiting for a connected display."
 msgstr "Esperando una pantalla conectada."
 
-#: common/theme/engine.py:822
+#: common/hyprkill/control.py:119
+msgid "Wallpaper"
+msgstr "Fondo de pantalla"
+
+#: common/theme/engine.py:851
 msgid "Wallpaper changed during generation; retry"
 msgstr "Papel de pantalla cambiado durante la generación; reutilizar"
 
@@ -2668,7 +2796,7 @@ msgstr "El papel de fondo se aplazó hasta que UWSM graphical-session.target est
 msgid "Wallpaper exceeds 100 megapixels"
 msgstr "Papel de pantalla superior a 100 megapíxeles"
 
-#: common/theme/engine.py:460
+#: common/theme/engine.py:466
 msgid "Wallpaper hash has no associated path"
 msgstr "El hash de papel pintado no tiene un camino asociado"
 
@@ -2680,7 +2808,7 @@ msgstr "El papel pintado debe ser un archivo de imagen normal"
 msgid "Wallust 3.5.1 is required. Install a compatible build or use --build-runtime."
 msgstr "Se requiere Wallust 3.5.1. Instale una versión compatible o use --build-runtime."
 
-#: common/theme/engine.py:630
+#: common/theme/engine.py:651
 #, python-brace-format
 msgid "Wallust extraction failed: {error}"
 msgstr "Extracción fallida: {error}"
@@ -2693,11 +2821,11 @@ msgstr "Wallust debe devolver exactamente 16 colores RGB"
 msgid "Wallust release SHA-256 mismatch"
 msgstr "Desajuste de SHA-256 en la liberación de Wallust"
 
-#: common/theme/engine.py:914
+#: common/theme/engine.py:947
 msgid "Wallust version: "
 msgstr "Versión de Wallust: "
 
-#: common/theme/engine.py:622
+#: common/theme/engine.py:643
 #, python-brace-format
 msgid "Wallust {WALLUST_VERSION} required (found {version})"
 msgstr "Se requiere Wallust {WALLUST_VERSION} (se encuentra {version})"
@@ -2710,6 +2838,10 @@ msgstr "Vigilando el portapapeles en la pantalla {display}."
 #: profiles/debian/install/install.sh:79
 msgid "Waybar files installed; restart waybar.service from the active UWSM session."
 msgstr "Files de Waybar instalados; reiniciar waybar.service desde la sesión activa de UWSM."
+
+#: common/hyprkill/control.py:133
+msgid "Waybar height"
+msgstr "Altura de Waybar"
 
 #: profiles/fedora/install/fedora_verify.py:76
 msgid "Waybar lacks required Hyprixe capabilities. Use --build-runtime."
@@ -2760,6 +2892,10 @@ msgstr "Contraseña de Wi-Fi"
 msgid "Wi-Fi profile"
 msgstr "Profiles de conexión Wi-Fi"
 
+#: common/hyprkill/control.py:133
+msgid "Window opacity"
+msgstr "Opacidad de las ventanas"
+
 #: common/config/hypr/scripts/WindowSwitcher.sh:41
 #, python-brace-format
 msgid "Window switcher: focus failed: {error}"
@@ -2783,7 +2919,7 @@ msgstr "Ventanas"
 msgid "Wlogout installed: SUPER + Backspace, SUPER + SHIFT + E and Waybar power share Lock | Logout | Shutdown | Reboot. Destructive actions require confirmation."
 msgstr "Wlogout instalado: SUPER + Backspace, SUPER + SHIFT + E y Power Sharing de Waybar Bloqueo  ⁇  Logout  ⁇  Cierre  ⁇  Reinicio. Acciones destructivas requieren confirmación."
 
-#: common/config/hypr/lua/keybinds.lua:105 common/config/hypr/lua/keybinds.lua:32
+#: common/config/hypr/lua/keybinds.lua:107 common/config/hypr/lua/keybinds.lua:32
 msgid "Wlogout session menu"
 msgstr "Menú de sesión de Wlogout"
 
@@ -2812,12 +2948,12 @@ msgstr "Zsh + Powerlevel10k validado. Reconecte su sesión de escritorio para ac
 msgid "Zsh startup failed; login shell unchanged. Check .zshenv/.zprofile/ZDOTDIR and plugins: "
 msgstr "La inicialización de Zsh falló; el shell de inicio de sesión no cambió. Compruebe .zshenv/.zprofile/ZDOTDIR y los plugins: "
 
-#: common/theme/engine.py:911
+#: common/theme/engine.py:944
 #, python-brace-format
 msgid "active wallpaper: {path}"
 msgstr "fondo de pantalla activo: {path}"
 
-#: common/theme/engine.py:890
+#: common/theme/engine.py:923
 msgid "apply requires exactly one image; other actions take no image"
 msgstr "La aplicación requiere exactamente una imagen; otras acciones no toman imagen."
 
@@ -2829,7 +2965,7 @@ msgstr "aplicaciones"
 msgid "available"
 msgstr "disponible"
 
-#: common/theme/engine.py:644
+#: common/theme/engine.py:665
 #, python-brace-format
 msgid "awww could not apply wallpaper: {error}"
 msgstr "www no pudo aplicar papel pintado: {error}"
@@ -2844,12 +2980,12 @@ msgstr "awww: salidas no disponibles tras 5 segundos. Consulte {command}"
 msgid "awww: outputs not ready after 5 seconds. See {log}"
 msgstr "awww: salidas no disponibles tras 5 segundos. Consulte {log}"
 
-#: common/theme/engine.py:907
+#: common/theme/engine.py:940
 #, python-brace-format
 msgid "cache reason: {reason}"
 msgstr "razón de caché: {reason}"
 
-#: common/theme/engine.py:901
+#: common/theme/engine.py:934
 #, python-brace-format
 msgid "cache: {status}"
 msgstr "caché: {status}"
@@ -2858,29 +2994,29 @@ msgstr "caché: {status}"
 msgid "chsh did not set the requested login shell"
 msgstr "chsh no ha configurado el shell de inicio de sesión solicitado"
 
-#: common/theme/engine.py:899
+#: common/theme/engine.py:932
 #, python-brace-format
 msgid "current wallpaper: {path}"
 msgstr "fondo de pantalla actual: {path}"
 
-#: common/theme/engine.py:908
+#: common/theme/engine.py:941
 msgid "default"
 msgstr "predeterminada"
 
-#: common/theme/engine.py:898
+#: common/theme/engine.py:931
 msgid "disabled"
 msgstr "desactivado"
 
-#: common/theme/engine.py:908
+#: common/theme/engine.py:941
 msgid "dynamic"
 msgstr "dinámica"
 
-#: common/theme/engine.py:898
+#: common/theme/engine.py:931
 #, python-brace-format
 msgid "dynamic theming: {status}"
 msgstr "tema dinámico: {status}"
 
-#: common/theme/engine.py:898
+#: common/theme/engine.py:931
 msgid "enabled"
 msgstr "activado"
 
@@ -2888,12 +3024,12 @@ msgstr "activado"
 msgid "files"
 msgstr "archivos"
 
-#: common/theme/engine.py:552
+#: common/theme/engine.py:558
 #, python-brace-format
 msgid "generation files, metadata or checksums are invalid; run {command}"
 msgstr "los archivos de generación, metadatos o sumas de verificación son inválidos; ejecuta {command}"
 
-#: common/theme/engine.py:548
+#: common/theme/engine.py:554
 #, python-brace-format
 msgid "generation state fingerprint differs from persistent state; generation wallpaper: {path}; generation enabled: {generation}; persistent enabled: {persistent}; run {command}"
 msgstr "Impresión digital del estado de generación difiere del estado persistente; papel pintado de generación: {path}; generación habilitada: {generation}; persistente habilitada: {persistent}; ejecución {command}"
@@ -2951,20 +3087,20 @@ msgstr "hyprixe-network: ejecute este comando en la sesión gráfica."
 msgid "hyprixe-network: the user session bus is unavailable."
 msgstr "hyprixe-network: el bus de sesión del usuario no está disponible."
 
-#: common/theme/engine.py:901 common/theme/engine.py:905
+#: common/theme/engine.py:934 common/theme/engine.py:938
 msgid "invalid"
 msgstr "no válido"
 
-#: common/theme/engine.py:913
+#: common/theme/engine.py:946
 #, python-brace-format
 msgid "last generation: {date}"
 msgstr "última generación: {date}"
 
-#: common/theme/engine.py:902 common/theme/engine.py:905
+#: common/theme/engine.py:935 common/theme/engine.py:938
 msgid "missing"
 msgstr "ausente"
 
-#: common/theme/engine.py:899 common/theme/engine.py:900
+#: common/theme/engine.py:932 common/theme/engine.py:933
 msgid "none"
 msgstr "ninguno"
 
@@ -2972,12 +3108,12 @@ msgstr "ninguno"
 msgid "open or close the popup"
 msgstr "abrir o cerrar la ventana emergente"
 
-#: common/theme/engine.py:912
+#: common/theme/engine.py:945
 #, python-brace-format
 msgid "palette source: {source}"
 msgstr "origen de la paleta: {source}"
 
-#: common/theme/engine.py:909
+#: common/theme/engine.py:942
 #, python-brace-format
 msgid "palette: {palette}"
 msgstr "Paleta: {palette}"
@@ -2990,20 +3126,20 @@ msgstr "restaurado"
 msgid "term"
 msgstr "terminal"
 
-#: common/theme/engine.py:908
+#: common/theme/engine.py:941
 msgid "unavailable"
 msgstr "no disponible"
 
-#: common/theme/engine.py:901 common/theme/engine.py:904
+#: common/theme/engine.py:934 common/theme/engine.py:937
 msgid "valid"
 msgstr "válido"
 
-#: common/theme/engine.py:900
+#: common/theme/engine.py:933
 #, python-brace-format
 msgid "wallpaper hash: {digest}"
 msgstr "suma del fondo de pantalla: {digest}"
 
-#: common/theme/engine.py:904
+#: common/theme/engine.py:937
 #, python-brace-format
 msgid "wallpaper link: {status}"
 msgstr "enlace del fondo de pantalla: {status}"

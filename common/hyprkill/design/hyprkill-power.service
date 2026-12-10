@@ -1,0 +1,8 @@
+[Unit]
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=-%t/uwsm/env_session.conf
+ExecStart="%h/.local/bin/hyprkill" power auto tick

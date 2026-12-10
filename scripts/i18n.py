@@ -79,6 +79,14 @@ def extract():
             body = value.removeprefix(' ')
             add(waybar, next(i for i, line in enumerate(raw.splitlines(), 1)
                              if json.dumps(value, ensure_ascii=False) in line), body)
+    swaync = REPO / 'common/hyprkill/design/notify.json'
+    notification_lines = swaync.read_text(encoding='utf-8').splitlines()
+    widgets = json.loads('\n'.join(notification_lines))['widget-config']
+    for name, keys in {'title': ('text', 'button-text'), 'dnd': ('text',)}.items():
+        for key in keys:
+            value = widgets[name][key]
+            add(swaync, next(i for i, line in enumerate(notification_lines, 1)
+                             if json.dumps(value, ensure_ascii=False) in line), value)
     lock = REPO / 'common/config/hypr/hyprlock.conf'
     for line, raw in enumerate(lock.read_text(encoding='utf-8').splitlines(), 1):
         match = re.match(r'\s*(?:placeholder_text|fail_text) = (.*)', raw)

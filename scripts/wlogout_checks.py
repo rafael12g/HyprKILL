@@ -133,6 +133,9 @@ def check_installed(report, root, platform='debian'):
     config = Path(os.environ.get('XDG_CONFIG_HOME', Path.home() / '.config'))
     try:
         cache = Path(os.environ.get('XDG_CACHE_HOME', Path.home() / '.cache')) / 'hyprixe/theme/current'
+        from hyprkill_checks import selected
+        if selected(Path.home(), os.environ):
+            cache = cache.parents[2] / 'hyprkill/theme/current'
         validate(config, theme_dir=cache)
         launcher = Path.home() / '.local/bin/hyprixe-session'
         if not launcher.is_file() or not os.access(launcher, os.X_OK):

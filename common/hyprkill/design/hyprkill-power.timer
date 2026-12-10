@@ -1,0 +1,7 @@
+[Unit]
+PartOf=graphical-session.target
+
+[Timer]
+OnActiveSec=45
+OnUnitInactiveSec=45
+AccuracySec=15

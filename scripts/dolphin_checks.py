@@ -181,8 +181,10 @@ def check_session(report):
         report(result.returncode == 0 and env.get('QT_STYLE_OVERRIDE', '').lower() == 'kvantum',
                'UWSM/systemd user manager exports QT_STYLE_OVERRIDE=kvantum')
         blur = subprocess.run(['hyprctl', '-j', 'getoption', 'decoration:blur:enabled'], capture_output=True, text=True, timeout=10)
-        report(blur.returncode == 0 and blur_option_enabled(blur.stdout),
-               'Active Hyprland compositor blur enabled')
+        from hyprkill_checks import expected_blur
+        expected = expected_blur(Path.home(), os.environ)
+        report(blur.returncode == 0 and blur_option_enabled(blur.stdout) == expected,
+               'Active Hyprland compositor blur matches the desktop profile')
         pids = subprocess.run(['pgrep', '-u', str(os.getuid()), '-x', 'dolphin'], capture_output=True, text=True, timeout=10)
         for pid in pids.stdout.split():
             values = (Path('/proc') / pid / 'environ').read_bytes().split(b'\0')

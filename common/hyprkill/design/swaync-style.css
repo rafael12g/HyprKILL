@@ -1,0 +1,20 @@
+@import "@THEME_PATH@/swaync.css";
+.control-center, .notification-background .notification {
+    background: @hx_background;
+    color: @hx_foreground;
+    border: 1px solid @hx_border;
+    border-radius: 0;
+    box-shadow: none;
+}
+.control-center { border-top: 2px solid @hx_accent; }
+.notification-background .notification.critical { border-left: 4px solid @hx_error; }
+.notification-default-action, .notification-action, .close-button, .widget-dnd switch, .widget-title button {
+    background: @hx_surface;
+    color: @hx_foreground;
+    border-radius: 0;
+    box-shadow: none;
+}
+.notification-default-action:hover, .notification-action:hover, .close-button:hover,
+.widget-dnd switch:checked, .notification-action:focus { background: @hx_selection; }
+.summary, .body, .widget-title { color: @hx_foreground; }
+.time, .notification-group-headers { color: @hx_foreground_muted; }
