@@ -74,7 +74,7 @@ class AssetTests(unittest.TestCase):
     def test_generated_gtk_tokens_disambiguate_border_width_and_colour(self):
         design = Design()
         self.assertIn('1px solid #606060', design.render(design.root / 'gtk.css'))
-        self.assertIn('border_size = settings.border or 2', design.render(design.root / 'desktop.lua'))
+        self.assertIn('border_size = settings.border or 1', design.render(design.root / 'desktop.lua'))
 
     def test_waybar_keeps_existing_controls_and_backs_off_in_eco(self):
         from bar import configuration
@@ -84,5 +84,8 @@ class AssetTests(unittest.TestCase):
         eco = configuration(base, {'profile':'eco'}, system)
         for module in ('wlr/taskbar','hyprland/workspaces','group/traygroup'):
             self.assertIn(module, normal['modules-left'])
+        for module in ('cpu', 'memory', 'custom/temperature'):
+            self.assertIn(module, normal['modules-left'])
+        self.assertIn('custom/profile', normal['modules-right'])
         self.assertGreater(eco['custom/discharge']['interval'], normal['custom/discharge']['interval'])
         self.assertGreater(eco['cpu']['interval'], normal['cpu']['interval'])

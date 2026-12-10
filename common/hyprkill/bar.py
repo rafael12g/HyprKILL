@@ -18,12 +18,12 @@ def configuration(base, prefs, design):
                   **{'margin-left': 0, 'margin-right': 0, 'margin-top': 0, 'fixed-center': True})
     result['modules-center'] = ['clock#time', 'clock#date']
     # Preserve the taskbar, the original tray drawer and every system control.
-    result['modules-left'] = ['hyprland/workspaces', 'wlr/taskbar', 'group/traygroup']
-    result['modules-right'] = ['group/meters', 'network', 'bluetooth', 'pulseaudio', 'backlight',
+    result['modules-left'] = ['hyprland/workspaces', 'cpu', 'memory', 'custom/temperature', 'wlr/taskbar', 'group/traygroup']
+    result['modules-right'] = ['group/meters', 'custom/profile', 'network', 'bluetooth', 'pulseaudio', 'backlight',
                                'battery', 'custom/discharge', 'custom/notifications', 'custom/power']
     result['group/meters'] = {
         'orientation': 'horizontal', 'drawer': {'click-to-reveal': True, 'transition-duration': 80},
-        'modules': ['custom/meters', 'custom/profile', 'cpu', 'memory', 'custom/temperature', 'idle_inhibitor'],
+        'modules': ['custom/meters', 'idle_inhibitor'],
     }
     result['custom/meters'] = {'format': '≡', 'tooltip-format': _('System monitors')}
     executable = '"$HOME/.local/bin/hyprkill"'
@@ -38,6 +38,7 @@ def configuration(base, prefs, design):
                                            'dnd-none': '⊘', 'inhibited-notification': '⊘', 'inhibited-none': '⊘'},
                                        'on-click': 'swaync-client --toggle-panel',
                                        'on-click-right': 'swaync-client --toggle-dnd'}
+    result['network']['format-wifi'] += ' {signalStrength}%'
     result['pulseaudio']['format'] = ' {volume}% {format_source}'
     result['pulseaudio']['format-source'] = ''
     result['pulseaudio']['format-source-muted'] = ''
@@ -70,6 +71,8 @@ def launch(binary, base, style):
             per_output['modules-right'] = [item for item in config['modules-right'] if item not in secondary]
             per_output['group/meters']['modules'].extend(secondary)
             per_output['modules-center'].remove('clock#date')
+            per_output['modules-left'].remove('custom/temperature')
+            per_output['group/meters']['modules'].append('custom/temperature')
         configs.append(per_output)
     path = stable_config(json.dumps([translate_waybar(item) for item in configs] if configs
                                     else translate_waybar(config), ensure_ascii=False))

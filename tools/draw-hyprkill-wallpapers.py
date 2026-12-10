@@ -112,6 +112,8 @@ def draw_scene(scene, width, height):
 if __name__ == '__main__':
     OUTPUT.mkdir(exist_ok=True, parents=True)
     for i, name in enumerate(SCENES):
+        if name == 'foundry':
+            continue  # The default foundry image is a separately generated artwork.
         for width, height in ((1920,1080),(2560,1440)):
             draw_scene(i,width,height).save(OUTPUT / f'{i+1:02d}-{name}-{height}.jpg',
                                             quality=89, optimize=True, progressive=True)

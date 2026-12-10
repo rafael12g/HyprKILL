@@ -3,7 +3,7 @@
     "background": "#080808", "surface": "#171717", "surface_alt": "#202020",
     "foreground": "#e7e4de", "foreground_muted": "#a3a3a3",
     "accent": "#ff5360", "accent_alt": "#80a5bd", "border": "#606060",
-    "border_focus": "#ff303f", "border_secondary": "#620c16",
+    "border_focus": "#9b9891", "border_secondary": "#620c16",
     "success": "#78b892", "warning": "#e8a134", "error": "#ff8aa7",
     "selection": "#781927", "workspace": "#620c16"
   },
@@ -15,6 +15,6 @@
     "dynamic": {}
   },
   "type": {"mono": "JetBrains Mono", "heading": "Sans Condensed", "icons": "Symbols Nerd Font Mono"},
-  "geometry": {"border": 2, "inner": 3, "outer": 8, "corner": 0, "bar": 28, "compact_bar": 24, "terminal_padding": 10},
+  "geometry": {"border": 1, "inner": 3, "outer": 8, "corner": 0, "bar": 28, "compact_bar": 24, "terminal_padding": 10},
   "motion": {"curve": [[0.18, 0.8], [0.27, 1]], "balanced": 1.8, "performance": 2.5}
 }

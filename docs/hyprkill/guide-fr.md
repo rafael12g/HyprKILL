@@ -51,9 +51,9 @@ thème et d’énergie utilisent les fichiers déployés sous `$XDG_DATA_HOME/hy
 
 La barre regroupe les applications, le tiroir système et les espaces de
 travail à gauche, l’horloge au centre, puis les commandes système à droite.
-Le bouton ≡ ouvre les indicateurs CPU, RAM, température, profil et inhibition
-du verrouillage automatique. Les écrans étroits y regroupent aussi des
-indicateurs secondaires. Un clic droit sur l’indicateur de notifications
+Les indicateurs CPU, RAM, température et profil sont visibles directement.
+Le bouton ≡ donne accès à l’inhibition du verrouillage automatique et
+regroupe des indicateurs secondaires sur les écrans étroits. Un clic droit sur l’indicateur de notifications
 bascule le mode Ne pas déranger. La décharge est affichée lorsque le noyau
 expose une puissance ou le courant et la tension sur batterie.
 [Liste complète des raccourcis Hyprixe](../wiki/Keybindings.md)

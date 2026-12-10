@@ -131,7 +131,7 @@ class Control(Gtk.ApplicationWindow):
         controls = {}
         for row, (key, name, default, step) in enumerate((
                 ('bar', _('Waybar height'), 28, 1), ('opacity', _('Window opacity'), 1, .01),
-                ('border', _('Border width'), 2, 1), ('inner', _('Inner gaps'), 3, 1),
+                ('border', _('Border width'), 1, 1), ('inner', _('Inner gaps'), 3, 1),
                 ('outer', _('Outer gaps'), 8, 1)), 3):
             lower, upper = power.SETTINGS[key]
             widget = Gtk.SpinButton.new_with_range(lower, upper, step)

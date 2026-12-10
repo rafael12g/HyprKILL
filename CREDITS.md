@@ -3,7 +3,8 @@
 HyprKILL is derived from pixe71’s Hyprixe Fedora profile, imported at
 `b9d7d0219d4bbcc134a5c80ff46451cd64727a48` with its history and licence.
 New project code and original wallpapers are distributed under
-GPL-3.0-or-later. The wallpapers are drawn by `tools/draw-hyprkill-wallpapers.py`.
+GPL-3.0-or-later. The default Foundry wallpaper was generated with OpenAI ImageGen. The other
+wallpapers are drawn by `tools/draw-hyprkill-wallpapers.py`.
 The artistic direction is influenced by retro FPS interfaces, including
 ULTRAKILL. The HyprKILL assets use original geometry and artwork.
 
