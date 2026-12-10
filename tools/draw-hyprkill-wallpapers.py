@@ -33,22 +33,7 @@ def artwork(scene):
                 put(x+i, y, char, weight)
 
     if scene == 'foundry':
-        # Fine engraved lines gather into a sweep on the lower right.
-        marks = '._-~=+'
-        for x in range(10, COLUMNS):
-            t = (x - 10) / (COLUMNS - 10)
-            bend = 10 * math.sin(t * math.pi) ** 2
-            center = 36 - 17 * t - bend + 5 * t**4
-            spacing = .35 + 1.24 * math.sin(t * math.pi) ** 2
-            for line in range(13):
-                k = line - 6
-                y = center + k * spacing + .11 * k * k * t
-                if x < 23 + abs(k) or x > 118 - abs(k):
-                    continue
-                slope = -.38 * math.sin(2 * math.pi * t) + .09 * k * math.sin(2 * math.pi * t) - .15
-                char = '/' if slope < -.21 else chr(92) if slope > .21 else marks[(x+line) % len(marks)]
-                tone = 2 if line in (3, 4) and .30 < t < .82 else 1 if line in (5, 6, 7, 8) and .39 < t < .91 else 0
-                put(x, round(y), char, tone)
+        return engraving()
     elif scene == 'reactor':
         for y in range(7, 40):
             for x in range(20, 100):
@@ -91,6 +76,40 @@ def artwork(scene):
     return cells
 
 
+def engraving():
+    """Trace an engraved ribbon on a 300 by 112 character grid."""
+    width, height = 300, 112
+    cells = {}
+    grain = ".,:;_-~+=|/"
+
+    def path(t, offset):
+        span = math.sin(math.pi * t)
+        curl = 14 * math.sin(2.9 * math.pi * t + .30 * offset) * span
+        return 81 - 48*t - 22*span**2 + offset*(6 + 17*span**2) + curl
+
+    for x in range(12, width - 8):
+        t = x / width
+        span = math.sin(math.pi * t)
+        for strand in range(83):
+            offset = (strand - 41) / 41
+            if t < .06 + .12*abs(offset) or t > .97 - .06*abs(offset):
+                continue
+            y = round(path(t, offset))
+            variation = (x*29 + strand*37 + x*strand*3) % 97
+            if not 5 <= y < height - 7 or variation < 4 + 19*(1-span):
+                continue
+            derivative = path(t + 1/width, offset) - path(t, offset)
+            char = '/' if derivative < -.36 else chr(92) if derivative > .36 else grain[variation % len(grain)]
+            edge = strand in (19, 20, 62, 63)
+            tone = 2 if edge and span > .44 else 1 if variation > 51 and span > .40 else 0
+            previous = cells.get((x, y))
+            if previous is None or tone >= previous[1]:
+                cells[x, y] = char, tone
+            if variation > 87 and y + 1 < height:
+                cells.setdefault((x, y+1), ('.', 0))
+    return cells
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--font', type=Path)
@@ -106,9 +125,10 @@ def main():
         for width, height in ((1920,1080),(2560,1440)):
             canvas = Image.new('RGB',(width,height),'#0c0b0b')
             draw = ImageDraw.Draw(canvas)
-            glyph = ImageFont.truetype(str(font), round(width/COLUMNS*1.35))
+            columns, rows = (300, 112) if scene == 'foundry' else (COLUMNS, ROWS)
+            glyph = ImageFont.truetype(str(font), round(width/columns*1.35))
             for (x,y),(char,level) in artwork(scene).items():
-                draw.text((x*width/COLUMNS,y*height/ROWS),char,font=glyph,fill=ink[level])
+                draw.text((x*width/columns,y*height/rows),char,font=glyph,fill=ink[level])
             canvas.save(OUTPUT / f'{number:02d}-{scene}-{height}.jpg',quality=92,optimize=True,progressive=True)
 
 
