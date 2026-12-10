@@ -20,11 +20,13 @@ awww rather than written into any generated shell surface.
 - Native Lua compilation and Hyprland parsing for generated configurations.
 - Waybar startup in Instrument, Minimal, Compact and Technical, Rofi loading,
   native GTK CSS parsing, SwayNC history and a standalone SDDM preview.
+- Waybar rendering at 1080p with scales 1, 1.25, 1.5 and 2, at 1440p with
+  the compositor's effective scale of 1.6, and at 4K with scale 2.
 - French GTK navigation and controls, plus English, Spanish and German
   quick controls. The project catalogs were validated for all four languages.
 - Confirmation commands, backup and restoration syntax in an isolated HOME.
 - Hyprlock acquired the lock and reached the PAM password prompt on the isolated compositor.
 
-Physical multi-monitor behavior, alternate scale factors, PAM authentication,
-suspend and resume, and daily use across third-party applications still
-need interactive checks.
+Physical multi-monitor behavior, panel and application layouts across
+additional scale factors, PAM authentication, suspend and resume, and
+daily use across third-party applications still need interactive checks.
