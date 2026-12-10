@@ -1,0 +1,3 @@
+-- Optional monitor overrides. Default: every connected output, preferred mode.
+-- Find connector names with: hyprctl monitors
+-- hl.monitor({ output = "DP-1", mode = "2560x1440@144", position = "auto", scale = 1 })

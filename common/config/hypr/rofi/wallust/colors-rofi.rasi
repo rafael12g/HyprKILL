@@ -1,0 +1,2 @@
+/* Compatibility import for the former Wallust location. One semantic palette. */
+@import "@HYPRIXE_THEME@/rofi.rasi"

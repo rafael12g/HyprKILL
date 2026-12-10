@@ -1,0 +1,3 @@
+#!/bin/sh
+# Native profiles use the system receiver for the greeter snapshot.
+exec /usr/bin/python3 -I /usr/libexec/hyprixe/sddm_sync.py client "$@"

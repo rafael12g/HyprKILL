@@ -1,0 +1,213 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 31,
+  "margin-left": 10,
+  "margin-right": 10,
+  "margin-top": 5,
+  "modules-left": [
+    "group/traygroup",
+    "hyprland/workspaces",
+    "wlr/taskbar"
+  ],
+  "modules-center": [
+    "custom/temperature",
+    "memory",
+    "cpu",
+    "custom/distro",
+    "clock#time",
+    "clock#date",
+    "idle_inhibitor"
+  ],
+  "modules-right": [
+    "network",
+    "bluetooth",
+    "pulseaudio",
+    "backlight",
+    "battery",
+    "custom/power"
+  ],
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "on-click": "activate",
+    "all-outputs": false,
+    "sort-by": "number",
+    "persistent-workspaces": {
+      "*": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "ignore-workspaces": [
+      "^(?![1-4]$).*$"
+    ]
+  },
+  "hyprland/window": {
+    "format": "{}",
+    "max-length": 32,
+    "separate-outputs": true
+  },
+  "wlr/taskbar": {
+    "format": "{icon}",
+    "icon-size": 16,
+    "icon-theme": "breeze-dark",
+    "all-outputs": true,
+    "active-first": false,
+    "tooltip-format": "{title}",
+    "on-click": "activate"
+  },
+  "hyprland/submap": {
+    "format": "{}"
+  },
+  "mpris": {
+    "format": "{title}",
+    "max-length": 22
+  },
+  "tray": {
+    "icon-size": 16,
+    "spacing": 6
+  },
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "",
+      "deactivated": ""
+    },
+    "tooltip-format-activated": "Presentation mode · automatic lock and sleep paused",
+    "tooltip-format-deactivated": "Idle enabled · automatic lock and sleep active",
+    "start-activated": false
+  },
+  "cpu": {
+    "format": "CPU {usage}%",
+    "interval": 3,
+    "tooltip-format": "CPU: {usage}%",
+    "max-length": 8,
+    "align": 0.5
+  },
+  "memory": {
+    "format": "RAM {used:.1f}G",
+    "interval": 5,
+    "max-length": 11,
+    "align": 0.5,
+    "tooltip-format": "RAM: {used:.1f} / {total:.1f} GiB ({percentage}%)"
+  },
+  "network": {
+    "format-wifi": "",
+    "format-ethernet": "",
+    "format-disconnected": "",
+    "tooltip-format": "{ifname} · ↓ {bandwidthDownBytes} ↑ {bandwidthUpBytes}",
+    "on-click": "\"$HOME/.local/bin/hyprixe-network\"",
+    "tooltip-format-wifi": "{essid} · {ipaddr}\n{ifname} · ↓ {bandwidthDownBytes} ↑ {bandwidthUpBytes}",
+    "tooltip-format-ethernet": "{ifname} · {ipaddr}\n↓ {bandwidthDownBytes} ↑ {bandwidthUpBytes}",
+    "tooltip-format-disconnected": "Network offline"
+  },
+  "bluetooth": {
+    "format": "",
+    "format-connected": "",
+    "on-click": "\"$HOME/.local/bin/hyprixe-bluetooth\"",
+    "format-disabled": "",
+    "format-no-controller": "",
+    "tooltip-format": "Open Bluetooth settings",
+    "tooltip-format-disabled": "Bluetooth is blocked by the system.",
+    "tooltip-format-off": "Bluetooth is turned off.",
+    "tooltip-format-on": "Bluetooth is turned on.",
+    "tooltip-format-no-controller": "No Bluetooth adapter found.",
+    "tooltip-format-connected": "Bluetooth: Connections: {num_connections}\n{device_enumerate}"
+  },
+  "pulseaudio": {
+    "format": " {volume}%",
+    "format-muted": " Muted",
+    "on-click": "\"$HOME/.local/bin/hyprixe-audio\"",
+    "on-click-right": "\"$HOME/.local/bin/hyprixe-audio\" --media-action mute"
+  },
+  "custom/power": {
+    "format": "",
+    "tooltip-format": "Session",
+    "on-click": "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/PowerMenu.sh\""
+  },
+  "fixed-center": true,
+  "group/traygroup": {
+    "orientation": "horizontal",
+    "drawer": {
+      "click-to-reveal": true,
+      "transition-duration": 200,
+      "transition-left-to-right": true
+    },
+    "modules": [
+      "custom/traylauncher",
+      "tray",
+      "mpris",
+      "hyprland/window",
+      "hyprland/submap"
+    ]
+  },
+  "custom/traylauncher": {
+    "format": "☰",
+    "tooltip-format": "Show or hide the system tray",
+    "tooltip": true
+  },
+  "custom/temperature": {
+    "exec": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/waybar/scripts/temperature.py\"",
+    "return-type": "json",
+    "format": "{}",
+    "interval": 5,
+    "max-length": 8,
+    "align": 0.5
+  },
+  "custom/distro": {
+    "format": "",
+    "tooltip-format": "Debian",
+    "tooltip": true
+  },
+  "clock#time": {
+    "format": "{:%H:%M}",
+    "tooltip-format": "{:%A %d %B %Y}",
+    "max-length": 5,
+    "align": 0.5
+  },
+  "clock#date": {
+    "format": "{:L%a %d/%m}",
+    "tooltip-format": "{calendar}",
+    "max-length": 11,
+    "align": 0.5,
+    "calendar": {
+      "mode": "month",
+      "format": {
+        "today": "<b><u>{}</u></b>"
+      }
+    },
+    "actions": {
+      "on-click": "mode"
+    }
+  },
+  "backlight": {
+    "format": "{icon} {percent}%",
+    "format-icons": [""],
+    "tooltip-format": "Brightness: {percent}%",
+    "scroll-step": 5.0,
+    "min-brightness": 5.0,
+    "on-click": "\"$HOME/.local/bin/hyprixe-brightness-popup\" --toggle"
+  },
+  "battery": {
+    "interval": 30,
+    "states": {
+      "warning": 20,
+      "critical": 10
+    },
+    "format": "{icon} {capacity}%",
+    "format-charging": " {capacity}%",
+    "format-plugged": " {capacity}%",
+    "format-full": " {capacity}%",
+    "format-icons": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "tooltip-format": "Battery: {capacity}% · {time}",
+    "tooltip-format-charging": "Charging: {capacity}% · {time}"
+  }
+}

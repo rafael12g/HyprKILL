@@ -1,18 +1,87 @@
-# Build and Release Folders
-bin-debug/
-bin-release/
-[Oo]bj/
-[Bb]in/
+# Temporary files and caches
+.cache/
+*.log
+*.tmp
+*.bak
+*~
+.DS_Store
+Thumbs.db
 
-# Other files and folders
-.settings/
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
-# Executables
-*.swf
-*.air
-*.ipa
-*.apk
+# Test and validation artifacts
+.validation/
+.coverage
+.coverage.*
+htmlcov/
+test-results/
+coverage.xml
+pytest-report.xml
+.hypothesis/
+.tox/
+.nox/
 
-# Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
-# should NOT be excluded as they contain compiler settings and other important
-# information for Eclipse / Flash Builder.
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+credentials*
+cookies*
+
+# Local databases
+*.sqlite*
+*.db
+
+# Runtime files
+*.pid
+*.sock
+
+# Shell history and caches
+.bash_history
+.zsh_history
+.zcompdump*
+*.zwc
+
+# Hyprixe generated runtime files
+.local/share/hyprixe/powerlevel10k/
+.local/share/fonts/hyprixe-symbols/
+.local/state/
+.config/hypr/.initial_startup_done
+.config/hypr/rofi/.current_wallpaper*
+.config/hypr/wallpaper_effects/
+
+# Backups
+backups/
+
+# Core dumps
+core
+core.*
+*.core
+
+# Generated gettext catalogs
+/common/locale/*/LC_MESSAGES/
+
+# Nix build outputs
+/result
+/result-*
+.direnv/
+
+# Source-tree runtime state must never enter the shared Core.
+common/local/share/hyprixe/powerlevel10k/
+common/local/share/fonts/hyprixe-symbols/
+common/local/state/
+common/config/hypr/.initial_startup_done
+common/config/hypr/rofi/.current_wallpaper*
+common/config/hypr/wallpaper_effects/
