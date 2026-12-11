@@ -9,7 +9,11 @@ build=$(mktemp -d -t hyprixe-fedora-build.XXXXXXXX)
 trap 'rm -rf -- "$build"' EXIT
 
 install_rpms() {
-    sudo dnf --repo=fedora --repo=updates --setopt=gpgcheck=1 --setopt=fedora.gpgcheck=1 \
+    local -a runner=(sudo dnf)
+    if (( EUID == 0 )); then
+        runner=(dnf -y)
+    fi
+    "${runner[@]}" --repo=fedora --repo=updates --setopt=gpgcheck=1 --setopt=fedora.gpgcheck=1 \
         --setopt=updates.gpgcheck=1 install "$@"
 }
 install_build_dependencies() {
@@ -29,4 +33,8 @@ install_build_dependencies() {
 install_rust() { install_rpms rust cargo; }
 # shellcheck source=/dev/null
 source "$repo/common/tools/build-desktop-runtime.sh"
-build_desktop_runtime "$repo" "$build" "$output"
+if [[ ${2:-} == --rofi-only ]]; then
+    build_rofi_runtime "$repo" "$build" "$output"
+else
+    build_desktop_runtime "$repo" "$build" "$output"
+fi

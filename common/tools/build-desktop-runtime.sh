@@ -11,6 +11,18 @@ checkout_runtime() {
     git -C "$destination" submodule update --init --recursive --depth 1
 }
 
+build_rofi_runtime() {
+    local repo=$1 build=$2 output=$3
+    hx 'Building Rofi 2.0.0 with native Wayland and Hyprixe launcher and display confirmation support.'
+    install_build_dependencies rofi
+    checkout_runtime https://github.com/davatorium/rofi.git 0b6aa8ba8b4879f00c3cc96f2e47a13c079fe814 "$build/rofi"
+    python3 "$repo/common/compat/rofi_launcher.py" --patch "$build/rofi"
+    meson setup "$build/rofi/build" "$build/rofi" --buildtype=release \
+        -Dwayland=enabled -Dxcb=disabled -Dimdkit=false -Dcheck=disabled
+    meson compile -C "$build/rofi/build" -j 2
+    install -m755 "$build/rofi/build/rofi" "$output/rofi"
+}
+
 build_desktop_runtime() {
     local repo=$1 build=$2 output=$3
     if ! python3 "$repo/common/tools/wallust.py" --check 2>/dev/null; then
@@ -40,13 +52,6 @@ build_desktop_runtime() {
         install -m755 "$build/waybar/build/waybar" "$output/waybar"
     fi
     if ! python3 "$repo/common/compat/rofi_compat.py" --launcher --display-countdown; then
-        hx 'Building Rofi 2.0.0 with native Wayland and Hyprixe launcher and display confirmation support.'
-        install_build_dependencies rofi
-        checkout_runtime https://github.com/davatorium/rofi.git 0b6aa8ba8b4879f00c3cc96f2e47a13c079fe814 "$build/rofi"
-        python3 "$repo/common/compat/rofi_launcher.py" --patch "$build/rofi"
-        meson setup "$build/rofi/build" "$build/rofi" --buildtype=release \
-            -Dwayland=enabled -Dxcb=disabled -Dimdkit=false -Dcheck=disabled
-        meson compile -C "$build/rofi/build" -j 2
-        install -m755 "$build/rofi/build/rofi" "$output/rofi"
+        build_rofi_runtime "$repo" "$build" "$output"
     fi
 }

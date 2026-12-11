@@ -9,7 +9,9 @@ jobs:
     container: registry.fedoraproject.org/fedora:45
     steps:
       - name: Install source check dependencies
-        run: dnf -y install git bash jq util-linux python3 python3-pillow gettext lua ShellCheck gtk3 python3-gobject rofi
+        run: >-
+          dnf -y install git bash jq util-linux python3 python3-pillow gettext glibc-langpack-en
+          lua ShellCheck gtk3 python3-gobject rofi
       - uses: actions/checkout@v4
       - name: Trust the checked-out workspace in the container
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
@@ -27,6 +29,16 @@ jobs:
           command -v luac
           python3 -B -m unittest discover -s tests -p 'test_hyprkill*.py'
           python3 -B scripts/i18n.py compile
+      - name: Check menu parsing and translations with Fedora Rofi
+        run: |
+          python3 -B common/compat/rofi_compat.py
+          python3 -B -m unittest discover -s tests -p test_rofi_menus.py
+      - name: Build the pinned Hyprixe Rofi runtime
+        shell: bash
+        run: |
+          runtime=$(mktemp -d)
+          bash profiles/fedora/install/build-runtime.sh "$runtime" --rofi-only
+          printf '%s\n' "$runtime" >> "$GITHUB_PATH"
       - name: Run source and Fedora deployment checks
         run: |
           bash ./install-hyprkill.sh bootstrap --dry-run --with-copr
