@@ -37,10 +37,20 @@ def topology(drm=Path('/sys/class/drm')):
         kernel_driver = driver.resolve().name if driver.is_symlink() else None
         integrated = bool(pci and pci.endswith(':00:02.0') and vendor == '0x8086'
                           and kernel_driver in ('i915', 'xe'))
+        companions = []
+        if pci:
+            for function in sorted(device.parent.glob(pci.rsplit('.', 1)[0] + '.*')):
+                if function == device or not PCI.fullmatch(function.name):
+                    continue
+                companions.append({'pci': function.name, 'class': read(function / 'class'),
+                                   'runtime_control': read(function / 'power/control'),
+                                   'runtime_status': read(function / 'power/runtime_status'),
+                                   'power_state': read(function / 'power_state')})
         devices.append({'card': node.name, 'render': render, 'pci': pci,
                         'driver': kernel_driver, 'known_integrated': integrated,
                         'vendor': vendor, 'boot_vga': number(device / 'boot_vga'),
-                        'connectors': connectors, 'runtime_control': read(device / 'power/control'),
+                        'connectors': connectors, 'pci_functions': companions,
+                        'power_state': read(device / 'power_state'), 'runtime_control': read(device / 'power/control'),
                         'runtime_status': read(device / 'power/runtime_status'),
                         'active_ms': number(device / 'power/runtime_active_time'),
                         'suspended_ms': number(device / 'power/runtime_suspended_time')})
@@ -95,7 +105,8 @@ def clients(devices, proc=Path('/proc'), dev=Path('/dev/dri')):
             values = {}
             for line in (read(process / 'fdinfo' / fd.name) or '').splitlines():
                 key, _, value = line.partition(':')
-                if key.startswith(('drm-engine-', 'drm-cycles-')):
+                if key in ('drm-client-id', 'drm-driver', 'drm-pdev') or key.startswith(
+                        ('drm-engine-', 'drm-cycles-', 'drm-resident-', 'drm-total-', 'drm-shared-')):
                     values[key] = value.strip()
             gpus.setdefault(gpu, []).append(values)
         if gpus:

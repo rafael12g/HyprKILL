@@ -58,7 +58,7 @@ msgstr ""
 msgid "Active profile"
 msgstr ""
 
-#: common/hyprkill/control.py:502
+#: common/hyprkill/control.py:528
 msgid "Active user services"
 msgstr ""
 
@@ -121,8 +121,12 @@ msgstr ""
 msgid "Application volume"
 msgstr ""
 
-#: common/hyprkill/bar.py:40 common/hyprkill/control.py:533 common/local/share/hyprixe/audio/audio_ui.py:18
+#: common/hyprkill/bar.py:41 common/hyprkill/control.py:559 common/local/share/hyprixe/audio/audio_ui.py:18
 msgid "Applications"
+msgstr ""
+
+#: common/hyprkill/control.py:513
+msgid "Applications by PSS (MiB)"
 msgstr ""
 
 #: common/hyprkill/control.py:146
@@ -204,7 +208,7 @@ msgstr[1] ""
 msgid "Available devices"
 msgstr ""
 
-#: common/hyprkill/control.py:489
+#: common/hyprkill/control.py:507
 msgid "Available memory (MiB)"
 msgstr ""
 
@@ -245,6 +249,10 @@ msgstr ""
 msgid "Balanced refresh rate"
 msgstr ""
 
+#: common/hyprkill/control.py:485 common/hyprkill/control.py:487
+msgid "Baseline benchmark"
+msgstr ""
+
 #: common/hyprkill/control.py:284 common/local/share/hyprixe/bluetooth/bt_ui.py:396
 msgid "Battery"
 msgstr ""
@@ -263,7 +271,7 @@ msgstr ""
 msgid "Battery: {percent}%"
 msgstr ""
 
-#: common/hyprkill/benchmark.py:131 common/hyprkill/benchmark.py:219
+#: common/hyprkill/benchmark.py:256 common/hyprkill/benchmark.py:378
 msgid "Benchmark conditions differ or fewer than three series are available."
 msgstr ""
 
@@ -333,7 +341,7 @@ msgstr ""
 msgid "Border width"
 msgstr ""
 
-#: common/hyprkill/browser.py:75 common/hyprkill/browser.py:82
+#: common/hyprkill/browser.py:121 common/hyprkill/browser.py:96
 msgid "Brave preferences changed after optimization."
 msgstr ""
 
@@ -346,7 +354,7 @@ msgstr ""
 msgid "Brightness: {percent}%"
 msgstr ""
 
-#: common/hyprkill/control.py:479 common/hyprkill/control.py:535
+#: common/hyprkill/control.py:479 common/hyprkill/control.py:561
 msgid "Browser settings"
 msgstr ""
 
@@ -354,20 +362,24 @@ msgstr ""
 msgid "Build the pinned runtime components that fail the capability checks."
 msgstr ""
 
-#: common/tools/build-desktop-runtime.sh:43
+#: common/tools/build-desktop-runtime.sh:16
 msgid "Building Rofi 2.0.0 with native Wayland and Hyprixe launcher and display confirmation support."
 msgstr ""
 
-#: common/tools/build-desktop-runtime.sh:17
+#: common/tools/build-desktop-runtime.sh:29
 msgid "Building Wallust 3.5.1 (SHA-256 checked release, locked Cargo dependencies)."
 msgstr ""
 
-#: common/tools/build-desktop-runtime.sh:23
+#: common/tools/build-desktop-runtime.sh:35
 msgid "Building awww v0.12.1 (pinned upstream commit)."
 msgstr ""
 
 #: common/theme/engine.py:632
 msgid "Bundled wallpaper link does not point to the active package"
+msgstr ""
+
+#: common/hyprkill/control.py:512
+msgid "CPU idle-state entries"
 msgstr ""
 
 #: common/config/hypr/waybar/scripts/temperature.py:66
@@ -401,6 +413,10 @@ msgstr ""
 
 #: common/local/bin/hyprixe-session:52 common/local/share/hyprixe/bluetooth/bt_ui.py:170 common/local/share/hyprixe/bluetooth/bt_ui.py:184 common/local/share/hyprixe/bluetooth/bt_ui.py:257 common/local/share/hyprixe/network/ip_editor.py:117 common/local/share/hyprixe/network/ui.py:547
 msgid "Cancel"
+msgstr ""
+
+#: common/hyprkill/control.py:486 common/hyprkill/control.py:488
+msgid "Candidate benchmark"
 msgstr ""
 
 #: common/local/bin/hyprixe-display:838
@@ -462,7 +478,7 @@ msgstr ""
 msgid "Charging: {capacity}% · {time}"
 msgstr ""
 
-#: common/hyprkill/control.py:545
+#: common/hyprkill/control.py:571
 msgid "Check restoration"
 msgstr ""
 
@@ -542,7 +558,7 @@ msgstr ""
 msgid "Close (Esc)"
 msgstr ""
 
-#: common/hyprkill/browser.py:53
+#: common/hyprkill/browser.py:66
 msgid "Close Brave completely before changing preferences."
 msgstr ""
 
@@ -560,6 +576,10 @@ msgstr ""
 
 #: common/hyprkill/control.py:197
 msgid "Compact"
+msgstr ""
+
+#: common/hyprkill/control.py:489
+msgid "Compare benchmarks"
 msgstr ""
 
 #: profiles/debian/install/deploy.py:190
@@ -696,7 +716,7 @@ msgstr ""
 msgid "Could not start the connection. Try again."
 msgstr ""
 
-#: common/hyprkill/control.py:544
+#: common/hyprkill/control.py:570
 msgid "Create backup"
 msgstr ""
 
@@ -756,7 +776,7 @@ msgstr ""
 msgid "Devices"
 msgstr ""
 
-#: common/hyprkill/control.py:478 common/hyprkill/control.py:543
+#: common/hyprkill/control.py:478 common/hyprkill/control.py:569
 msgid "Diagnostics"
 msgstr ""
 
@@ -764,7 +784,7 @@ msgstr ""
 msgid "Disabled"
 msgstr ""
 
-#: common/hyprkill/control.py:283 common/hyprkill/control.py:494
+#: common/hyprkill/control.py:283 common/hyprkill/control.py:520
 msgid "Discharge (W)"
 msgstr ""
 
@@ -927,7 +947,7 @@ msgstr ""
 msgid "Empty/unresolved output: {name}"
 msgstr ""
 
-#: common/hyprkill/benchmark.py:227
+#: common/hyprkill/benchmark.py:390
 msgid "Energy series invalid. Check battery discharge and display settings."
 msgstr ""
 
@@ -945,7 +965,7 @@ msgstr ""
 msgid "Enterprise (802.1X)"
 msgstr ""
 
-#: common/hyprkill/control.py:507
+#: common/hyprkill/control.py:533
 msgid "Estimated time remaining (h)"
 msgstr ""
 
@@ -1050,7 +1070,7 @@ msgstr ""
 msgid "Full installation also prepares pinned Powerlevel10k/Nerd symbols, validates Zsh, then changes only your account login shell last."
 msgstr ""
 
-#: common/hyprkill/gpu.py:136
+#: common/hyprkill/gpu.py:147
 msgid "GPU wiring does not support a safe integrated-only selection."
 msgstr ""
 
@@ -1384,7 +1404,7 @@ msgstr ""
 msgid "Invalid Wi-Fi password. Check its length."
 msgstr ""
 
-#: common/hyprkill/benchmark.py:124 common/hyprkill/benchmark.py:176 common/hyprkill/cleanup.py:101 common/hyprkill/cleanup.py:89 common/hyprkill/cli.py:112 common/hyprkill/design.py:29 common/hyprkill/design.py:35 common/hyprkill/design.py:39 common/hyprkill/design.py:42 common/hyprkill/gpu.py:195 common/hyprkill/power.py:143 common/hyprkill/power.py:161 common/hyprkill/power.py:70 common/hyprkill/power.py:76 common/hyprkill/power.py:82 common/hyprkill/power.py:89 common/hyprkill/power.py:91 common/hyprkill/theme.py:78 profiles/fedora/install/hyprkill_deploy.py:282
+#: common/hyprkill/benchmark.py:249 common/hyprkill/benchmark.py:306 common/hyprkill/benchmark.py:309 common/hyprkill/benchmark.py:332 common/hyprkill/benchmark.py:341 common/hyprkill/benchmark.py:345 common/hyprkill/cleanup.py:101 common/hyprkill/cleanup.py:89 common/hyprkill/cli.py:112 common/hyprkill/design.py:29 common/hyprkill/design.py:35 common/hyprkill/design.py:39 common/hyprkill/design.py:42 common/hyprkill/gpu.py:206 common/hyprkill/optimizer.py:139 common/hyprkill/optimizer.py:146 common/hyprkill/optimizer.py:161 common/hyprkill/optimizer.py:172 common/hyprkill/power.py:145 common/hyprkill/power.py:149 common/hyprkill/power.py:165 common/hyprkill/power.py:71 common/hyprkill/power.py:77 common/hyprkill/power.py:83 common/hyprkill/power.py:90 common/hyprkill/power.py:92 common/hyprkill/theme.py:78 profiles/fedora/install/hyprkill_deploy.py:282
 msgid "Invalid arguments"
 msgstr ""
 
@@ -1451,11 +1471,15 @@ msgstr ""
 msgid "Keep this display layout?"
 msgstr ""
 
+#: common/hyprkill/control.py:510
+msgid "Kernel slab (MiB)"
+msgstr ""
+
 #: common/local/share/hyprixe/bluetooth/bt_model.py:40
 msgid "Keyboard"
 msgstr ""
 
-#: common/hyprkill/control.py:538 common/hyprkill/control.py:539
+#: common/hyprkill/control.py:564 common/hyprkill/control.py:565
 msgid "Keyboard shortcuts"
 msgstr ""
 
@@ -1814,6 +1838,14 @@ msgstr ""
 msgid "Operation cancelled."
 msgstr ""
 
+#: common/hyprkill/control.py:483
+msgid "Optimization plan"
+msgstr ""
+
+#: common/hyprkill/control.py:484
+msgid "Optimization status"
+msgstr ""
+
 #: profiles/debian/install/dolphin_interface.py:82
 msgid "Original Dolphin interface backup is corrupt: "
 msgstr ""
@@ -1933,7 +1965,7 @@ msgstr ""
 msgid "Power automation unavailable"
 msgstr ""
 
-#: common/hyprkill/control.py:243 common/hyprkill/control.py:282 common/hyprkill/control.py:481 common/hyprkill/control.py:495
+#: common/hyprkill/control.py:243 common/hyprkill/control.py:282 common/hyprkill/control.py:481 common/hyprkill/control.py:521
 msgid "Power profile"
 msgstr ""
 
@@ -1945,7 +1977,7 @@ msgstr ""
 msgid "Prefix"
 msgstr ""
 
-#: common/tools/build-desktop-runtime.sh:32
+#: common/tools/build-desktop-runtime.sh:44
 msgid "Preparing Waybar 0.12 with Lua workspace IPC, wlr/taskbar and safe backlight scrolling."
 msgstr ""
 
@@ -1961,7 +1993,7 @@ msgstr ""
 msgid "Preview includes the optional SDDM theme. The display manager selection is preserved."
 msgstr ""
 
-#: common/hyprkill/control.py:511
+#: common/hyprkill/control.py:537
 msgid "Previous benchmark series"
 msgstr ""
 
@@ -1982,7 +2014,7 @@ msgstr ""
 msgid "Profile {profile}: {len_changes} files to change"
 msgstr ""
 
-#: common/hyprkill/bar.py:42 common/hyprkill/control.py:26 common/hyprkill/control.py:321
+#: common/hyprkill/bar.py:43 common/hyprkill/control.py:26 common/hyprkill/control.py:321
 msgid "Quick controls"
 msgstr ""
 
@@ -2002,7 +2034,7 @@ msgstr ""
 msgid "Reboot"
 msgstr ""
 
-#: common/hyprkill/benchmark.py:185
+#: common/hyprkill/benchmark.py:317
 msgid "Record the exact browser pages with --page."
 msgstr ""
 
@@ -2093,7 +2125,7 @@ msgstr ""
 msgid "Restart"
 msgstr ""
 
-#: common/hyprkill/control.py:546 common/local/share/hyprixe/network/ui.py:706
+#: common/hyprkill/control.py:572 common/local/share/hyprixe/network/ui.py:706
 msgid "Restore"
 msgstr ""
 
@@ -2113,7 +2145,7 @@ msgstr ""
 msgid "Restore the packages from this transaction?"
 msgstr ""
 
-#: common/hyprkill/control.py:551
+#: common/hyprkill/control.py:577
 msgid "Restore the previous desktop configuration?"
 msgstr ""
 
@@ -2411,7 +2443,7 @@ msgstr ""
 msgid "Staging directory required"
 msgstr ""
 
-#: common/hyprkill/control.py:534
+#: common/hyprkill/control.py:560
 msgid "Startup applications"
 msgstr ""
 
@@ -2436,7 +2468,7 @@ msgstr ""
 msgid "Suspend"
 msgstr ""
 
-#: common/hyprkill/control.py:490
+#: common/hyprkill/control.py:508
 msgid "Swap used (MiB)"
 msgstr ""
 
@@ -2462,11 +2494,11 @@ msgstr ""
 msgid "Symlinked/non-regular SDDM configuration: "
 msgstr ""
 
-#: common/hyprkill/control.py:542
+#: common/hyprkill/control.py:568
 msgid "System"
 msgstr ""
 
-#: common/hyprkill/bar.py:38
+#: common/hyprkill/bar.py:39
 msgid "System monitors"
 msgstr ""
 
@@ -2474,7 +2506,7 @@ msgstr ""
 msgid "System palette configuration mismatch"
 msgstr ""
 
-#: common/hyprkill/control.py:496
+#: common/hyprkill/control.py:522
 msgid "System power profile"
 msgstr ""
 
@@ -2494,7 +2526,7 @@ msgstr ""
 msgid "Technical"
 msgstr ""
 
-#: common/hyprkill/control.py:283 common/hyprkill/control.py:493
+#: common/hyprkill/control.py:283 common/hyprkill/control.py:519
 msgid "Temperature (°C)"
 msgstr ""
 
@@ -2598,7 +2630,7 @@ msgstr ""
 msgid "The display projection service changed during startup."
 msgstr ""
 
-#: common/hyprkill/browser.py:115
+#: common/hyprkill/browser.py:159
 msgid "The installed Brave build could not be verified."
 msgstr ""
 
@@ -2750,7 +2782,7 @@ msgstr ""
 msgid "Toggle pseudotiling"
 msgstr ""
 
-#: common/hyprkill/control.py:498
+#: common/hyprkill/control.py:524
 msgid "Top processes (PSS MiB)"
 msgstr ""
 
@@ -2779,7 +2811,7 @@ msgstr ""
 msgid "Type this code on {device}, then press Enter on that device."
 msgstr ""
 
-#: common/hyprkill/gpu.py:158
+#: common/hyprkill/gpu.py:169
 msgid "UWSM already configures AQ_DRM_DEVICES."
 msgstr ""
 
@@ -2898,6 +2930,10 @@ msgstr ""
 msgid "Use a backup ID from uninstall.sh --list"
 msgstr ""
 
+#: common/hyprkill/browser.py:142
+msgid "Use a separate Brave user data directory."
+msgstr ""
+
 #: common/local/bin/hyprixe-display:36
 msgid "Use a single external display"
 msgstr ""
@@ -2918,7 +2954,7 @@ msgstr ""
 msgid "Use the primary display only"
 msgstr ""
 
-#: common/hyprkill/control.py:488
+#: common/hyprkill/control.py:506
 msgid "Used memory (MiB)"
 msgstr ""
 

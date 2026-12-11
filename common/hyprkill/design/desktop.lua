@@ -14,7 +14,7 @@ if preferences then
     preferences:close()
     settings = dofile(state .. "/hyprkill/desktop.lua")
 end
-local eco = settings.profile == "eco"
+local eco = settings.profile == "eco" or settings.profile == "ultralight"
 local effects = settings.effects or (settings.profile == "performance" and "cinematic" or "precise")
 local animated = not eco and effects ~= "off" and settings.animations ~= false
 local cinematic = animated and effects == "cinematic"

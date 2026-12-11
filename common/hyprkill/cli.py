@@ -55,11 +55,11 @@ def main(argv=None):
     energy_actions.add_parser('set').add_argument('profile', choices=power.PROFILES)
     energy_actions.add_parser('auto').add_argument('state', choices=('on', 'off', 'tick'))
     supplied = sys.argv[1:] if argv is None else argv
-    if supplied and supplied[0] in ('benchmark', 'browser', 'cleanup', 'gpu'):
+    if supplied and supplied[0] in ('benchmark', 'browser', 'cleanup', 'gpu', 'optimize'):
         from importlib import import_module
 
         name = supplied[0]
-        module = import_module(name)
+        module = import_module('optimizer' if name == 'optimize' else name)
         parser = argparse.ArgumentParser(prog=f'hyprkill {name}')
         module.register(parser)
         module_args = parser.parse_args(supplied[1:])
@@ -67,7 +67,7 @@ def main(argv=None):
             parser.print_help()
             return
         return module.run(module_args)
-    for name in ('benchmark', 'browser', 'cleanup', 'gpu'):
+    for name in ('benchmark', 'browser', 'cleanup', 'gpu', 'optimize'):
         commands.add_parser(name)
     maintenance = ('backup', 'restore', 'install', 'update', 'reinstall', 'uninstall')
     if supplied and supplied[0] in maintenance:
@@ -130,7 +130,7 @@ def main(argv=None):
             current = power.read_settings()
             ac = power.connected_to_ac()
             target = 'balanced' if ac else 'eco'
-            if current.get('auto') and ac is not None and current['profile'] != target:
+            if current.get('auto') and current['profile'] != 'ultralight' and ac is not None and current['profile'] != target:
                 power.reconfigure(profile=target, sync_system=True, require_auto=True)
         else:
             active = args.state == 'on'

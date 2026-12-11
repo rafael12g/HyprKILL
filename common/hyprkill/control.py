@@ -468,7 +468,7 @@ class Control(Gtk.ApplicationWindow):
     def performance(self):
         from benchmark import command
         from gpu import topology
-        from metrics import cpu_busy, snapshot
+        from metrics import cpu_busy, cpu_details, memory_audit, snapshot
 
         grid = self.page('performance', _('Performance'))
         output = Gtk.Label(xalign=0, yalign=0, selectable=True, wrap=True,
@@ -480,15 +480,41 @@ class Control(Gtk.ApplicationWindow):
         self.button(grid, 3, _('Cleanup audit'), lambda: self.invoke('cleanup', 'audit'))
         self.button(grid, 4, _('Power profile'), lambda: self.pages.set_visible_child_name('power'))
 
+        self.button(grid, 5, _('Optimization plan'), lambda: self.invoke('optimize', 'plan'))
+        self.button(grid, 6, _('Optimization status'), lambda: self.invoke('optimize', 'status'))
+        baseline = Gtk.FileChooserButton.new(_('Baseline benchmark'), Gtk.FileChooserAction.OPEN)
+        candidate = Gtk.FileChooserButton.new(_('Candidate benchmark'), Gtk.FileChooserAction.OPEN)
+        self.field(grid, 7, _('Baseline benchmark'), baseline)
+        self.field(grid, 8, _('Candidate benchmark'), candidate)
+        comparison = self.button(grid, 9, _('Compare benchmarks'), lambda: self.invoke(
+            'benchmark', 'compare', baseline.get_filename(), candidate.get_filename()))
+        comparison.set_sensitive(False)
+        for chooser in (baseline, candidate):
+            chooser.connect('file-set', lambda _chooser: comparison.set_sensitive(
+                bool(baseline.get_filename() and candidate.get_filename())))
+
         def collect():
             first = snapshot()
+            idle_before = cpu_details()
             time.sleep(.25)
-            current = snapshot(pss=True)
+            current = memory_audit()
+            idle_after = cpu_details()
+            entries = {name: state['entries'] - idle_before['idle_states'][name]['entries']
+                       for name, state in idle_after['idle_states'].items()
+                       if name in idle_before['idle_states']}
             data = {
                 _('Used memory (MiB)'): round(current['ram_used_kib'] / 1024, 1),
                 _('Available memory (MiB)'): round(current['ram_available_kib'] / 1024, 1),
                 _('Swap used (MiB)'): round(current['swap_used_kib'] / 1024, 1),
                 'zram': current['zram'],
+                _('Kernel slab (MiB)'): (round(current['meminfo_kib']['Slab'] / 1024, 1)
+                                         if 'Slab' in current['meminfo_kib'] else None),
+                _('CPU idle-state entries'): entries or None,
+                _('Applications by PSS (MiB)'): [
+                    [name, round(total['pss_kib'] / 1024, 1)]
+                    for name, total in list(current['families'].items())[:12]
+                    if total['sampled_pids']
+                ],
                 'CPU (%)': cpu_busy(first, current),
                 _('Temperature (°C)'): current['cpu_temperature_c'],
                 _('Discharge (W)'): current['instantaneous_discharge_w'],

@@ -31,22 +31,88 @@ def process_memory(proc):
         if not pid.name.isdecimal():
             continue
         observed += 1
-        rollup = read(pid / 'smaps_rollup')
-        if not rollup:
-            continue
-        memory = fields(rollup)
-        if 'Pss' not in memory:
-            continue
-        rows.append({'pid': int(pid.name), 'name': read(pid / 'comm'),
-                     'pss_kib': memory['Pss'], 'swap_pss_kib': memory.get('SwapPss'),
-                     'cgroup': read(pid / 'cgroup')})
+        status = fields(read(pid / 'status') or '')
+        rollup = fields(read(pid / 'smaps_rollup') or '')
+        faults = process_stat(pid)
+        try:
+            executable = Path((pid / 'exe').readlink()).name
+        except OSError:
+            executable = None
+        private = ('Private_Clean', 'Private_Dirty', 'Private_Hugetlb')
+        rows.append({
+            'pid': int(pid.name), 'ppid': status.get('PPid'), 'name': read(pid / 'comm'),
+            'exe': executable, 'pss_kib': rollup.get('Pss'),
+            'rss_kib': rollup.get('Rss', status.get('VmRSS')),
+            'uss_kib': sum(rollup.get(name, 0) for name in private) if 'Pss' in rollup else None,
+            'swap_pss_kib': rollup.get('SwapPss'), 'major_faults': faults.get('major_faults'),
+            'cgroup': read(pid / 'cgroup'),
+        })
     cgroups = {}
     for row in rows:
         group = row['cgroup']
-        if group:
+        if group and row['pss_kib'] is not None:
             cgroups[group] = cgroups.get(group, 0) + row['pss_kib']
-    return {'visible_pids': observed, 'sampled_pids': len(rows), 'cgroup_pss_kib': cgroups,
-            'processes': sorted(rows, key=lambda row: row['pss_kib'], reverse=True)}
+    sampled = [row for row in rows if row['pss_kib'] is not None]
+    return {'visible_pids': observed, 'sampled_pids': len(sampled), 'cgroup_pss_kib': cgroups,
+            'processes': sorted(sampled, key=lambda row: row['pss_kib'], reverse=True),
+            'unreadable_processes': [row for row in rows if row['pss_kib'] is None]}
+
+
+def process_stat(node):
+    # The comm field can contain spaces and parentheses.
+    stat = (read(node / 'stat') or '').rpartition(') ')[2].split()
+    if len(stat) < 20:
+        return {}
+    try:
+        return {'state': stat[0], 'major_faults': int(stat[9]), 'start_ticks': int(stat[19])}
+    except ValueError:
+        return {}
+
+
+def memory_audit(proc=Path('/proc'), sysfs=Path('/sys')):
+    report = snapshot(proc, sysfs, pss=True)
+    meminfo = fields((proc / 'meminfo').read_text())
+    report['meminfo_kib'] = {key: meminfo[key] for key in (
+        'MemTotal', 'MemAvailable', 'AnonPages', 'Mapped', 'Shmem', 'Unevictable', 'Slab',
+        'SReclaimable', 'SUnreclaim', 'KernelStack', 'PageTables', 'Percpu', 'Cached',
+        'Buffers', 'AnonHugePages', 'ShmemHugePages', 'VmallocUsed',
+    ) if key in meminfo}
+    report['kernel_settings'] = {
+        'mglru': read(sysfs / 'kernel/mm/lru_gen/enabled'),
+        'swappiness': number(proc / 'sys/vm/swappiness'),
+        'transparent_hugepage': read(sysfs / 'kernel/mm/transparent_hugepage/enabled'),
+        'zram_algorithms': {node.name: read(node / 'comp_algorithm')
+                            for node in sorted((sysfs / 'block').glob('zram[0-9]*'))},
+    }
+    slabinfo = read(proc / 'slabinfo')
+    report['slabinfo_accessible'] = slabinfo is not None
+    if slabinfo:
+        caches = []
+        for line in slabinfo.splitlines():
+            columns = line.split()
+            if len(columns) > 4 and all(item.isdecimal() for item in columns[1:4]):
+                name, active, allocated, size = columns[:4]
+                caches.append({'name': name, 'active_object_bytes': int(active) * int(size),
+                               'allocated_object_bytes': int(allocated) * int(size)})
+        report['slab_caches'] = sorted(caches, key=lambda row: row['allocated_object_bytes'], reverse=True)[:30]
+    families = {}
+    for row in report['processes'] + report['unreadable_processes']:
+        name = (row['exe'] if row['exe'] in ('brave', 'codex', 'kitty')
+                else row['name'] or row['exe'] or '?')
+        total = families.setdefault(name, {'pss_kib': 0, 'swap_pss_kib': 0, 'pids': 0, 'sampled_pids': 0})
+        total['pids'] += 1
+        if row['pss_kib'] is not None:
+            total['sampled_pids'] += 1
+            total['pss_kib'] += row['pss_kib']
+        total['swap_pss_kib'] += row['swap_pss_kib'] or 0
+    report['families'] = dict(sorted(families.items(), key=lambda item: -item[1]['pss_kib']))
+    report['observed_pss_kib'] = sum(total['pss_kib'] for total in families.values())
+    report['used_minus_observed_pss_kib'] = report['ram_used_kib'] - report['observed_pss_kib']
+    report['cgroup_memory_bytes'] = {
+        group: number(sysfs / 'fs/cgroup' / group[3:].strip('/') / 'memory.current')
+        for group in report['cgroup_pss_kib'] if group.startswith('0::/')
+    }
+    return report
 
 
 def cpu_details(sysfs=Path('/sys')):
@@ -73,6 +139,8 @@ def snapshot(proc=Path('/proc'), sysfs=Path('/sys'), *, pss=False):
     memory = fields((proc / 'meminfo').read_text())
     stat = (proc / 'stat').read_text().splitlines()
     ticks = list(map(int, stat[0].split()[1:9]))
+    fault_count = next((int(line.split()[1]) for line in (read(proc / 'vmstat') or '').splitlines()
+                        if line.startswith('pgmajfault ')), None)
     supplies = sysfs / 'class/power_supply'
     batteries = {dev.name: {
         'status': read(dev / 'status'), 'remaining_uwh': number(dev / 'energy_now'),
@@ -93,6 +161,7 @@ def snapshot(proc=Path('/proc'), sysfs=Path('/sys'), *, pss=False):
         'swap_used_kib': memory['SwapTotal'] - memory['SwapFree'],
         'swap_total_kib': memory['SwapTotal'],
         'zram': zram,
+        'major_faults_total': fault_count,
         'pressure': {name: read(proc / 'pressure' / name) for name in ('cpu', 'memory', 'io')},
         'cpu_ticks': sum(ticks), 'cpu_idle_ticks': ticks[3] + ticks[4],
         'cpu_counters': {line.split()[0]: int(line.split()[1]) for line in stat

@@ -60,7 +60,7 @@ msgstr "Aktiv"
 msgid "Active profile"
 msgstr "Aktives Profil"
 
-#: common/hyprkill/control.py:502
+#: common/hyprkill/control.py:528
 msgid "Active user services"
 msgstr "Aktive Benutzerdienste"
 
@@ -123,9 +123,13 @@ msgstr "Erscheinungsbild"
 msgid "Application volume"
 msgstr "Anwendungslautstärke"
 
-#: common/hyprkill/bar.py:40 common/hyprkill/control.py:533 common/local/share/hyprixe/audio/audio_ui.py:18
+#: common/hyprkill/bar.py:41 common/hyprkill/control.py:559 common/local/share/hyprixe/audio/audio_ui.py:18
 msgid "Applications"
 msgstr "Anwendungen"
+
+#: common/hyprkill/control.py:513
+msgid "Applications by PSS (MiB)"
+msgstr "Anwendungen nach PSS (MiB)"
 
 #: common/hyprkill/control.py:146
 msgid "Applied"
@@ -206,7 +210,7 @@ msgstr[1] "Automatische Wiederherstellung in {seconds} Sekunden"
 msgid "Available devices"
 msgstr "Verfügbare Geräte"
 
-#: common/hyprkill/control.py:489
+#: common/hyprkill/control.py:507
 msgid "Available memory (MiB)"
 msgstr "Verfügbarer Speicher (MiB)"
 
@@ -247,6 +251,10 @@ msgstr "Balance"
 msgid "Balanced refresh rate"
 msgstr "Bildfrequenz im ausgeglichenen Modus"
 
+#: common/hyprkill/control.py:485 common/hyprkill/control.py:487
+msgid "Baseline benchmark"
+msgstr "Referenzmessung"
+
 #: common/hyprkill/control.py:284 common/local/share/hyprixe/bluetooth/bt_ui.py:396
 msgid "Battery"
 msgstr "Akku"
@@ -265,7 +273,7 @@ msgstr "Akku: {capacity}% · {time}"
 msgid "Battery: {percent}%"
 msgstr "Akku: {percent} %"
 
-#: common/hyprkill/benchmark.py:131 common/hyprkill/benchmark.py:219
+#: common/hyprkill/benchmark.py:256 common/hyprkill/benchmark.py:378
 msgid "Benchmark conditions differ or fewer than three series are available."
 msgstr "Die Messbedingungen unterscheiden sich oder es liegen weniger als drei Messreihen vor."
 
@@ -335,7 +343,7 @@ msgstr "Seit dieser Sicherung werden Buchmarks hinzugefügt, andere Desktop-Date
 msgid "Border width"
 msgstr "Randbreite"
 
-#: common/hyprkill/browser.py:75 common/hyprkill/browser.py:82
+#: common/hyprkill/browser.py:121 common/hyprkill/browser.py:96
 msgid "Brave preferences changed after optimization."
 msgstr "Die Brave-Einstellungen wurden nach der Optimierung geändert."
 
@@ -348,7 +356,7 @@ msgstr "Helligkeit"
 msgid "Brightness: {percent}%"
 msgstr "Helligkeit: {percent}%"
 
-#: common/hyprkill/control.py:479 common/hyprkill/control.py:535
+#: common/hyprkill/control.py:479 common/hyprkill/control.py:561
 msgid "Browser settings"
 msgstr "Browser-Einstellungen"
 
@@ -356,21 +364,25 @@ msgstr "Browser-Einstellungen"
 msgid "Build the pinned runtime components that fail the capability checks."
 msgstr "Die festgelegten Versionen der Komponenten bauen, die die Kompatibilitätsprüfung nicht bestehen."
 
-#: common/tools/build-desktop-runtime.sh:43
+#: common/tools/build-desktop-runtime.sh:16
 msgid "Building Rofi 2.0.0 with native Wayland and Hyprixe launcher and display confirmation support."
 msgstr "Bauen Sie Rofi 2.0.0 mit dem nativen Wayland- und Hyprixe-Lancer und Display-Bestätigungsunterstützung."
 
-#: common/tools/build-desktop-runtime.sh:17
+#: common/tools/build-desktop-runtime.sh:29
 msgid "Building Wallust 3.5.1 (SHA-256 checked release, locked Cargo dependencies)."
 msgstr "Gebäude Wallust 3.5.1 (SHA-256 geprüfte Freisetzung, gesperrte Ladungsabhängigkeiten)."
 
-#: common/tools/build-desktop-runtime.sh:23
+#: common/tools/build-desktop-runtime.sh:35
 msgid "Building awww v0.12.1 (pinned upstream commit)."
 msgstr "Gebäude awww v0.12.1 (Pinned Upstream Commit)."
 
 #: common/theme/engine.py:632
 msgid "Bundled wallpaper link does not point to the active package"
 msgstr "Verbundter Tapetenlink zeigt nicht auf das aktive Paket"
+
+#: common/hyprkill/control.py:512
+msgid "CPU idle-state entries"
+msgstr "CPU-Leerlaufzustandseintritte"
 
 #: common/config/hypr/waybar/scripts/temperature.py:66
 msgid "CPU temperature and root storage unavailable"
@@ -404,6 +416,10 @@ msgstr "Kamera"
 #: common/local/bin/hyprixe-session:52 common/local/share/hyprixe/bluetooth/bt_ui.py:170 common/local/share/hyprixe/bluetooth/bt_ui.py:184 common/local/share/hyprixe/bluetooth/bt_ui.py:257 common/local/share/hyprixe/network/ip_editor.py:117 common/local/share/hyprixe/network/ui.py:547
 msgid "Cancel"
 msgstr "Abbrechen"
+
+#: common/hyprkill/control.py:486 common/hyprkill/control.py:488
+msgid "Candidate benchmark"
+msgstr "Vergleichsmessung"
 
 #: common/local/bin/hyprixe-display:838
 msgid "Cannot check the display projection service."
@@ -464,7 +480,7 @@ msgstr "Sichtbarkeit wird geändert …"
 msgid "Charging: {capacity}% · {time}"
 msgstr "Wird geladen: {capacity}% · {time}"
 
-#: common/hyprkill/control.py:545
+#: common/hyprkill/control.py:571
 msgid "Check restoration"
 msgstr "Wiederherstellung prüfen"
 
@@ -544,7 +560,7 @@ msgstr "Schließen"
 msgid "Close (Esc)"
 msgstr "Schließen (Esc)"
 
-#: common/hyprkill/browser.py:53
+#: common/hyprkill/browser.py:66
 msgid "Close Brave completely before changing preferences."
 msgstr "Beenden Sie Brave vollständig, bevor Sie die Einstellungen ändern."
 
@@ -563,6 +579,10 @@ msgstr "Durch Kommas getrennte Adressen"
 #: common/hyprkill/control.py:197
 msgid "Compact"
 msgstr "Kompakt"
+
+#: common/hyprkill/control.py:489
+msgid "Compare benchmarks"
+msgstr "Messungen vergleichen"
 
 #: profiles/debian/install/deploy.py:190
 msgid "Component-only installation cannot deploy another component or SDDM"
@@ -698,7 +718,7 @@ msgstr "Ich konnte das Profil nicht speichern."
 msgid "Could not start the connection. Try again."
 msgstr "Ich konnte die Verbindung nicht starten."
 
-#: common/hyprkill/control.py:544
+#: common/hyprkill/control.py:570
 msgid "Create backup"
 msgstr "Sicherung erstellen"
 
@@ -758,7 +778,7 @@ msgstr "Gerätelautstärke"
 msgid "Devices"
 msgstr "Geräte"
 
-#: common/hyprkill/control.py:478 common/hyprkill/control.py:543
+#: common/hyprkill/control.py:478 common/hyprkill/control.py:569
 msgid "Diagnostics"
 msgstr "Diagnose"
 
@@ -766,7 +786,7 @@ msgstr "Diagnose"
 msgid "Disabled"
 msgstr "Deaktiviert"
 
-#: common/hyprkill/control.py:283 common/hyprkill/control.py:494
+#: common/hyprkill/control.py:283 common/hyprkill/control.py:520
 msgid "Discharge (W)"
 msgstr "Entladeleistung (W)"
 
@@ -929,7 +949,7 @@ msgstr "Leere Antwort von Hyprland."
 msgid "Empty/unresolved output: {name}"
 msgstr "Leere/nicht gelöste Ausgabe: {name}"
 
-#: common/hyprkill/benchmark.py:227
+#: common/hyprkill/benchmark.py:390
 msgid "Energy series invalid. Check battery discharge and display settings."
 msgstr "Ungültige Energiemessreihe. Prüfen Sie die Akkuentladung und die Anzeigeeinstellungen."
 
@@ -947,7 +967,7 @@ msgstr "Geben Sie den Zahlencode für {device} ein."
 msgid "Enterprise (802.1X)"
 msgstr "Enterprise (802.1X)"
 
-#: common/hyprkill/control.py:507
+#: common/hyprkill/control.py:533
 msgid "Estimated time remaining (h)"
 msgstr "Geschätzte Restlaufzeit (h)"
 
@@ -1052,7 +1072,7 @@ msgstr "Dieses Netzwerk vergessen…"
 msgid "Full installation also prepares pinned Powerlevel10k/Nerd symbols, validates Zsh, then changes only your account login shell last."
 msgstr "Die vollständige Installation bereitet auch geknüpfte Powerlevel10k/Nerd-Symbole vor, validiert Zsh, ändert dann nur Ihre Account-Login-Shell zuletzt."
 
-#: common/hyprkill/gpu.py:136
+#: common/hyprkill/gpu.py:147
 msgid "GPU wiring does not support a safe integrated-only selection."
 msgstr "Die Verkabelung erlaubt keinen sicheren Betrieb ausschließlich mit der integrierten GPU."
 
@@ -1386,7 +1406,7 @@ msgstr "Ungültige SDDM-Synchronisierungsberechtigung"
 msgid "Invalid Wi-Fi password. Check its length."
 msgstr "Unzulässiges Wi-Fi-Passwort."
 
-#: common/hyprkill/benchmark.py:124 common/hyprkill/benchmark.py:176 common/hyprkill/cleanup.py:101 common/hyprkill/cleanup.py:89 common/hyprkill/cli.py:112 common/hyprkill/design.py:29 common/hyprkill/design.py:35 common/hyprkill/design.py:39 common/hyprkill/design.py:42 common/hyprkill/gpu.py:195 common/hyprkill/power.py:143 common/hyprkill/power.py:161 common/hyprkill/power.py:70 common/hyprkill/power.py:76 common/hyprkill/power.py:82 common/hyprkill/power.py:89 common/hyprkill/power.py:91 common/hyprkill/theme.py:78 profiles/fedora/install/hyprkill_deploy.py:282
+#: common/hyprkill/benchmark.py:249 common/hyprkill/benchmark.py:306 common/hyprkill/benchmark.py:309 common/hyprkill/benchmark.py:332 common/hyprkill/benchmark.py:341 common/hyprkill/benchmark.py:345 common/hyprkill/cleanup.py:101 common/hyprkill/cleanup.py:89 common/hyprkill/cli.py:112 common/hyprkill/design.py:29 common/hyprkill/design.py:35 common/hyprkill/design.py:39 common/hyprkill/design.py:42 common/hyprkill/gpu.py:206 common/hyprkill/optimizer.py:139 common/hyprkill/optimizer.py:146 common/hyprkill/optimizer.py:161 common/hyprkill/optimizer.py:172 common/hyprkill/power.py:145 common/hyprkill/power.py:149 common/hyprkill/power.py:165 common/hyprkill/power.py:71 common/hyprkill/power.py:77 common/hyprkill/power.py:83 common/hyprkill/power.py:90 common/hyprkill/power.py:92 common/hyprkill/theme.py:78 profiles/fedora/install/hyprkill_deploy.py:282
 msgid "Invalid arguments"
 msgstr "Ungültige Argumente"
 
@@ -1453,11 +1473,15 @@ msgstr "Änderungen behalten"
 msgid "Keep this display layout?"
 msgstr "Diese Bildschirmkonfiguration beibehalten?"
 
+#: common/hyprkill/control.py:510
+msgid "Kernel slab (MiB)"
+msgstr "Kernel-Slab (MiB)"
+
 #: common/local/share/hyprixe/bluetooth/bt_model.py:40
 msgid "Keyboard"
 msgstr "Tastatur"
 
-#: common/hyprkill/control.py:538 common/hyprkill/control.py:539
+#: common/hyprkill/control.py:564 common/hyprkill/control.py:565
 msgid "Keyboard shortcuts"
 msgstr "Tastenkürzel"
 
@@ -1816,6 +1840,14 @@ msgstr "Öffnen Sie den Editor auf der Schnittstelle, an der dieses Profil anges
 msgid "Operation cancelled."
 msgstr "Vorgang abgebrochen."
 
+#: common/hyprkill/control.py:483
+msgid "Optimization plan"
+msgstr "Optimierungsplan"
+
+#: common/hyprkill/control.py:484
+msgid "Optimization status"
+msgstr "Optimierungsstatus"
+
 #: profiles/debian/install/dolphin_interface.py:82
 msgid "Original Dolphin interface backup is corrupt: "
 msgstr "Das Original Dolphin Interface Backup ist beschädigt: "
@@ -1935,7 +1967,7 @@ msgstr "Energie"
 msgid "Power automation unavailable"
 msgstr "Energieautomatik nicht verfügbar"
 
-#: common/hyprkill/control.py:243 common/hyprkill/control.py:282 common/hyprkill/control.py:481 common/hyprkill/control.py:495
+#: common/hyprkill/control.py:243 common/hyprkill/control.py:282 common/hyprkill/control.py:481 common/hyprkill/control.py:521
 msgid "Power profile"
 msgstr "Energieprofil"
 
@@ -1947,7 +1979,7 @@ msgstr "Präzise"
 msgid "Prefix"
 msgstr "Präfix"
 
-#: common/tools/build-desktop-runtime.sh:32
+#: common/tools/build-desktop-runtime.sh:44
 msgid "Preparing Waybar 0.12 with Lua workspace IPC, wlr/taskbar and safe backlight scrolling."
 msgstr "Vorbereitung von Waybar 0.12 mit Lua-Arbeitsraum IPC, wlr/Taskbar und sicherem Backlight-Scrolling."
 
@@ -1963,7 +1995,7 @@ msgstr "Speichern Sie veränderte Dolphin-Dateien/Anzeige-Metadaten, bevor Sie i
 msgid "Preview includes the optional SDDM theme. The display manager selection is preserved."
 msgstr "Die Vorschau enthält das optionale SDDM-Design. Die Auswahl des Anmeldemanagers bleibt erhalten."
 
-#: common/hyprkill/control.py:511
+#: common/hyprkill/control.py:537
 msgid "Previous benchmark series"
 msgstr "Vorherige Messreihen"
 
@@ -1984,7 +2016,7 @@ msgstr "Drucker"
 msgid "Profile {profile}: {len_changes} files to change"
 msgstr "Profil {profile}: {len_changes} zu ändern Dateien"
 
-#: common/hyprkill/bar.py:42 common/hyprkill/control.py:26 common/hyprkill/control.py:321
+#: common/hyprkill/bar.py:43 common/hyprkill/control.py:26 common/hyprkill/control.py:321
 msgid "Quick controls"
 msgstr "Schnelleinstellungen"
 
@@ -2004,7 +2036,7 @@ msgstr "RESTORE Login Shell:"
 msgid "Reboot"
 msgstr "Neu starten"
 
-#: common/hyprkill/benchmark.py:185
+#: common/hyprkill/benchmark.py:317
 msgid "Record the exact browser pages with --page."
 msgstr "Geben Sie die genauen Browserseiten mit --page an."
 
@@ -2095,7 +2127,7 @@ msgstr "Wegbar-Datei fehlt: {source}"
 msgid "Restart"
 msgstr "Neu starten"
 
-#: common/hyprkill/control.py:546 common/local/share/hyprixe/network/ui.py:706
+#: common/hyprkill/control.py:572 common/local/share/hyprixe/network/ui.py:706
 msgid "Restore"
 msgstr "Wiederherstellen"
 
@@ -2115,7 +2147,7 @@ msgstr "Vorherige Konfiguration wiederherstellen"
 msgid "Restore the packages from this transaction?"
 msgstr "Die Pakete aus dieser Transaktion wiederherstellen?"
 
-#: common/hyprkill/control.py:551
+#: common/hyprkill/control.py:577
 msgid "Restore the previous desktop configuration?"
 msgstr "Vorherige Desktop-Konfiguration wiederherstellen?"
 
@@ -2413,7 +2445,7 @@ msgstr "Lautsprecher"
 msgid "Staging directory required"
 msgstr "Erforderliches Verzeichnis für Staging"
 
-#: common/hyprkill/control.py:534
+#: common/hyprkill/control.py:560
 msgid "Startup applications"
 msgstr "Startanwendungen"
 
@@ -2438,7 +2470,7 @@ msgstr "Oberfläche außerhalb des dunklen neutralen Bereichs: {role}"
 msgid "Suspend"
 msgstr "Energiesparmodus"
 
-#: common/hyprkill/control.py:490
+#: common/hyprkill/control.py:508
 msgid "Swap used (MiB)"
 msgstr "Belegter Swap (MiB)"
 
@@ -2464,11 +2496,11 @@ msgstr "Symlinked/non-directory SDDM-Mutter: {parent}"
 msgid "Symlinked/non-regular SDDM configuration: "
 msgstr "Symlinked/non-regular SDDM-Konfiguration: "
 
-#: common/hyprkill/control.py:542
+#: common/hyprkill/control.py:568
 msgid "System"
 msgstr "System"
 
-#: common/hyprkill/bar.py:38
+#: common/hyprkill/bar.py:39
 msgid "System monitors"
 msgstr "Systemanzeigen"
 
@@ -2476,7 +2508,7 @@ msgstr "Systemanzeigen"
 msgid "System palette configuration mismatch"
 msgstr "Konfigurationsunvereinbarkeit der Systempalette"
 
-#: common/hyprkill/control.py:496
+#: common/hyprkill/control.py:522
 msgid "System power profile"
 msgstr "System-Energieprofil"
 
@@ -2496,7 +2528,7 @@ msgstr "System-Snapshot-Checksum Mismatch"
 msgid "Technical"
 msgstr "Technisch"
 
-#: common/hyprkill/control.py:283 common/hyprkill/control.py:493
+#: common/hyprkill/control.py:283 common/hyprkill/control.py:519
 msgid "Temperature (°C)"
 msgstr "Temperatur (°C)"
 
@@ -2600,7 +2632,7 @@ msgstr "Das Display ist geändert. Öffnen Sie das Menü wieder."
 msgid "The display projection service changed during startup."
 msgstr "Der Display-Projektionsdienst hat sich während des Starts geändert."
 
-#: common/hyprkill/browser.py:115
+#: common/hyprkill/browser.py:159
 msgid "The installed Brave build could not be verified."
 msgstr "Die installierte Brave-Version konnte nicht überprüft werden."
 
@@ -2752,7 +2784,7 @@ msgstr "Zeit abgelaufen. NetworkManager stellt die vorherigen Einstellungen wied
 msgid "Toggle pseudotiling"
 msgstr "Pseudo-Kacheln umschalten"
 
-#: common/hyprkill/control.py:498
+#: common/hyprkill/control.py:524
 msgid "Top processes (PSS MiB)"
 msgstr "Prozesse mit höchstem Verbrauch (PSS in MiB)"
 
@@ -2781,7 +2813,7 @@ msgstr "Schalten Sie den Bluetooth-Adapter ein und versuchen Sie es erneut."
 msgid "Type this code on {device}, then press Enter on that device."
 msgstr "Geben Sie diesen Code auf {device} ein und drücken Sie dort die Eingabetaste."
 
-#: common/hyprkill/gpu.py:158
+#: common/hyprkill/gpu.py:169
 msgid "UWSM already configures AQ_DRM_DEVICES."
 msgstr "UWSM konfiguriert bereits AQ_DRM_DEVICES."
 
@@ -2900,6 +2932,10 @@ msgstr "Verwenden Sie eine Sicherungs-ID von --list"
 msgid "Use a backup ID from uninstall.sh --list"
 msgstr "Verwenden Sie eine Sicherungs-ID von uninstall.sh --list"
 
+#: common/hyprkill/browser.py:142
+msgid "Use a separate Brave user data directory."
+msgstr "Ein separates Brave-Benutzerdatenverzeichnis verwenden."
+
 #: common/local/bin/hyprixe-display:36
 msgid "Use a single external display"
 msgstr "Nur einen externen Bildschirm verwenden"
@@ -2920,7 +2956,7 @@ msgstr "Verwenden Sie unter NixOS den Hyprixe-Flake und Home Manager. Siehe docs
 msgid "Use the primary display only"
 msgstr "Nur den Hauptbildschirm verwenden"
 
-#: common/hyprkill/control.py:488
+#: common/hyprkill/control.py:506
 msgid "Used memory (MiB)"
 msgstr "Belegter Speicher (MiB)"
 

@@ -13,7 +13,8 @@ from engine import atomic, parse_config_errors
 from hyprixe_i18n import _
 
 
-PROFILES = {'eco': 'power-saver', 'balanced': 'balanced', 'performance': 'performance'}
+PROFILES = {'ultralight': 'power-saver', 'eco': 'power-saver', 'balanced': 'balanced', 'performance': 'performance'}
+LOW_POWER = ('eco', 'ultralight')
 BAR_LAYOUTS = ('instrument', 'minimal', 'compact', 'technical')
 EFFECTS = ('off', 'precise', 'cinematic')
 SERVICE = 'org.freedesktop.UPower.PowerProfiles'
@@ -128,7 +129,7 @@ def panel_mode(monitors, profile, requested=None):
             continue
         if requested is not None:
             target = requested
-        elif profile == 'eco':
+        elif profile in LOW_POWER:
             target = 60
         else:
             target = max(float(mode[2]) for mode in modes)
@@ -138,11 +139,14 @@ def panel_mode(monitors, profile, requested=None):
     return None
 
 
-def reconfigure(*, profile=None, settings=None, sync_system=False, offline=False, require_auto=False):
+def reconfigure(*, profile=None, settings=None, sync_system=False, offline=False, require_auto=False,
+                expected_profile=None):
     if not (ROOT / 'install.json').is_file() and not offline:
         raise ValueError(_('Invalid arguments'))
     with locked():
         previous = read_settings()
+        if expected_profile is not None and previous['profile'] != expected_profile:
+            raise ValueError(_('Invalid arguments'))
         if require_auto and not previous.get('auto'):
             return previous
         path = state_root() / 'desktop.lua'
@@ -154,7 +158,7 @@ def reconfigure(*, profile=None, settings=None, sync_system=False, offline=False
         if active and (profile or new['profile'] == 'balanced' and settings and 'refresh' in settings):
             monitors = json.loads(run('hyprctl', '-j', 'monitors'))
             new.pop('mode', None)
-            mode = panel_mode(monitors, new['profile'], None if new['profile'] in ('eco', 'performance') else new.get('refresh'))
+            mode = panel_mode(monitors, new['profile'], None if (new['profile'] in LOW_POWER or new['profile'] == 'performance') else new.get('refresh'))
             if mode:
                 new['mode'] = mode
             elif settings and 'refresh' in settings:

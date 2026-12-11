@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 import sys
 
-from power import ROOT, read_settings, run
+from power import LOW_POWER, ROOT, read_settings, run
 from hyprixe_i18n import _
 from surfaces import stable_config, translate_waybar
 
@@ -13,7 +13,8 @@ from surfaces import stable_config, translate_waybar
 def configuration(base, prefs, design):
     result = json.loads(base.read_text())
     geometry = design['geometry']
-    eco = prefs['profile'] == 'eco'
+    eco = prefs['profile'] in LOW_POWER
+    ultra = prefs['profile'] == 'ultralight'
     layout = prefs.get('layout', 'instrument')
     compact = eco or layout in ('compact', 'minimal')
     result.update(height=prefs.get('bar', geometry['compact_bar' if compact else 'bar']),
@@ -49,7 +50,7 @@ def configuration(base, prefs, design):
                                 'interval': 'once', 'return-type': 'json',
                                 'on-click': executable + ' control'}
     result['custom/discharge'] = {'exec': executable + ' discharge', 'return-type': 'json',
-                                  'interval': 45 if eco else 15, 'tooltip': False}
+                                  'interval': 90 if ultra else 45 if eco else 15, 'tooltip': False}
     result['custom/notifications'] = {'exec': 'swaync-client --subscribe-waybar', 'return-type': 'json',
                                        'format': '{icon}', 'format-icons': {
                                            'notification': '●', 'none': '○', 'dnd-notification': '⊘',
@@ -64,11 +65,11 @@ def configuration(base, prefs, design):
     result['hyprland/workspaces'].pop('ignore-workspaces', None)
     if eco:
         result['group/traygroup']['drawer']['transition-duration'] = 0
-        result['cpu']['interval'] = 15
-        result['memory']['interval'] = 20
-        result['custom/temperature']['interval'] = 30
-        result['battery']['interval'] = 60
-        result['network']['interval'] = 15
+        result['cpu']['interval'] = 30 if ultra else 15
+        result['memory']['interval'] = 45 if ultra else 20
+        result['custom/temperature']['interval'] = 60 if ultra else 30
+        result['battery']['interval'] = 90 if ultra else 60
+        result['network']['interval'] = 30 if ultra else 15
     hidden = set(design['hidden_modules'])
     for modules in ('modules-left', 'modules-right'):
         result[modules] = [item for item in result[modules] if item not in hidden]
@@ -118,7 +119,7 @@ def native_eco_sensors(config, sysfs=Path('/sys/class')):
                 sensor = label.with_name(label.name.replace('_label', '_input'))
                 if label.read_text().startswith('Package id ') and sensor.is_file():
                     config['temperature'] = {
-                        'hwmon-path': str(sensor), 'interval': 30,
+                        'hwmon-path': str(sensor), 'interval': config['custom/temperature']['interval'],
                         'format': ' {temperatureC}°C', 'warning-threshold': 80,
                         'critical-threshold': 90, 'format-warning': ' {temperatureC}°C',
                         'format-critical': ' {temperatureC}°C',
@@ -147,7 +148,7 @@ def launch(binary, base, style):
     from design import Design
     prefs = read_settings()
     config = configuration(Path(base), prefs, Design().system)
-    if prefs['profile'] == 'eco':
+    if prefs['profile'] in LOW_POWER:
         native_eco_sensors(config)
     try:
         monitors = json.loads(run('hyprctl', '-j', 'monitors'))
