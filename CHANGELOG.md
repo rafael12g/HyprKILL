@@ -1,4 +1,11 @@
 # Changelog
+## Project Ultralight
+
+- Add an optional Ultralight desktop profile with native sensor fallback and lower polling rates.
+- Add a reversible profile journal and read-only system, memory, device and Codex audits.
+- Extend benchmark exports with observed peaks, p95, workload checks and swap growth.
+- Build the supported Rofi in Fedora CI while keeping a stock parser and localization check.
+
 
 ## Inferno Premium
 

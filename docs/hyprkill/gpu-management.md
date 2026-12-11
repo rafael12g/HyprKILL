@@ -37,3 +37,30 @@ from the repository, remove only the marked HyprKILL selection block in
 `~/.config/uwsm/env-hyprland` if the command is no longer installed.
 
 [UWSM environment setup](https://wiki.hypr.land/useful-utilities/uwsm/)
+
+## Ultralight observations
+
+The LOQ panel was on the Intel UHD at `0000:00:02.0`. The existing personal
+UWSM export already resolved to that card in the live Hyprland environment.
+The Arc A530M was on `0000:03:00.0` with its connectors disabled and its
+runtime policy `on`. The initial fd audit found Arc clients in the browser,
+SwayNC, another foreground app and an isolated preview renderer. The latter
+was removed with the other completed preview jobs.
+
+DRM fdinfo now collects client IDs, engine/cycle counters and any
+driver-provided resident, shared and total fields. One DRM client can have
+multiple FDs. Its counters should not be summed repeatedly. PCI function
+reports include neighboring functions and expose runtime policy, status
+and the current power state where available.
+
+An authorized trial temporarily set Arc `power/control` to `auto` without
+closing applications or changing compositor routing. The device was active
+in D0 throughout the 5 s `on` baseline. Over approximately 30 s in `auto`
+it accrued 16,865 ms suspended, reached D3hot, and resumed to D0 during
+activity. The final record confirmed `on` and D0 after restoring the
+original setting. BAT1 was not discharging. This validates runtime suspend
+and resume in the observed workload. It does not establish a wattage
+saving or behavior with an external screen connected.
+
+[Hyprland multi-GPU and UWSM settings](https://wiki.hypr.land/0.57.0/useful-utilities/uwsm/) ·
+[Aquamarine environment variables](https://github.com/hyprwm/aquamarine/blob/main/docs/env.md)
