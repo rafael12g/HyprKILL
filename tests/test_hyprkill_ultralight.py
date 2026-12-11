@@ -103,3 +103,13 @@ class OptimizerTests(unittest.TestCase):
                     self.assertEqual(change('restore', root)['desktop_profile'], 'eco')
                     self.assertIsNone(status(root / 'optimizer.json'))
                     self.assertEqual(apply.call_count, 2)
+
+
+class BenchmarkComparisonTests(unittest.TestCase):
+    def test_comparison_rejects_profile_change_inside_a_window(self):
+        from benchmark import compare
+        baseline = dict(context={}, series=[{'scenario': 'idle'} for _ in range(3)])
+        candidate = dict(context={}, series=[{'scenario': 'idle'} for _ in range(3)])
+        candidate['series'][1]['desktop_profile_changed'] = True
+        with self.assertRaises(ValueError):
+            compare(baseline, candidate)

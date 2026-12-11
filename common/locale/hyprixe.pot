@@ -271,7 +271,7 @@ msgstr ""
 msgid "Battery: {percent}%"
 msgstr ""
 
-#: common/hyprkill/benchmark.py:256 common/hyprkill/benchmark.py:378
+#: common/hyprkill/benchmark.py:257 common/hyprkill/benchmark.py:260 common/hyprkill/benchmark.py:381
 msgid "Benchmark conditions differ or fewer than three series are available."
 msgstr ""
 
@@ -947,7 +947,7 @@ msgstr ""
 msgid "Empty/unresolved output: {name}"
 msgstr ""
 
-#: common/hyprkill/benchmark.py:390
+#: common/hyprkill/benchmark.py:396
 msgid "Energy series invalid. Check battery discharge and display settings."
 msgstr ""
 
@@ -1404,7 +1404,7 @@ msgstr ""
 msgid "Invalid Wi-Fi password. Check its length."
 msgstr ""
 
-#: common/hyprkill/benchmark.py:249 common/hyprkill/benchmark.py:306 common/hyprkill/benchmark.py:309 common/hyprkill/benchmark.py:332 common/hyprkill/benchmark.py:341 common/hyprkill/benchmark.py:345 common/hyprkill/cleanup.py:101 common/hyprkill/cleanup.py:89 common/hyprkill/cli.py:112 common/hyprkill/design.py:29 common/hyprkill/design.py:35 common/hyprkill/design.py:39 common/hyprkill/design.py:42 common/hyprkill/gpu.py:206 common/hyprkill/optimizer.py:139 common/hyprkill/optimizer.py:146 common/hyprkill/optimizer.py:161 common/hyprkill/optimizer.py:172 common/hyprkill/power.py:145 common/hyprkill/power.py:149 common/hyprkill/power.py:165 common/hyprkill/power.py:71 common/hyprkill/power.py:77 common/hyprkill/power.py:83 common/hyprkill/power.py:90 common/hyprkill/power.py:92 common/hyprkill/theme.py:78 profiles/fedora/install/hyprkill_deploy.py:282
+#: common/hyprkill/benchmark.py:250 common/hyprkill/benchmark.py:309 common/hyprkill/benchmark.py:312 common/hyprkill/benchmark.py:335 common/hyprkill/benchmark.py:344 common/hyprkill/benchmark.py:348 common/hyprkill/cleanup.py:101 common/hyprkill/cleanup.py:89 common/hyprkill/cli.py:112 common/hyprkill/design.py:29 common/hyprkill/design.py:35 common/hyprkill/design.py:39 common/hyprkill/design.py:42 common/hyprkill/gpu.py:206 common/hyprkill/optimizer.py:139 common/hyprkill/optimizer.py:146 common/hyprkill/optimizer.py:161 common/hyprkill/optimizer.py:172 common/hyprkill/power.py:145 common/hyprkill/power.py:149 common/hyprkill/power.py:165 common/hyprkill/power.py:71 common/hyprkill/power.py:77 common/hyprkill/power.py:83 common/hyprkill/power.py:90 common/hyprkill/power.py:92 common/hyprkill/theme.py:78 profiles/fedora/install/hyprkill_deploy.py:282
 msgid "Invalid arguments"
 msgstr ""
 
@@ -2034,7 +2034,7 @@ msgstr ""
 msgid "Reboot"
 msgstr ""
 
-#: common/hyprkill/benchmark.py:317
+#: common/hyprkill/benchmark.py:320
 msgid "Record the exact browser pages with --page."
 msgstr ""
 

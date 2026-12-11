@@ -31,7 +31,7 @@ CHALLENGE = {'A': 'idle', 'B': 'brave-five-light', 'C': 'brave-codex',
 COLUMNS = ('scenario', 'condition', 'series', 'elapsed_s', 'ram_mib', 'ram_p95_mib',
            'ram_peak_mib', 'swap_mib', 'swap_peak_mib', 'swap_growth_kib', 'cpu_pct',
            'battery_delta_w', 'brave_pss_mib', 'codex_pss_mib', 'sampled_pids', 'visible_pids',
-           'workload_observed', 'system_major_faults')
+           'workload_observed', 'system_major_faults', 'desktop_profile_changed')
 COMPARE_METRICS = ('ram_mib', 'ram_p95_mib', 'ram_peak_mib', 'swap_mib', 'cpu_pct',
                    'battery_delta_w', 'brave_pss_mib', 'codex_pss_mib')
 TARGET_KIB = 2048 * 1024
@@ -79,7 +79,8 @@ def sample(seconds, step, pss=True, observe=None):
     for offset in offsets:
         time.sleep(max(0, start + offset - time.monotonic()))
         elapsed = time.monotonic() - start
-        reading = dict(snapshot(pss=pss and offset == seconds), elapsed_s=elapsed)
+        reading = dict(snapshot(pss=pss and offset == seconds), elapsed_s=elapsed,
+                       desktop_profile=read_settings()['profile'])
         if observe is not None:
             reading['workload_observed'] = observe()
         if offset in (0, seconds):
@@ -255,6 +256,8 @@ def compare(left, right):
             or left['series'][0]['scenario'] != right['series'][0]['scenario']):
         raise ValueError(_('Benchmark conditions differ or fewer than three series are available.'))
     result = {}
+    if any(row.get('desktop_profile_changed') for data in (left, right) for row in data['series']):
+        raise ValueError(_('Benchmark conditions differ or fewer than three series are available.'))
     for metric in COMPARE_METRICS:
         values = [[row.get(metric) for row in data['series']] for data in (left, right)]
         if all(value is not None for group in values for value in group):
@@ -376,10 +379,13 @@ def run(args):
             context['backlight'] = before_backlight
         if before_backlight != context['backlight']:
             raise ValueError(_('Benchmark conditions differ or fewer than three series are available.'))
-        row = summary(scenario, args.condition, series, samples,
-                      before_display is not None and before_display == end_display)
-        if observe and before_display != end_display:
+        same_environment = (before_display is not None and before_display == end_display
+                            and all(item['desktop_profile'] == result['desktop_profile'] for item in samples))
+        row = summary(scenario, args.condition, series, samples, same_environment)
+        if (auth or observe) and not same_environment:
             row['workload_observed'] = False
+        row['desktop_profile_changed'] = any(
+            item['desktop_profile'] != result['desktop_profile'] for item in samples)
         result['series'].append(row)
         result['samples'].append(samples)
         if auth:

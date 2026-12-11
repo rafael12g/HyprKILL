@@ -3,7 +3,7 @@
 ## Live screening and workload limits
 
 Two 300-second windows sampled system RAM every 5 s in the existing Fedora
-ECO session. Brave and Codex were already open. The browser tabs, background
+session, starting in ECO. Brave and Codex were already open. The browser tabs, background
 work and user application activity were uncontrolled. The only intentional
 host intervention between windows was ending two Weston processes and ten
 wsdd children proven to belong to completed Inferno preview sessions.
@@ -24,8 +24,12 @@ The measurement indicates 3,161.71 MiB above the target at the peak of
 this *screening* workload. The remaining gap for official test C is
 unknown. Do not equate the vanished PSS with the system RAM difference.
 Other processes and reclaimable memory changed across the windows.
-The desktop profile itself was ECO for both samples. No production saving
-is claimed from the new sensor intervals, browser settings or agent limits.
+The after window started in ECO. The desktop settings file changed to
+Balanced at 08:47:47 local time, about 49 seconds before the end of that
+window. The CPU and RAM deltas cannot isolate the preview cleanup. The
+collector now records the desktop profile at every sample and rejects
+profile-changing windows for official comparison. No production saving is
+claimed from the new intervals, browser settings or agent limits.
 
 ## Largest visible process families
 
